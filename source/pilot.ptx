@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<chapter xml:id="pilot-functions-and-tests">
+<chapter xml:id="pilot-functions-and-tests" label="pilot-functions-and-tests">
   <title>Functions, Contracts, and Tests</title>
 
-  <section xml:id="pilot-lesson">
+  <section xml:id="pilot-lesson" label="pilot-lesson">
     <title>From a loop to a function</title>
     <p>In Programming I, you wrote loops and conditionals. In Programming II,
     you will use them inside functions that other code can call. A function
@@ -18,7 +18,7 @@
     expected count.</p>
   </section>
 
-  <section xml:id="pilot-quiz">
+  <section xml:id="pilot-quiz" label="pilot-quiz">
     <title>Check your understanding</title>
     <exercise xml:id="pilot-count-boundary" label="pilot-count-boundary">
       <statement>
@@ -59,7 +59,7 @@
     </exercise>
   </section>
 
-  <section xml:id="pilot-practice">
+  <section xml:id="pilot-practice" label="pilot-practice">
     <title>Implement and test the function</title>
     <exercise xml:id="pilot-count-passing" label="pilot-count-passing">
       <statement>
@@ -93,7 +93,7 @@ CountPassingTests().main()
     </exercise>
   </section>
 
-  <section xml:id="pilot-contributors">
+  <section xml:id="pilot-contributors" label="pilot-contributors">
     <title>Contribute an improvement</title>
     <p>See <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">the contribution guide</url> for the pull request steps. You can propose another example, answer explanation, or
     test case.</p>
