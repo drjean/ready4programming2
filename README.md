@@ -22,7 +22,7 @@ Edit the lesson and quiz in `source/pilot.ptx`. The ActiveCode `<code>` block ho
 
 ## Publish on Runestone Academy
 
-1. In `source/main.ptx`, update the author display name if desired. The document ID and the Runestone target’s output directory already match the repository name.
+1. In `source/main.ptx`, update the author display name if desired. The document ID already matches the repository name. PreTeXt derives the Runestone output directory from this ID.
 2. Confirm the course content license before requesting hosting. The public repository includes the quiz answers and embedded test cases.
 3. Open a [Runestone book-hosting request](https://github.com/RunestoneInteractive/rs/issues/new) with your public repository URL, document ID, and Runestone username. The Runestone team registers the book and grants author access.
 4. In the [Runestone Author Interface](https://author.runestone.academy/author), build a draft and try both quiz answers and code submissions. Publish the draft when ready.

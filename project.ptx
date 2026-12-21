@@ -3,7 +3,6 @@
   <targets>
     <target name="web" format="html" source="source/main.ptx" output-dir="output/web"/>
     <target name="runestone" format="html" platform="runestone"
-            source="source/main.ptx" publication="publication/runestone.ptx"
-            output-dir="published/ready4programming2"/>
+            source="source/main.ptx" publication="publication/runestone.ptx"/>
   </targets>
 </project>
