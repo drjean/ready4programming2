@@ -102,3 +102,8 @@ venv/
 # Don't track deprecated workflows
 .github/workflows/deploy.yml
 .github/workflows/test-build.yml
+
+.venv/
+output/
+published/
+__pycache__/

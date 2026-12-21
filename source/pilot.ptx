@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<chapter xml:id="pilot-functions-and-tests">
+  <title>Functions, Contracts, and Tests</title>
+
+  <section xml:id="pilot-lesson">
+    <title>From a loop to a function</title>
+    <p>In Programming I, you wrote loops and conditionals. In Programming II,
+    you will use them inside functions that other code can call. A function
+    contract tells callers what inputs the function accepts and what it returns.</p>
+    <p>Consider <c>count_passing(scores, cutoff)</c>. It accepts a list of
+    integer scores and an integer cutoff. It returns the number of scores
+    greater than or equal to the cutoff, counting repeated scores separately.
+    An empty list returns zero. For example,
+    <c>count_passing([60, 70, 85], 70)</c> returns <c>2</c>.</p>
+    <p>To implement it, start a counter at zero, visit every score, and
+    increment the counter once for each qualifying score. Return the counter
+    after the loop. A unit test can compare the returned value with the
+    expected count.</p>
+  </section>
+
+  <section xml:id="pilot-quiz">
+    <title>Check your understanding</title>
+    <exercise xml:id="pilot-count-boundary" label="pilot-count-boundary">
+      <statement>
+        <p>What should <c>count_passing([69, 70, 70], 70)</c> return?</p>
+      </statement>
+      <choices>
+        <choice>
+          <statement><p>0</p></statement>
+          <feedback><p>A score equal to the cutoff qualifies.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>1</p></statement>
+          <feedback><p>Count each qualifying score, including repeats.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>2</p></statement>
+          <feedback><p>Both scores of 70 meet the cutoff.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <exercise xml:id="pilot-return-value" label="pilot-return-value">
+      <statement>
+        <p>Which line should the function use after the loop so that a test
+        can compare the result with an expected integer?</p>
+      </statement>
+      <choices>
+        <choice>
+          <statement><p><c>print(count)</c></p></statement>
+          <feedback><p>Printing displays the count. The caller needs the
+          value returned by the function.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>return count</c></p></statement>
+          <feedback><p>The caller receives the integer and can compare it
+          with the expected count.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="pilot-practice">
+    <title>Implement and test the function</title>
+    <exercise xml:id="pilot-count-passing" label="pilot-count-passing">
+      <statement>
+        <p>Replace <c>pass</c> with your implementation. Keep the function
+        name and parameters. Run the code to see which tests pass.</p>
+      </statement>
+      <program xml:id="pilot-count-passing-editor" language="python" interactive="activecode">
+        <code><![CDATA[
+def count_passing(scores, cutoff):
+    pass
+        ]]></code>
+        <tests><![CDATA[
+from unittest.gui import TestCaseGui
+
+class CountPassingTests(TestCaseGui):
+    def test_mixed_scores(self):
+        self.assertEqual(count_passing([60, 70, 85], 70), 2)
+
+    def test_empty_list(self):
+        self.assertEqual(count_passing([], 70), 0)
+
+    def test_repeated_boundary_score(self):
+        self.assertEqual(count_passing([69, 70, 70], 70), 2)
+
+    def test_custom_cutoff(self):
+        self.assertEqual(count_passing([40, 50, 65], 50), 2)
+
+CountPassingTests().main()
+        ]]></tests>
+      </program>
+    </exercise>
+  </section>
+
+  <section xml:id="pilot-contributors">
+    <title>Contribute an improvement</title>
+    <p>See <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">the contribution guide</url> for the pull request steps. You can propose another example, answer explanation, or
+    test case.</p>
+    <p>Contributor credits appear here with permission.</p>
+  </section>
+</chapter>

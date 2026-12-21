@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en-US">
+  <docinfo>
+    <document-id>ready4programming2</document-id>
+    <blurb shelf="Computer Science">A short Programming I to Programming II bridge module on functions and tests.</blurb>
+  </docinfo>
+  <book xml:id="programming-bridge">
+    <title>Ready for Programming II</title>
+    <frontmatter>
+      <bibinfo>
+        <author>
+          <personname>drjean</personname>
+        </author>
+      </bibinfo>
+      <titlepage>
+        <titlepage-items/>
+      </titlepage>
+    </frontmatter>
+    <xi:include href="pilot.ptx"/>
+  </book>
+</pretext>

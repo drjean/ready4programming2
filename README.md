@@ -1,29 +1,33 @@
-# PreTeXt Codespace
+# Programming I to Programming II bridge pilot
 
-Use this template repository to quickly start a new [PreTeXt](https://pretextbook.org) project entirely in the cloud, using GitHub Codespaces.  
+This Python pilot contains a short lesson on function contracts, two multiple-choice questions with feedback, and a Runestone ActiveCode exercise with four sample unit tests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the student workflow.
 
-## Instructions
+## Preview the book
 
-Look for the green button at the very top right of this page.  The button should say `Use this template` (if not make sure you are logged in to GitHub). 
-  
-Click on the button and select "Create a new repository".  On the next page, give your project a name, select public or private (this can be changed later), and click the "Create repository from template" button.
+Open a GitHub Codespace on this repository and run `pretext build web` and `pretext view web` in its terminal.
 
-You now have a GitHub repository saved in your account.  You can come back to that page any time you want to work on your project (note the URL or else find it in the list of your repositories when you log in to GitHub).
+For local development, use a Python installation supported by the current PreTeXt CLI:
 
-To start work on your project, go to the green button at the top of *your* repository's page, which will say `<> Code`.  
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pretext
+pretext build web
+pretext view web
+```
 
-1. Click on this button.
-2. Click on the tab that says "Codespaces."
-3. Click "Create codespace on main."
+Edit the lesson and quiz in `source/pilot.ptx`. The ActiveCode `<code>` block holds the starter code. The `<tests>` block holds the checks. To adapt an existing Python unittest suite, move its assertions into methods on the supplied `TestCaseGui` subclass and call the function directly. Keep the `CountPassingTests().main()` call, updating it if you rename the class. Try the starter code, a correct solution, and an implementation that uses `>` in place of `>=`.
 
-This will open a new tab with a browser version of VS Code including everything set up to start working.  (When you first create a codespace for a project, it may take 5-10 minutes; when you restart a codespace it will be much faster).  The first thing you should do is create a new PreTeXT project.
+[PreTeXt CLI](https://pretextbook.org/doc/guide/html/processing-CLI.html) · [ActiveCode and unit tests](https://pretextbook.org/doc/guide/html/topic-program.html)
 
-### Creating a New Project
+## Publish on Runestone Academy
 
-1. Open the command palette by hitting `Ctrl+Shift+P` (or `F1`) and start typing "pretext new".  You will see a command titled "PreTeXt: New Project".
-2. Hit `Enter` and select what sort of project you would like to create.  
-3. Select the current suggested folder for the location of your project.
+1. In `source/main.ptx`, update the author display name if desired. The document ID and the Runestone target’s output directory already match the repository name.
+2. Confirm the course content license before requesting hosting. The public repository includes the quiz answers and embedded test cases.
+3. Open a [Runestone book-hosting request](https://github.com/RunestoneInteractive/rs/issues/new) with your public repository URL, document ID, and Runestone username. The Runestone team registers the book and grants author access.
+4. In the [Runestone Author Interface](https://author.runestone.academy/author), build a draft and try both quiz answers and code submissions. Publish the draft when ready.
+5. In the [course creation form](https://runestone.academy/admin/instructor/create_course), select the published book as the base course, create a section, and share its unique course name with students. To record grades for the pilot, use the Assignment Builder to add the two questions and coding exercise from the book.
 
-The window should reload and you will have your project there.  This readme will be gone, but you will get a new one with some new hints.
+After approving and merging a student pull request, rebuild the draft from GitHub, verify the changes, and publish again.
 
-Next time you want to work on your book, return to your newly created repository, go to the green `<> Code` button, and select the codespace you previously created.  If you don't see that codespace (perhaps you deleted it to save space), you can always create a new codespace.
+[Runestone publishing guide](https://pretextbook.org/doc/guide/html/sec-publishing-to-runestone-academy.html) · [Author interface](https://pretextbook.org/doc/guide/html/sec-the-author-interface.html)
