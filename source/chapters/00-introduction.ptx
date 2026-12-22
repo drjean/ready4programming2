@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: drjean. Based on Programming I, Chapter 1 and the Chapter 2 profile lab. -->
+<chapter xml:id="ch-intro" label="ch-intro">
+  <title>Introduction</title>
+
+  <section xml:id="intro-start" label="intro-start">
+    <title>Be the computer</title>
+    <p>Start with a C++ skill you know. Read the code and guess what it will print. We will use the same steps in Java. By the end, you will build a small grade book. Short code samples show just the lines you need to trace.</p>
+    <program language="cpp"><![CDATA[
+      int score = 69;
+      score = score + 1;
+      std::cout << score;
+    ]]></program>
+
+    <exercise xml:id="intro-predict" label="intro-predict">
+      <title>Warm-up</title>
+      <statement><p>You are the computer. What do you print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>69</p></statement>
+          <feedback><p>That was the first value. Run the next line too.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>70</p></statement>
+          <feedback><p>Read the old score, add one, then save the new score.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>71</p></statement>
+          <feedback><p>The code adds one just once.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A plan made of clear steps is an algorithm. An app takes in data, works on it, and gives back a result. We call these parts input, process, and output.</p>
+
+    <exercise xml:id="intro-human" label="intro-human">
+      <title>Human computer</title>
+      <statement><p>Pick a partner or play both parts. Tell the computer how to find the high score in 6, 9, 4. Follow each step as written. Which step would you fix?</p></statement>
+      <hint><p>Start by saving 6 as the best score. Say just when to swap it for the next score.</p></hint>
+    </exercise>
+  </section>
+
+  <section xml:id="intro-java" label="intro-java">
+    <title>Try the same steps in Java</title>
+    <p>Java can store the same whole number in an <c>int</c>. The print line looks new. Read it as <q>show this value and start a new line.</q></p>
+    <program language="java"><![CDATA[
+      int score = 69;
+      score = score + 1;
+      System.out.println(score);
+    ]]></program>
+
+    <exercise xml:id="intro-order" label="intro-order" language="java" indentation="show">
+      <title>Put the steps in order</title>
+      <statement><p>Build the Java code. Start at 69, add one point, then show the score.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>int score = 69;</cline></block>
+        <block order="1"><cline>score = score + 1;</cline></block>
+        <block order="2"><cline>System.out.println(score);</cline></block>
+      </blocks>
+    </exercise>
+    <p>For each check, pick an answer. Read the hint or feedback and try again if you miss it. In a code puzzle, drag the lines into place. For a trace, write down what each line does.</p>
+
+    <exercise xml:id="intro-change" label="intro-change">
+      <title>Try a new input</title>
+      <statement><p>You change the first line to <c>int score = 70;</c>. Which part of the plan changed?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>The rule for adding a point</p></statement>
+          <feedback><p>We still add one.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The way we show the score</p></statement>
+          <feedback><p>We still use the same print line.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>The starting value</p></statement>
+          <feedback><p>The input went up by one. The new output is 71.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="intro-lab" label="intro-lab">
+    <title>Coding studio and exit ticket</title>
+    <p>Use Runestone to edit and run the code where you see a Run button. In a web preview, copy the code into a file with the class name and <c>.java</c>. Use the sample calls in <c>main</c> to check your work. Put your name in the first comment of your own copy.</p>
+
+    <exercise xml:id="intro-file" label="intro-file">
+      <title>Pick the file name</title>
+      <statement><p>Look at the line <c>public class Bonus</c> in the lab below. Which file should hold this class?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>bonus.java</p></statement>
+          <feedback><p>Keep the same upper and lower case letters.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Bonus.java</p></statement>
+          <feedback><p>The file name matches the class name.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Bonus.cpp</p></statement>
+          <feedback><p>Use .java for Java source code.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>In this first lab, just change the line that starts with <c>return</c>. It sends a value back. The two calls in <c>main</c> let you see what happens. In a terminal with a Java kit, run <c>java Bonus.java</c> from the folder that holds your file.</p>
+
+    <exercise xml:id="intro-bonus" label="intro-bonus">
+      <title>Add a point</title>
+      <statement><p>Fix the line that gives one extra point. Run the code with 69 and 10. Look for 70 and 11.</p></statement>
+      <program xml:id="intro-bonus-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class Bonus {
+              public static int addPoint(int score) {
+                  return score; // Fix this line.
+              }
+
+              public static void main(String[] args) {
+                  System.out.println(addPoint(69));
+                  System.out.println(addPoint(10));
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void nearPass() {
+                  String actual = String.valueOf(Bonus.addPoint(69));
+                  assertTrue(getResults("70", actual, "Start at 69", actual.equals("70")));
+              }
+              @Test
+              public void low() {
+                  String actual = String.valueOf(Bonus.addPoint(10));
+                  assertTrue(getResults("11", actual, "Start at 10", actual.equals("11")));
+              }
+              @Test
+              public void zero() {
+                  String actual = String.valueOf(Bonus.addPoint(0));
+                  assertTrue(getResults("1", actual, "Start at zero", actual.equals("1")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+
+    <exercise xml:id="intro-reflect" label="intro-reflect">
+      <title>Exit ticket</title>
+      <statement><p>Name one thing you learned. Write one question you still have. Set one goal for your next lab.</p></statement>
+      <hint><p>Try a goal you can check, such as <q>I can trace a loop on paper.</q></p></hint>
+    </exercise>
+    <p>Have an idea for a better example? Read the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>. Share course edits there. Keep your own lab work private.</p>
+  </section>
+</chapter>

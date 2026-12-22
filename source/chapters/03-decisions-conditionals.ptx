@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: Student 2. Based on Programming I, Chapter 4, grade, ticket, and menu labs. -->
+<chapter xml:id="ch-choices" label="ch-choices">
+  <title>Decisions and Conditionals</title>
+
+  <section xml:id="choices-cpp" label="choices-cpp">
+    <title>Warm-up at the ticket desk</title>
+    <p>In C++, a test gives true or false. The sign <c>&amp;&amp;</c> means both parts must be true. The sign <c>||</c> means at least one part must be true. The sign <c>!</c> flips the result.</p>
+    <program language="cpp"><![CDATA[
+      int age = 18;
+      bool ticket = false;
+      if (age < 0 || age > 120)
+          std::cout << "Check age";
+      else if (age >= 18 && ticket)
+          std::cout << "Adult with ticket";
+      else
+          std::cout << "Ask for help";
+    ]]></program>
+
+    <exercise xml:id="choices-gate" label="choices-gate">
+      <title>Trace the gate</title>
+      <statement><p>What does the clerk see?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>Check age</p></statement>
+          <feedback><p>18 is in the allowed range.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Adult with ticket</p></statement>
+          <feedback><p>The second part of the test is false.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Ask for help</p></statement>
+          <feedback><p>The age is fine. The ticket is missing.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>An <c>if</c> checks a rule. An <c>else if</c> gets a turn only if the rules above it fail. An <c>else</c> handles what is left.</p>
+
+    <exercise xml:id="choices-truth" label="choices-truth">
+      <title>Draw four rows</title>
+      <statement><p>Try ages 17 and 18. For each age, try a ticket and no ticket. Mark each row that prints Adult with ticket.</p></statement>
+      <hint><p>Check the age first. Then check the ticket in that row.</p></hint>
+    </exercise>
+  </section>
+
+  <section xml:id="choices-java" label="choices-java">
+    <title>Check a grade in Java</title>
+    <p>Java uses the same signs. Use <c>==</c> to check two whole numbers and <c>=</c> to set a value. For the text in two Java strings, call <c>.equals()</c>.</p>
+    <program language="java"><![CDATA[
+      String reply = "Y";
+      boolean ticket = reply.equals("Y");
+      int age = 18;
+      String group = age >= 18 ? "Adult" : "Minor";
+      System.out.println(group + " " + ticket);
+    ]]></program>
+
+    <exercise xml:id="choices-short" label="choices-short">
+      <title>Read a short choice</title>
+      <statement><p>The question mark picks the first word if the test is true. What will you see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>Adult true</p></statement>
+          <feedback><p>18 meets the rule, and the text is Y.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Minor true</p></statement>
+          <feedback><p>The age test includes 18.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Adult false</p></statement>
+          <feedback><p>The two strings have the same text.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A grade scale needs a check at each edge. Rule out bad scores first. Then start with the top grade and work down.</p>
+
+    <exercise xml:id="choices-scale" label="choices-scale" language="java" indentation="show">
+      <title>Build a grade check</title>
+      <statement><p>Put the lines in order. Flag a bad score first. Give an A for 90 or more and a B for 80 to 89. Send the rest to review.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>if (score &lt; 0 || score &gt; 100) grade = "Bad";</cline></block>
+        <block order="4"><cline>else if (score &gt;= 90) grade = "A";</cline></block>
+        <block order="1"><cline>else if (score &gt;= 80) grade = "B";</cline></block>
+        <block order="2"><cline>else grade = "Review";</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="choices-grade" label="choices-grade">
+      <title>Coding studio</title>
+      <statement><p>Finish the grade scale. Use A at 90, B at 80, C at 70, and D at 60. Give F below 60. Keep the bad score check. Try 84 and 101.</p></statement>
+      <program xml:id="choices-grade-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class Grades {
+              public static String letter(int s) {
+                  if (s < 0 || s > 100) return "Bad";
+                  if (s >= 90) return "A";
+                  // Add the other grade rules.
+                  return "F";
+              }
+
+              public static void main(String[] args) {
+                  System.out.println(letter(84));
+                  System.out.println(letter(101));
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void case0() {
+                  String actual = String.valueOf(Grades.letter(-1));
+                  assertTrue(getResults("Bad", actual, "Score -1", actual.equals("Bad")));
+              }
+              @Test
+              public void case1() {
+                  String actual = String.valueOf(Grades.letter(59));
+                  assertTrue(getResults("F", actual, "Score 59", actual.equals("F")));
+              }
+              @Test
+              public void case2() {
+                  String actual = String.valueOf(Grades.letter(60));
+                  assertTrue(getResults("D", actual, "Score 60", actual.equals("D")));
+              }
+              @Test
+              public void case3() {
+                  String actual = String.valueOf(Grades.letter(70));
+                  assertTrue(getResults("C", actual, "Score 70", actual.equals("C")));
+              }
+              @Test
+              public void case4() {
+                  String actual = String.valueOf(Grades.letter(84));
+                  assertTrue(getResults("B", actual, "Score 84", actual.equals("B")));
+              }
+              @Test
+              public void case5() {
+                  String actual = String.valueOf(Grades.letter(90));
+                  assertTrue(getResults("A", actual, "Score 90", actual.equals("A")));
+              }
+              @Test
+              public void case6() {
+                  String actual = String.valueOf(Grades.letter(100));
+                  assertTrue(getResults("A", actual, "Score 100", actual.equals("A")));
+              }
+              @Test
+              public void case7() {
+                  String actual = String.valueOf(Grades.letter(101));
+                  assertTrue(getResults("Bad", actual, "Score 101", actual.equals("Bad")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+  </section>
+
+  <section xml:id="choices-menu" label="choices-menu">
+    <title>Fix a menu</title>
+    <p>Recall a C++ menu. A <c>switch</c> jumps to a matching case. A <c>break</c> leaves the switch. See what this menu does when one is missing.</p>
+    <program language="cpp"><![CDATA[
+      int pick = 1;
+      switch (pick) {
+          case 1: std::cout << "Add ";
+          case 2: std::cout << "Take away"; break;
+          default: std::cout << "Try again";
+      }
+    ]]></program>
+
+    <exercise xml:id="choices-fall" label="choices-fall">
+      <title>Find the bug</title>
+      <statement><p>What will the menu print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>Add</p></statement>
+          <feedback><p>Look for a break after the first print.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Add Take away</p></statement>
+          <feedback><p>The first case runs into the next one.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Try again</p></statement>
+          <feedback><p>The first case matches.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Java can use the same style of switch. A <c>default</c> case catches a choice off the menu. Check for zero before you divide.</p>
+    <program language="java"><![CDATA[
+      int pick = 4;
+      double a = 20, b = 5;
+      switch (pick) {
+          case 1: System.out.println(a + b); break;
+          case 4:
+              if (b == 0) System.out.println("Check divisor");
+              else System.out.println(a / b);
+              break;
+          default: System.out.println("Try again");
+      }
+    ]]></program>
+
+    <exercise xml:id="choices-extend" label="choices-extend">
+      <title>Your turn</title>
+      <statement><p>Add choice 2 to take away and 3 to multiply. Try all four choices with 20 and 5. Try choice 4 with 20 and 0. Try choice 9.</p></statement>
+      <hint><p>Look for 25, 15, 100, and 4. Each bad input should give one message.</p></hint>
+    </exercise>
+
+    <exercise xml:id="choices-exit" label="choices-exit">
+      <title>Exit ticket</title>
+      <statement><p>Which test flags a score outside the range 0 through 100?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>s &lt; 0 &amp;&amp; s &gt; 100</c></p></statement>
+          <feedback><p>One score cannot be on both sides at once.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>s &lt; 0 || s &gt; 100</c></p></statement>
+          <feedback><p>Either end can fail. Both 0 and 100 are valid.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>s &lt;= 0 || s &gt;= 100</c></p></statement>
+          <feedback><p>This would turn away two valid scores.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+</chapter>

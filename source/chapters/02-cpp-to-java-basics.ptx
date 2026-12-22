@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: Student 1. Based on Programming I, Chapters 2 and 3, student profile and store receipt. -->
+<chapter xml:id="ch-basics" label="ch-basics">
+  <title>From C++ to Java Basics</title>
+
+  <section xml:id="basics-cpp" label="basics-cpp">
+    <title>Warm-up with a C++ profile</title>
+    <p>You need a full name for a store receipt. In C++, <c>main</c> is where your code starts. The two headers give you tools for text and for input and output.</p>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      #include <string>
+      int main() {
+          std::string name;
+          std::getline(std::cin, name);
+          int items = 3;
+          double price = 12.50;
+          std::cout << name << " " << items * price;
+      }
+    ]]></program>
+
+    <exercise xml:id="basics-name" label="basics-name">
+      <title>Read the whole name</title>
+      <statement><p>You type <c>Sam Lee</c> and press Enter. Which text does the program store in <c>name</c>?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>Sam</p></statement>
+          <feedback><p>A word read would stop at the space.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Sam Lee</p></statement>
+          <feedback><p>The line ends when you press Enter.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Lee</p></statement>
+          <feedback><p>The read starts at the first letter.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A type tells us what a name can hold. Use <c>int</c> for a count and <c>double</c> for a price with cents. A single letter can go in a <c>char</c>. A <c>bool</c> can hold true or false.</p>
+
+    <exercise xml:id="basics-type" label="basics-type">
+      <title>Pick a type</title>
+      <statement><p>Which C++ line keeps all of a price of 12.50?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>double price = 12.50;</c></p></statement>
+          <feedback><p>A double can hold the half dollar.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>int price = 12.50;</c></p></statement>
+          <feedback><p>An int drops the part after the point.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>char price = '1';</c></p></statement>
+          <feedback><p>That stores just one mark.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="basics-input" label="basics-input">
+    <title>Read a name in Java</title>
+    <p>In Java, put <c>main</c> in a class. Save this one as <c>Profile.java</c>. A <c>Scanner</c> reads input. Java uses <c>String</c> for text and <c>boolean</c> for true or false.</p>
+    <program language="java"><![CDATA[
+      import java.util.Scanner;
+      public class Profile {
+          public static void main(String[] args) {
+              Scanner in = new Scanner(System.in);
+              int age = in.nextInt();
+              in.nextLine();
+              String name = in.nextLine();
+              System.out.println(name + " is " + age);
+          }
+      }
+    ]]></program>
+
+    <exercise xml:id="basics-line" label="basics-line">
+      <title>Spot a skipped name</title>
+      <statement><p>Type 19 on one line and Sam Lee on the next. Why call <c>nextLine()</c> right after <c>nextInt()</c>?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>To read the first name</p></statement>
+          <feedback><p>The name starts on the next line.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>To turn age into text</p></statement>
+          <feedback><p>The age stays an int.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>To finish the line with 19</p></statement>
+          <feedback><p>The number read left the end of the line behind. C++ can do this too.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A plus sign can join text. After text, Java joins each new value as text. Use math in round brackets when you want a sum first.</p>
+
+    <exercise xml:id="basics-join" label="basics-join">
+      <title>Predict the receipt</title>
+      <statement><p>What does <c>System.out.println("Items " + 2 + 3);</c> print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>Items 5</p></statement>
+          <feedback><p>Use (2 + 3) to do the math first.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Items 23</p></statement>
+          <feedback><p>Java joins the text with 2 and then 3.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>5 Items</p></statement>
+          <feedback><p>Java reads this line from left to right.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="basics-math" label="basics-math">
+    <title>Split a bill and build a receipt</title>
+    <p>Recall the C++ bill split. Both inputs to the first divide are whole numbers. The second line turns the bill into a decimal first.</p>
+    <program language="cpp"><![CDATA[
+      int bill = 18;
+      std::cout << bill / 4 << " ";
+      std::cout << static_cast<double>(bill) / 4;
+    ]]></program>
+
+    <exercise xml:id="basics-divide" label="basics-divide">
+      <title>Trace the share</title>
+      <statement><p>What two amounts will you see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>4 4.5</c></p></statement>
+          <feedback><p>The second divide keeps the half.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4.5 4.5</c></p></statement>
+          <feedback><p>Look at the type of each input on the first line.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4 4</c></p></statement>
+          <feedback><p>The cast on the last line changes the math.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>In Java, write <c>(double) bill / 4</c> to keep the half. A fixed rate uses <c>final</c> where C++ uses <c>const</c>. Use <c>%.2f</c> to show two places after the point.</p>
+    <program language="java"><![CDATA[
+      final double TAX = 0.075;
+      double cost = 20.0;
+      System.out.printf("$%.2f%n", cost + cost * TAX);
+    ]]></program>
+
+    <exercise xml:id="basics-receipt" label="basics-receipt" language="java" indentation="show">
+      <title>Build the receipt</title>
+      <statement><p>Use the price to find the cost of three items. Take 10 percent off. Show the new cost before tax.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>double price = 12.50;</cline></block>
+        <block order="4"><cline>double cost = price * 3;</cline></block>
+        <block order="1"><cline>double sale = cost - cost * 0.10;</cline></block>
+        <block order="2"><cline>System.out.printf("$%.2f%n", sale);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="basics-sale" label="basics-sale">
+      <title>Coding studio</title>
+      <statement><p>Fix the two lines marked TODO. Apply the discount first. Then add tax on the sale price. The sample should show $36.28.</p></statement>
+      <program xml:id="basics-sale-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class Receipt {
+              public static double total(double price, int count,
+                                         double discount, double tax) {
+                  double cost = price * count;
+                  double sale = cost;  // TODO take off the discount
+                  return sale;         // TODO add tax
+              }
+
+              public static void main(String[] args) {
+                  double due = total(12.50, 3, 0.10, 0.075);
+                  System.out.printf("$%.2f%n", due);
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void regular() {
+                  String actual = String.valueOf(Math.round(100 * Receipt.total(5, 2, 0, 0)));
+                  assertTrue(getResults("1000", actual, "Two items in cents", actual.equals("1000")));
+              }
+              @Test
+              public void sale() {
+                  String actual = String.valueOf(Math.round(100 * Receipt.total(12.5, 3, .1, .075)));
+                  assertTrue(getResults("3628", actual, "Discount first, then tax, in cents", actual.equals("3628")));
+              }
+              @Test
+              public void tax() {
+                  String actual = String.valueOf(Math.round(100 * Receipt.total(20, 1, 0, .075)));
+                  assertTrue(getResults("2150", actual, "Full price with tax in cents", actual.equals("2150")));
+              }
+              @Test
+              public void free() {
+                  String actual = String.valueOf(Math.round(100 * Receipt.total(8, 1, 1, .1)));
+                  assertTrue(getResults("0", actual, "Full discount", actual.equals("0")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+
+    <exercise xml:id="basics-profile" label="basics-profile">
+      <title>Try it on your own</title>
+      <statement><p>Add a name and an item count to your receipt. Read both from the keyboard. Print the name and the total on two lines. Try a name with a space.</p></statement>
+      <hint><p>Read the full name first. Use a made-up name.</p></hint>
+    </exercise>
+
+    <exercise xml:id="basics-budget" label="basics-budget">
+      <title>Plan a weekly budget</title>
+      <statement><p>Start with $500 in pay. Spend $100, $60, and $25, then save $50. Write a C++ plan for what is left. Build it in Java and print the mean cost of the three bills too.</p></statement>
+      <hint><p>Use a double for each cost. The bills add up to $185. You should have $265 left and a mean cost of $61.67.</p></hint>
+    </exercise>
+
+    <exercise xml:id="basics-exit" label="basics-exit">
+      <title>Exit ticket</title>
+      <statement><p>You split $19 among four people. Which Java line keeps each cent?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>double share = 19 / 4;</c></p></statement>
+          <feedback><p>The divide happens before the result is stored.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>double share = (double) (19 / 4);</c></p></statement>
+          <feedback><p>The cast comes too late.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>double share = 19.0 / 4;</c></p></statement>
+          <feedback><p>One input is a double. Each share is 4.75.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+</chapter>

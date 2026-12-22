@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: Student 6. Based on Programming I, Chapter 5 part 2 and the Chapter 7 file labs. -->
+<chapter xml:id="ch-files" label="ch-files">
+  <title>Files</title>
+
+  <section xml:id="files-cpp" label="files-cpp">
+    <title>Warm-up with a score file</title>
+    <p>A file keeps data when the program ends. Make a plain text file named <c>scores.txt</c> in your run folder. Put 85, 92, and 76 on three lines. Use one number per line with no commas.</p>
+    <program language="cpp"><![CDATA[
+      #include <fstream>
+      #include <iostream>
+      int main() {
+          std::ifstream in("scores.txt");
+          if (!in) {
+              std::cout << "Check the file";
+              return 1;
+          }
+          int score, sum = 0, count = 0;
+          while (in >> score) {
+              sum += score;
+              count++;
+          }
+          std::cout << count << " " << sum;
+      }
+    ]]></program>
+
+    <exercise xml:id="files-read" label="files-read">
+      <title>Follow the read</title>
+      <statement><p>What will you see with the three scores?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>4 329</p></statement>
+          <feedback><p>The last score counts once. A failed read skips the body.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>3 253</p></statement>
+          <feedback><p>All three reads worked. The next one failed.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>2 177</p></statement>
+          <feedback><p>The last read works even if there is no new line at the end.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Check the read itself. A test like <c>!in.eof()</c> can let a loop run once too often. A failed read could leave you using an old value.</p>
+
+    <exercise xml:id="files-empty" label="files-empty">
+      <title>Try an empty file</title>
+      <statement><p>Point the code at a new, empty file. Trace the count and total. Then try a file name that does not exist.</p></statement>
+      <hint><p>An open file with no scores gives two zeros. A missing file takes the error path.</p></hint>
+    </exercise>
+  </section>
+
+  <section xml:id="files-java" label="files-java">
+    <title>Read and write in Java</title>
+    <p>Java can give a <c>File</c> to a <c>Scanner</c>. The check <c>hasNextInt()</c> looks for a whole number. The read <c>nextInt()</c> takes it. The try block closes the scanner when the block ends.</p>
+    <program language="java"><![CDATA[
+      import java.io.File;
+      import java.io.FileNotFoundException;
+      import java.util.Scanner;
+
+      public class ReadScores {
+          public static void main(String[] args) {
+              try (Scanner in = new Scanner(new File("scores.txt"))) {
+                  int count = 0;
+                  while (in.hasNextInt()) {
+                      int score = in.nextInt();
+                      System.out.println(score);
+                      count++;
+                  }
+                  System.out.println("Scores read " + count);
+              } catch (FileNotFoundException e) {
+                  System.out.println("Check the file name and folder");
+              }
+          }
+      }
+    ]]></program>
+
+    <exercise xml:id="files-token" label="files-token">
+      <title>Check a bad line</title>
+      <statement><p>The file holds 85, the word skip, then 76 on three lines. How many scores will this loop read?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>1</p></statement>
+          <feedback><p>It stops when the next bit of text is not an int.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>2</p></statement>
+          <feedback><p>This loop has no step that skips a word.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>3</p></statement>
+          <feedback><p>The word cannot be read as a score.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Recall how C++ writes a report with <c>ofstream</c>. Give the report its own name to keep your input safe. A new write can replace old text.</p>
+    <program language="cpp"><![CDATA[
+      std::ofstream out("report.txt");
+      out << "Scores read " << count << "\n";
+      out.close();
+    ]]></program>
+
+    <exercise xml:id="files-protect" label="files-protect">
+      <title>Protect your data</title>
+      <statement><p>What could go wrong if you used scores.txt for both the input and the report?</p></statement>
+      <hint><p>The write could wipe out the scores you still need.</p></hint>
+    </exercise>
+    <p>In Java, a <c>PrintWriter</c> can write text. The try block closes it for you. Place this code in a method with <c>throws java.io.IOException</c> after its input list. That tells Java the caller will handle any file error.</p>
+
+    <exercise xml:id="files-write" label="files-write" language="java" indentation="show">
+      <title>Write a Java report</title>
+      <statement><p>Count is set. Build the block that writes one line. Pick the file name first.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>String path = "report.txt";</cline></block>
+        <block order="4"><cline>try (java.io.PrintWriter out = new java.io.PrintWriter(path)) {</cline></block>
+        <block order="1"><cline>    out.println("Scores read " + count);</cline></block>
+        <block order="2"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+  </section>
+
+  <section xml:id="files-analyze" label="files-analyze">
+    <title>Build a file report</title>
+    <p>For practice, a scanner can read a short text sample in place of a file. The loop works the same way. Here a blank sample should give the words No scores.</p>
+
+    <exercise xml:id="files-mean" label="files-mean">
+      <title>Coding studio</title>
+      <statement><p>Add each score to the sum and update the count. Guard against an empty file. Give the mean as text. For 85 and 92, return 88.5.</p></statement>
+      <program xml:id="files-mean-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          import java.util.Scanner;
+          public class FileStats {
+              public static String average(Scanner in) {
+                  int sum = 0, count = 0;
+                  while (in.hasNextInt()) {
+                      int score = in.nextInt();
+                      // Update both values here.
+                  }
+                  if (count == 0) return "No scores";
+                  return String.valueOf((double) sum / count);
+              }
+
+              public static void main(String[] args) {
+                  try (Scanner in = new Scanner("85 92")) {
+                      System.out.println(average(in));
+                  }
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void blank() {
+                  String actual = String.valueOf(FileStats.average(new java.util.Scanner("")));
+                  assertTrue(getResults("No scores", actual, "An empty file", actual.equals("No scores")));
+              }
+              @Test
+              public void single() {
+                  String actual = String.valueOf(FileStats.average(new java.util.Scanner("0")));
+                  assertTrue(getResults("0.0", actual, "A real zero", actual.equals("0.0")));
+              }
+              @Test
+              public void two() {
+                  String actual = String.valueOf(FileStats.average(new java.util.Scanner("85 92")));
+                  assertTrue(getResults("88.5", actual, "A mean with a half", actual.equals("88.5")));
+              }
+              @Test
+              public void three() {
+                  String actual = String.valueOf(FileStats.average(new java.util.Scanner("60 80 100")));
+                  assertTrue(getResults("80.0", actual, "Read all three scores", actual.equals("80.0")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+
+    <exercise xml:id="files-full" label="files-full">
+      <title>Use a real file</title>
+      <statement><p>Use the file code above to call <c>FileStats.average(in)</c> with a real file. Try ten scores from 10 to 100 in steps of 10. Then add the high and low to your report. Write it to a new file.</p></statement>
+      <hint><p>Replace the read loop in ReadScores with the call. For the extra work, track the first score before you compare. Expect a mean of 55, a high of 100, and a low of 10.</p></hint>
+    </exercise>
+
+    <exercise xml:id="files-expenses" label="files-expenses">
+      <title>Try the weekly expense lab</title>
+      <statement><p>Write seven costs to a new file. Use 30 for six days and 65.75 for one day. Close the file and read it back. Print the sum and the mean to two places.</p></statement>
+      <hint><p>Use nextDouble() for costs. Look for $245.75 and $35.11.</p></hint>
+    </exercise>
+
+    <exercise xml:id="files-exit" label="files-exit">
+      <title>Exit ticket</title>
+      <statement><p>The file has one full name on each line. Which Java pair keeps the spaces in each name?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>hasNextInt()</c> and <c>nextInt()</c></p></statement>
+          <feedback><p>Names are text.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>hasNextLine()</c> and <c>nextLine()</c></p></statement>
+          <feedback><p>Each read keeps the whole line.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>hasNext()</c> and <c>next()</c></p></statement>
+          <feedback><p>A word read stops at a space.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+</chapter>

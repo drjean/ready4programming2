@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: drjean. Based on the Programming I student directory and score report labs, extended to Java classes. -->
+<chapter xml:id="ch-classes" label="ch-classes">
+  <title>First Java Classes</title>
+
+  <section xml:id="classes-cpp" label="classes-cpp">
+    <title>Warm-up with a student list</title>
+    <p>Think back to two C++ arrays that work as a pair. The same index links a name to a score. Our goal is to keep those two things together as the list grows.</p>
+    <program language="cpp"><![CDATA[
+      std::string names[] = {"Mia", "Kai", "Jo"};
+      int scores[] = {84, 91, 78};
+      int best = 0;
+      for (int i = 1; i < 3; i++) {
+          if (scores[i] > scores[best]) best = i;
+      }
+      std::cout << names[best] << " " << scores[best];
+    ]]></program>
+
+    <exercise xml:id="classes-pair" label="classes-pair">
+      <title>Trace the two lists</title>
+      <statement><p>Which pair goes on the report?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>Mia 91</p></statement>
+          <feedback><p>The score and name need the same index.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Kai 91</p></statement>
+          <feedback><p>The high score is at index 1. Kai has that index too.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Jo 78</p></statement>
+          <feedback><p>Jo is the last entry. Check for the high score.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="classes-mix" label="classes-mix">
+      <title>Find a risk</title>
+      <statement><p>Swap just the first two names on paper. Run the trace again. What goes wrong?</p></statement>
+      <hint><p>The high score stays at index 1. Who gets credit for it now?</p></hint>
+    </exercise>
+  </section>
+
+  <section xml:id="classes-object" label="classes-object">
+    <title>Keep each pair in one Java object</title>
+    <p>A class is a plan for a new type. An object is one thing made from that plan. A field is a value kept in the object. Here each student has a name and a score.</p>
+    <program language="java"><![CDATA[
+      class Student {
+          private String name;
+          private int score;
+
+          Student(String name, int score) {
+              this.name = name;
+              this.score = score;
+          }
+
+          String report() {
+              return name + " " + score;
+          }
+      }
+    ]]></program>
+
+    <exercise xml:id="classes-fields" label="classes-fields">
+      <title>Find the fields</title>
+      <statement><p>Which two values stay in the object after it is built?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>name</c> and <c>score</c></p></statement>
+          <feedback><p>The two lines marked private set up the fields.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Student</c> and <c>report</c></p></statement>
+          <feedback><p>One names the class. One names a method.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>String</c> and <c>int</c></p></statement>
+          <feedback><p>Those are types. Look for the names that follow them.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>The constructor sets the first values. Its name matches the class name. The word <c>this</c> means the object we are working on. In <c>this.score = score;</c>, the left side is a field and the right side is the input.</p>
+
+    <exercise xml:id="classes-build" label="classes-build" language="java" indentation="show">
+      <title>Build a small class</title>
+      <statement><p>Make a class with one field. Set that field when the new object is made.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>class Mark {</cline></block>
+        <block order="4"><cline>    private int score;</cline></block>
+        <block order="5"><cline>    Mark(int score) {</cline></block>
+        <block order="1"><cline>        this.score = score;</cline></block>
+        <block order="2"><cline>    }</cline><cline>}</cline></block>
+      </blocks>
+    </exercise>
+    <p>Use <c>new</c> to make an object. The dot calls a method on that object. An instance method can use the fields of the object that got the call.</p>
+    <program language="java"><![CDATA[
+      Student a = new Student("Mia", 84);
+      Student b = new Student("Kai", 91);
+      System.out.println(b.report());
+    ]]></program>
+
+    <exercise xml:id="classes-which" label="classes-which">
+      <title>Pick the object</title>
+      <statement><p>Which change prints Mia 84?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>Change 91 to 84.</p></statement>
+          <feedback><p>That would print Kai 84.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Make a third student.</p></statement>
+          <feedback><p>The print line still calls b.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Call <c>a.report()</c> in the print line.</p></statement>
+          <feedback><p>The call now uses Mia's fields.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="classes-studio" label="classes-studio">
+    <title>Build a small grade book</title>
+    <p>In C++, a function can check that a new score is in range. Use that same rule in a Java method. Mark the fields <c>private</c> so code in a separate class goes through the method to change a score.</p>
+
+    <exercise xml:id="classes-record" label="classes-record">
+      <title>Coding studio</title>
+      <statement><p>Fix the constructor so it saves the score. Let the update method accept 0 through 100. A bad update must leave the old score in place. The sample should print Mia 90 and Kai 91.</p></statement>
+      <program xml:id="classes-record-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class GradeEntry {
+              private String name;
+              private int score;
+
+              public GradeEntry(String name, int score) {
+                  this.name = name;
+                  this.score = 0; // Use the given score.
+              }
+
+              public void update(int next) {
+                  score = next;   // Check the range first.
+              }
+
+              public String report() {
+                  return name + " " + score;
+              }
+
+              public static void main(String[] args) {
+                  GradeEntry a = new GradeEntry("Mia", 84);
+                  GradeEntry b = new GradeEntry("Kai", 91);
+                  a.update(90);
+                  b.update(105);
+                  System.out.println(a.report());
+                  System.out.println(b.report());
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              private String after(int n) {
+                  GradeEntry e = new GradeEntry("Mia", 84);
+                  e.update(n);
+                  return e.report();
+              }
+              private String pair() {
+                  GradeEntry a = new GradeEntry("Ada", 40);
+                  GradeEntry b = new GradeEntry("Jo", 42);
+                  a.update(50);
+                  return a.report() + " " + b.report();
+              }
+              @Test
+              public void start() {
+                  String actual = String.valueOf(new GradeEntry("Kai", 91).report());
+                  assertTrue(getResults("Kai 91", actual, "Use the start score", actual.equals("Kai 91")));
+              }
+              @Test
+              public void zero() {
+                  String actual = String.valueOf(after(0));
+                  assertTrue(getResults("Mia 0", actual, "Accept zero", actual.equals("Mia 0")));
+              }
+              @Test
+              public void max() {
+                  String actual = String.valueOf(after(100));
+                  assertTrue(getResults("Mia 100", actual, "Accept 100", actual.equals("Mia 100")));
+              }
+              @Test
+              public void negative() {
+                  String actual = String.valueOf(after(-1));
+                  assertTrue(getResults("Mia 84", actual, "Ignore a low value", actual.equals("Mia 84")));
+              }
+              @Test
+              public void tooBig() {
+                  String actual = String.valueOf(after(101));
+                  assertTrue(getResults("Mia 84", actual, "Ignore a high value", actual.equals("Mia 84")));
+              }
+              @Test
+              public void separate() {
+                  String actual = String.valueOf(pair());
+                  assertTrue(getResults("Ada 50 Jo 42", actual, "Keep two scores apart", actual.equals("Ada 50 Jo 42")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+    <p>Put objects in an array to keep the pairs in order. Each trip through the loop picks one full record. Add these lines at the end of <c>main</c> in your lab.</p>
+    <program language="java"><![CDATA[
+      GradeEntry[] book = {a, b};
+      for (GradeEntry entry : book) {
+          System.out.println(entry.report());
+      }
+    ]]></program>
+
+    <exercise xml:id="classes-final" label="classes-final">
+      <title>Your final report</title>
+      <statement><p>Add Jo with a score of 78. Read a new score for Jo from the keyboard. Print all three records. Try 100, then 101. Explain why Jo keeps 100.</p></statement>
+      <hint><p>Call update twice on the same object. Put that object in the book. Use the loop to print all three names and scores.</p></hint>
+    </exercise>
+
+    <exercise xml:id="classes-exit" label="classes-exit">
+      <title>Exit ticket</title>
+      <statement><p>Why can you swap two records in the book and still trust the scores?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>The first name always has the high score.</p></statement>
+          <feedback><p>A list can use any order.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Each object keeps a name and a score together.</p></statement>
+          <feedback><p>Moving one entry keeps its fields together.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>All objects share one score.</p></statement>
+          <feedback><p>Each object has its own score field.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="classes-reflect" label="classes-reflect">
+      <title>Look back</title>
+      <statement><p>Pick a C++ lab you can now write in Java. Name one step that stayed the same, one that changed, and one question to take to Programming II.</p></statement>
+      <hint><p>Try the weekly steps lab. What fields and methods would you give a Day object?</p></hint>
+    </exercise>
+  </section>
+</chapter>

@@ -2,5 +2,6 @@
 <publication>
   <html>
     <platform host="runestone"/>
+    <knowl exercise-inline="no"/>
   </html>
 </publication>

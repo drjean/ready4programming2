@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: drjean. Based on the Programming I review prompts from Chapters 2 through 7. -->
+<chapter xml:id="ch-ready" label="ch-ready">
+  <title>Readiness Check</title>
+
+  <section xml:id="ready-cpp" label="ready-cpp">
+    <title>Trace C++ with your notes closed</title>
+    <p>Use paper for this check. Write down each skill you want to review. A missed question helps you pick a place to start.</p>
+    <program language="cpp"><![CDATA[
+      int boxes = 18 / 4;
+      int left = 18 % 4;
+      std::cout << boxes << " " << left;
+    ]]></program>
+
+    <exercise xml:id="ready-boxes" label="ready-boxes">
+      <title>Packing boxes</title>
+      <statement><p>Each box holds four items. What will the code print?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>4 2</c></p></statement>
+          <feedback><p>Four full boxes hold 16 items. Two items are left.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4.5 0</c></p></statement>
+          <feedback><p>Two whole numbers give a whole number here.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>2 4</c></p></statement>
+          <feedback><p>The full box count comes first.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <program language="cpp"><![CDATA[
+      int total = 0;
+      for (int n = 1; n <= 3; ++n) {
+          if (n != 2) total += n;
+      }
+      std::cout << total;
+    ]]></program>
+
+    <exercise xml:id="ready-trace" label="ready-trace">
+      <title>Trace the loop</title>
+      <statement><p>Which list shows the total after each trip through the loop?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>1, 3, 6</c></p></statement>
+          <feedback><p>The test skips the addition when n is 2.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>1, 1, 4</c></p></statement>
+          <feedback><p>Add 1, skip 2, then add 3.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>1, 1, 1</c></p></statement>
+          <feedback><p>The loop runs once more when n is 3.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      int points(int x) { return x + 2; }
+      int main() {
+          int a[] = {6, 8, 9};
+          std::cout << points(a[1]);
+      }
+    ]]></program>
+
+    <exercise xml:id="ready-call" label="ready-call">
+      <title>Trace a call</title>
+      <statement><p>Trace the two lines in <c>main</c>. What value comes back?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>8</p></statement>
+          <feedback><p>That is the input. Now add two.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>11</p></statement>
+          <feedback><p>Index 1 picks the second item.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>10</p></statement>
+          <feedback><p>The second item is 8. The function adds 2.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="ready-java" label="ready-java">
+    <title>Read the same ideas in Java</title>
+    <p>Look for signs you know. In Java, <c>int</c>, <c>%</c>, and <c>for</c> still do the same jobs. An array is a row of values, and its first spot is 0.</p>
+    <program language="java"><![CDATA[
+      int[] scores = {69, 70, 90};
+      int count = 0;
+      for (int s : scores) {
+          if (s >= 70) count++;
+      }
+      System.out.println(count);
+    ]]></program>
+
+    <exercise xml:id="ready-count" label="ready-count">
+      <title>Read a Java loop</title>
+      <statement><p>The loop takes one score at a time. What will it print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>1</p></statement>
+          <feedback><p>Check the score right on the cut line.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>2</p></statement>
+          <feedback><p>Both 70 and 90 count.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>3</p></statement>
+          <feedback><p>The first score is too low.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A file can hold one score per line. Each time a read works, we add that score to the total. To find the mean, divide the total by the count.</p>
+
+    <exercise xml:id="ready-empty" label="ready-empty">
+      <title>Plan a file report</title>
+      <statement><p>Your file is empty. What should the report do before it tries to find the mean?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>Show <q>No scores</q> and skip the math.</p></statement>
+          <feedback><p>There is no count to divide by.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Give a mean of zero.</p></statement>
+          <feedback><p>A score of zero and no scores mean two different things.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Divide the total by the count.</p></statement>
+          <feedback><p>The count is zero. Check it first.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="ready-path" label="ready-path">
+    <title>Pick your next lesson</title>
+    <p>Circle the first check that slowed you down. Use these links to find a short review. Then try that check again.</p>
+    <p>For boxes, start with <xref ref="ch-basics" text="title"/>. For the loop, check <xref ref="ch-choices" text="title"/> and <xref ref="ch-loops" text="title"/>.</p>
+
+    <exercise xml:id="ready-retry" label="ready-retry">
+      <title>Check your plan</title>
+      <statement><p>Change 18 items to 23. Keep four items per box. Show how you got your new answers.</p></statement>
+      <hint><p>Five full boxes use 20 items. What is left?</p></hint>
+    </exercise>
+    <p>For the call, try <xref ref="ch-methods" text="title"/>. For scores, try <xref ref="ch-arrays" text="title"/> or <xref ref="ch-files" text="title"/>. If all five felt easy, try <xref ref="ch-classes" text="title"/>.</p>
+
+    <exercise xml:id="ready-exit" label="ready-exit">
+      <title>Exit ticket</title>
+      <statement><p>Write down the lesson you picked and one thing you will try there. If you got all five right, explain one answer to a friend.</p></statement>
+      <hint><p>Use a new input so your friend can try it too.</p></hint>
+    </exercise>
+  </section>
+</chapter>

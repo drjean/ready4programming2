@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: Student 4. Based on Programming I, Chapter 6, student score functions and function toolbox. -->
+<chapter xml:id="ch-methods" label="ch-methods">
+  <title>Functions and Methods</title>
+
+  <section xml:id="methods-cpp" label="methods-cpp">
+    <title>Warm-up with score functions</title>
+    <p>Give each job a name. A C++ function can check a score, find a mean, or show a report. A parameter is a name for an input. An argument is the value you send in.</p>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      double mean(int a, int b);
+      int main() {
+          std::cout << mean(80, 91);
+      }
+      double mean(int a, int b) {
+          return (a + b) / 2.0;
+      }
+    ]]></program>
+
+    <exercise xml:id="methods-parts" label="methods-parts">
+      <title>Find the call</title>
+      <statement><p>Which part sends two scores to the function?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>double mean(int a, int b);</c></p></statement>
+          <feedback><p>This first line is a plan called a prototype. It tells C++ what to expect.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>mean(80, 91)</c></p></statement>
+          <feedback><p>The call sends 80 to a and 91 to b.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>return (a + b) / 2.0;</c></p></statement>
+          <feedback><p>This sends a value back to the caller.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>When C++ passes an <c>int</c> by value, the function gets a copy. A name has a scope. That is the part of the code where you can use that name.</p>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      void addPoint(int score) {
+          score++;
+      }
+      int main() {
+          int mark = 69;
+          addPoint(mark);
+          std::cout << mark;
+      }
+    ]]></program>
+
+    <exercise xml:id="methods-copy" label="methods-copy">
+      <title>Trace the copy</title>
+      <statement><p>What does the last line print?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>69</p></statement>
+          <feedback><p>The copy went up. The value in main stayed the same.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>70</p></statement>
+          <feedback><p>That would work with an int reference in C++.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>0</p></statement>
+          <feedback><p>The call leaves mark alone.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+
+  <section xml:id="methods-java" label="methods-java">
+    <title>Return a value in Java</title>
+    <p>A Java method is a job in a class. A <c>static</c> method belongs to the class. We can call it from <c>main</c> here. Java needs no separate prototype.</p>
+    <program language="java"><![CDATA[
+      public class Points {
+          public static void main(String[] args) {
+              int mark = 69;
+              mark = addPoint(mark);
+              System.out.println(mark);
+          }
+
+          static int addPoint(int score) {
+              return score + 1;
+          }
+      }
+    ]]></program>
+
+    <exercise xml:id="methods-scope" label="methods-scope">
+      <title>Follow the result</title>
+      <statement><p>Why can Java show 70 here?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>A method can change any name in main.</p></statement>
+          <feedback><p>The method gets a copy of the number.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The name score is shared with main.</p></statement>
+          <feedback><p>The name score lives only in addPoint.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>The caller saves the result back in mark.</p></statement>
+          <feedback><p>The method sends back 70. The line with = keeps it.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A method marked <c>void</c> does a job with no value to send back. A method marked <c>boolean</c> can answer a yes or no question.</p>
+
+    <exercise xml:id="methods-valid" label="methods-valid" language="java" indentation="show">
+      <title>Make a score check</title>
+      <statement><p>Build a Java method. First reject scores below 0. Then check the top limit.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>static boolean valid(int s) {</cline></block>
+        <block order="4"><cline>    if (s &lt; 0) return false;</cline></block>
+        <block order="1"><cline>    return s &lt;= 100;</cline></block>
+        <block order="2"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+  </section>
+
+  <section xml:id="methods-report" label="methods-report">
+    <title>Build a score report</title>
+    <p>Recall the C++ steps. Check two scores, find their mean, and print a report. In Java, give each job its own method. Keep the math apart from the print line so you can use the value again.</p>
+
+    <exercise xml:id="methods-scores" label="methods-scores">
+      <title>Coding studio</title>
+      <statement><p>Fix the range check and the mean. A score can be 0 through 100. Call the report with 80 and 91, then 80 and 105. Look for 85.50 and Bad score.</p></statement>
+      <program xml:id="methods-scores-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class Scores {
+              public static boolean valid(int s) {
+                  return s >= 0; // Check the top end too.
+              }
+
+              public static double mean(int a, int b) {
+                  return (a + b) / 2; // Keep the half point.
+              }
+
+              static void report(String name, int a, int b) {
+                  if (valid(a) && valid(b))
+                      System.out.printf("%s %.2f%n", name, mean(a, b));
+                  else
+                      System.out.println("Bad score");
+              }
+
+              public static void main(String[] args) {
+                  report("Sam Lee", 80, 91);
+                  report("Sam Lee", 80, 105);
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void low() {
+                  String actual = String.valueOf(Scores.valid(-1));
+                  assertTrue(getResults("false", actual, "Below zero", actual.equals("false")));
+              }
+              @Test
+              public void zero() {
+                  String actual = String.valueOf(Scores.valid(0));
+                  assertTrue(getResults("true", actual, "Zero counts", actual.equals("true")));
+              }
+              @Test
+              public void full() {
+                  String actual = String.valueOf(Scores.valid(100));
+                  assertTrue(getResults("true", actual, "Full score", actual.equals("true")));
+              }
+              @Test
+              public void high() {
+                  String actual = String.valueOf(Scores.valid(101));
+                  assertTrue(getResults("false", actual, "Over 100", actual.equals("false")));
+              }
+              @Test
+              public void odd() {
+                  String actual = String.valueOf(Scores.mean(80, 91));
+                  assertTrue(getResults("85.5", actual, "Keep a half point", actual.equals("85.5")));
+              }
+              @Test
+              public void pair() {
+                  String actual = String.valueOf(Scores.mean(0, 100));
+                  assertTrue(getResults("50.0", actual, "Use both scores", actual.equals("50.0")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+
+    <exercise xml:id="methods-toolbox" label="methods-toolbox">
+      <title>Try the function toolbox</title>
+      <statement><p>In C++, write two functions named larger. Let one take two whole numbers and one take two decimals. Make the same pair in Java. Call both.</p></statement>
+      <hint><p>Using one name with two input lists is called overloading. Try larger(4, 9) and larger(4.5, 4.2).</p></hint>
+    </exercise>
+
+    <exercise xml:id="methods-exit" label="methods-exit">
+      <title>Exit ticket</title>
+      <statement><p>You want to save an average and use it in a later step. Which method fits?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>void show(double avg)</c></p></statement>
+          <feedback><p>A void method sends no value back.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>double mean(int a, int b)</c></p></statement>
+          <feedback><p>A double can keep the half point and go back to the caller.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>boolean valid(int s)</c></p></statement>
+          <feedback><p>This answers a yes or no question.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+</chapter>

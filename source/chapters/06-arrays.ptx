@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: Student 5. Based on Programming I, Chapters 7 and 8, temperatures, steps, seats, and lockers. -->
+<chapter xml:id="ch-arrays" label="ch-arrays">
+  <title>Arrays</title>
+
+  <section xml:id="arrays-cpp" label="arrays-cpp">
+    <title>Warm-up with seven days</title>
+    <p>In C++, an array keeps a set of values of one type. Each spot has a number called an index. Start at 0. A week has seven days, so its last index is 6.</p>
+    <program language="cpp"><![CDATA[
+      int temp[] = {72, 75, 69, 74, 78, 80, 71};
+      int high = temp[0];
+      for (int i = 1; i < 7; i++) {
+          if (temp[i] > high) high = temp[i];
+      }
+      std::cout << high;
+    ]]></program>
+
+    <exercise xml:id="arrays-high" label="arrays-high">
+      <title>Trace the high</title>
+      <statement><p>What is in <c>high</c> just after the loop checks index 2?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>69</p></statement>
+          <feedback><p>That is the value just read. It is lower than the best so far.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>75</p></statement>
+          <feedback><p>The first three values are 72, 75, and 69.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>80</p></statement>
+          <feedback><p>The loop has yet to reach that day.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Start with a real value from the list when you know it has at least one item. Starting at zero can fail on a cold day.</p>
+
+    <exercise xml:id="arrays-cold" label="arrays-cold">
+      <title>Try three cold days</title>
+      <statement><p>Trace the same plan with −8, −3, and −5. Change the loop bound to 3. Try it once with high set to zero and once with the first value.</p></statement>
+      <hint><p>Zero would win even though no day reached zero. The right high is −3.</p></hint>
+    </exercise>
+  </section>
+
+  <section xml:id="arrays-java" label="arrays-java">
+    <title>Walk through an array in Java</title>
+    <p>In Java, put the brackets with the type. An array knows its own size. Use <c>.length</c> to read it. If you use an index past the end, Java stops with an error.</p>
+    <program language="java"><![CDATA[
+      int[] temp = {72, 75, 69, 74, 78, 80, 71};
+      int sum = 0;
+      for (int i = 0; i < temp.length; i++) {
+          sum += temp[i];
+      }
+      System.out.println((double) sum / temp.length);
+    ]]></program>
+
+    <exercise xml:id="arrays-bounds" label="arrays-bounds">
+      <title>Find the end</title>
+      <statement><p>Which line picks the last day for any week with at least one value?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>temp[temp.length - 1]</c></p></statement>
+          <feedback><p>A length of 7 gives index 6.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>temp[temp.length]</c></p></statement>
+          <feedback><p>This steps past the last value.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>temp[1]</c></p></statement>
+          <feedback><p>That picks the second day.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>A for-each loop gives you one value at a time. It works well when you only need to read the list. Use an index when the spot itself matters.</p>
+
+    <exercise xml:id="arrays-sum" label="arrays-sum" language="java" indentation="show">
+      <title>Put the steps in order</title>
+      <statement><p>Find the total in a Java method. Use each value just once.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>static int total(int[] steps) {</cline></block>
+        <block order="4"><cline>    int sum = 0;</cline></block>
+        <block order="5"><cline>    for (int day : steps) sum += day;</cline></block>
+        <block order="1"><cline>    return sum;</cline></block>
+        <block order="2"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="arrays-goal" label="arrays-goal">
+      <title>Coding studio</title>
+      <statement><p>Count days with 10,000 steps or more. Fix both the loop bound and the goal check. The five sample days should give three good days.</p></statement>
+      <program xml:id="arrays-goal-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class Steps {
+              public static int goodDays(int[] steps) {
+                  int count = 0;
+                  for (int i = 0; i < steps.length - 1; i++) {
+                      if (steps[i] > 10000) count++;
+                  }
+                  return count;
+              }
+
+              public static void main(String[] args) {
+                  int[] week = {10000, 8000, 12000, 3000, 10500};
+                  System.out.println(goodDays(week));
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void none() {
+                  String actual = String.valueOf(Steps.goodDays(new int[]{}));
+                  assertTrue(getResults("0", actual, "No days", actual.equals("0")));
+              }
+              @Test
+              public void match() {
+                  String actual = String.valueOf(Steps.goodDays(new int[]{10000}));
+                  assertTrue(getResults("1", actual, "Right at the goal", actual.equals("1")));
+              }
+              @Test
+              public void last() {
+                  String actual = String.valueOf(Steps.goodDays(new int[]{20, 11000}));
+                  assertTrue(getResults("1", actual, "Check the last day", actual.equals("1")));
+              }
+              @Test
+              public void twice() {
+                  String actual = String.valueOf(Steps.goodDays(new int[]{10000, 9999, 10000}));
+                  assertTrue(getResults("2", actual, "Count both matches", actual.equals("2")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+  </section>
+
+  <section xml:id="arrays-more" label="arrays-more">
+    <title>Find a seat or a locker</title>
+    <p>A theater map has rows and seats. In C++, a grid uses two indexes. A 1 means open and a 0 means taken. Trace row 1, seat 2 with both counts starting at zero.</p>
+    <program language="cpp"><![CDATA[
+      int seats[3][4] = {{1, 1, 0, 1},
+                         {1, 0, 1, 1},
+                         {1, 1, 1, 0}};
+      std::cout << seats[1][2];
+    ]]></program>
+
+    <exercise xml:id="arrays-grid" label="arrays-grid">
+      <title>Find the seat</title>
+      <statement><p>What does the code print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>0</p></statement>
+          <feedback><p>The zero in the second row is at index 1.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>1</p></statement>
+          <feedback><p>Pick the second row, then its third spot.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>2</p></statement>
+          <feedback><p>The last index tells you where to look.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Java can store one array for each row. Visit the rows first. Then visit each seat in that row.</p>
+    <program language="java"><![CDATA[
+      int[][] seats = {{1, 1, 0, 1}, {1, 0, 1, 1}, {1, 1, 1, 0}};
+      int open = 0;
+      for (int[] row : seats) {
+          for (int seat : row) open += seat;
+      }
+      System.out.println(open);
+    ]]></program>
+
+    <exercise xml:id="arrays-map" label="arrays-map">
+      <title>Change the map</title>
+      <statement><p>Predict the count. Close the first seat and run the code again. How much did the count fall?</p></statement>
+      <hint><p>Each row starts with three open seats. Change just seats[0][0].</p></hint>
+    </exercise>
+    <p>In C++, a linear search checks one spot at a time. A binary search checks the middle of a sorted list. It drops half the search area at each step. The same plans work in Java.</p>
+    <program language="cpp"><![CDATA[
+      int codes[] = {210, 95, 340, 120};
+      int found = -1;
+      for (int i = 0; i < 4; i++) {
+          if (codes[i] == 340) { found = i; break; }
+      }
+    ]]></program>
+
+    <exercise xml:id="arrays-search" label="arrays-search">
+      <title>Search for a product</title>
+      <statement><p>Trace the C++ loop. Then write the same loop in Java with <c>int[] codes</c> and <c>codes.length</c>. Search for 340 and for 80.</p></statement>
+      <hint><p>You should get index 2 and then −1. The list is out of order, so scan each spot.</p></hint>
+    </exercise>
+    <p>To sort in C++, find the least value and swap it with the first one. Do the same for the rest of the list, one spot at a time. This is called selection sort. Java can use the same swaps.</p>
+    <program language="cpp"><![CDATA[
+      int sales[] = {210, 95, 340, 120};
+      int least = 0;
+      for (int i = 1; i < 4; i++) {
+          if (sales[i] < sales[least]) least = i;
+      }
+      int saved = sales[0];
+      sales[0] = sales[least];
+      sales[least] = saved;
+    ]]></program>
+
+    <exercise xml:id="arrays-swap" label="arrays-swap">
+      <title>Trace one pass</title>
+      <statement><p>What is the list after just one swap?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>95, 120, 210, 340</p></statement>
+          <feedback><p>That would take more than one pass.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>95, 210, 340, 120</p></statement>
+          <feedback><p>The least value trades spots with 210.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>95, 95, 340, 120</p></statement>
+          <feedback><p>The saved value goes back into the old spot.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <program language="java"><![CDATA[
+      int[] sales = {210, 95, 340, 120};
+      for (int start = 0; start < sales.length - 1; start++) {
+          int least = start;
+          for (int i = start + 1; i < sales.length; i++) {
+              if (sales[i] < sales[least]) least = i;
+          }
+          int saved = sales[start];
+          sales[start] = sales[least];
+          sales[least] = saved;
+      }
+    ]]></program>
+
+    <exercise xml:id="arrays-sort" label="arrays-sort">
+      <title>Run a relay</title>
+      <statement><p>Use a new row on paper for each pass. Write the Java list when start is 0, 1, then 2. Ask a partner to check one row or trace it a second time.</p></statement>
+      <hint><p>The first two spots should hold 95 and 120 after the second pass.</p></hint>
+    </exercise>
+    <p>Now try a binary search on a sorted list of lockers. The low and high indexes mark the part still in play. Use whole number math to find the middle.</p>
+    <program language="java"><![CDATA[
+      int[] lockers = {101, 115, 127, 140, 156, 168, 190, 205};
+      int low = 0, high = lockers.length - 1;
+      int mid = (low + high) / 2;
+      System.out.println(lockers[mid]);
+    ]]></program>
+
+    <exercise xml:id="arrays-exit" label="arrays-exit">
+      <title>Exit ticket</title>
+      <statement><p>The first middle value is 140. You need locker 168. Why can you drop all spots up to and including 140?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>All arrays come in order.</p></statement>
+          <feedback><p>An array can hold values in any order.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The target is an even number.</p></statement>
+          <feedback><p>Even numbers can be on either side.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>The values go up, and 168 is larger than 140.</p></statement>
+          <feedback><p>The next search starts at index 4. Try it.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+</chapter>

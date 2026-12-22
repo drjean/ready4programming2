@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project ptx-version="2" source="source" publication="publication" output-dir="output">
   <targets>
-    <target name="web" format="html" source="main.ptx" output-dir="web"/>
+    <target name="web" format="html" source="main.ptx" publication="web.ptx" output-dir="web"/>
     <target name="runestone" format="html" platform="runestone"
             source="main.ptx" publication="runestone.ptx"/>
   </targets>

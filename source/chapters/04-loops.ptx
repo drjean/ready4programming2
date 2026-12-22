@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lead: Student 3. Based on Programming I, Chapter 5, countdown, rating, steps, and theater labs. -->
+<chapter xml:id="ch-loops" label="ch-loops">
+  <title>Loops</title>
+
+  <section xml:id="loops-countdown" label="loops-countdown">
+    <title>Warm-up with a countdown</title>
+    <p>In C++, find the start, the test, the work, and the change. Trace each turn on paper. Make a row for the last test too.</p>
+    <program language="cpp"><![CDATA[
+      int n = 2;
+      while (n >= 0) {
+          std::cout << n << " ";
+          --n;
+      }
+      std::cout << "Launch!";
+    ]]></program>
+
+    <exercise xml:id="loops-last" label="loops-last">
+      <title>Find the last turn</title>
+      <statement><p>What is the value of <c>n</c> when the code prints Launch?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>0</p></statement>
+          <feedback><p>Zero still passes the test.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>−1</p></statement>
+          <feedback><p>After zero prints, the code takes away one. The test now fails.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>2</p></statement>
+          <feedback><p>That is the start. Trace all three turns.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Java reads the same test. A <c>while</c> checks first. A <c>do</c> loop runs its body once before it checks. That works well when we need at least one try.</p>
+    <program language="java"><![CDATA[
+      java.util.Scanner in = new java.util.Scanner("8 0 4");
+      int rating;
+      do {
+          rating = in.nextInt();
+      } while (rating < 1 || rating > 5);
+      System.out.println(rating);
+    ]]></program>
+
+    <exercise xml:id="loops-rate" label="loops-rate">
+      <title>Trace the movie ratings</title>
+      <statement><p>Which value ends the loop?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>8</p></statement>
+          <feedback><p>That is above 5. The loop asks again.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>0</p></statement>
+          <feedback><p>That is below 1. Try again.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>4</p></statement>
+          <feedback><p>Four is in range. Both parts of the test are false.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="loops-launch" label="loops-launch" language="java" indentation="show">
+      <title>Count down in Java</title>
+      <statement><p>Make the code print 2, 1, and 0 on separate lines. Print Launch! only once.</p></statement>
+      <blocks randomize="yes">
+        <block order="3"><cline>int n = 2;</cline></block>
+        <block order="4"><cline>while (n &gt;= 0) {</cline></block>
+        <block order="5"><cline>    System.out.println(n);</cline></block>
+        <block order="6"><cline>    n--;</cline></block>
+        <block order="1"><cline>}</cline></block>
+        <block order="2"><cline>System.out.println("Launch!");</cline></block>
+      </blocks>
+    </exercise>
+  </section>
+
+  <section xml:id="loops-steps" label="loops-steps">
+    <title>Count days and add steps</title>
+    <p>A counter tracks how many times a thing happens. A running total adds up the values. In this C++ loop, each trip reads one day. A minus one marks the end of the data.</p>
+    <program language="cpp"><![CDATA[
+      int steps, days = 0, total = 0;
+      while (std::cin >> steps && steps != -1) {
+          ++days;
+          total += steps;
+      }
+    ]]></program>
+
+    <exercise xml:id="loops-stop" label="loops-stop">
+      <title>Trace the stop mark</title>
+      <statement><p>The input is <c>3000 0 6000 -1</c>. What are the final values?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>3 days and 9000 steps</p></statement>
+          <feedback><p>Zero is a real day. The stop mark is left out.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>4 days and 8999 steps</p></statement>
+          <feedback><p>The test stops the loop before it adds minus one.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>2 days and 9000 steps</p></statement>
+          <feedback><p>A day can have zero steps.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>When you know the count, use a <c>for</c> loop. In Java, the three parts set the start, check the rule, and change the count. Here <c>continue</c> skips the rest of one turn. A <c>break</c> would end the loop.</p>
+    <program language="java"><![CDATA[
+      int logged = 0;
+      for (int day = 1; day <= 7; day++) {
+          if (day == 4) continue;
+          logged++;
+      }
+      System.out.println(logged);
+    ]]></program>
+
+    <exercise xml:id="loops-skip" label="loops-skip">
+      <title>Predict a change</title>
+      <statement><p>Replace <c>continue</c> with <c>break</c>. What will print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>6</p></statement>
+          <feedback><p>That was the count when only one day was skipped.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>3</p></statement>
+          <feedback><p>Days 1, 2, and 3 count. The loop stops on day 4.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>4</p></statement>
+          <feedback><p>Day 4 ends the loop before the count goes up.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="loops-week" label="loops-week">
+      <title>Build a weekly report</title>
+      <statement><p>Read seven step counts in Java. Show the total, the mean, and the count of days with at least 10,000 steps. Try six days at 10,000 and one at zero.</p></statement>
+      <hint><p>Use a Scanner with seven numbers. Divide the total by 7.0. Look for 60,000 steps, a mean of 8571.43, and six days at the goal.</p></hint>
+    </exercise>
+  </section>
+
+  <section xml:id="loops-theater" label="loops-theater">
+    <title>Print theater seats</title>
+    <p>A loop inside a loop is a nested loop. In this C++ plan, the outer loop picks a row. The inner loop starts at seat 1 each time.</p>
+    <program language="cpp"><![CDATA[
+      for (int r = 1; r <= 3; r++) {
+          for (int s = 1; s <= 4; s++) {
+              std::cout << "R" << r << "S" << s << " ";
+          }
+      }
+    ]]></program>
+
+    <exercise xml:id="loops-next" label="loops-next">
+      <title>Trace a row change</title>
+      <statement><p>Which seat comes right after R1S4?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>R1S5</p></statement>
+          <feedback><p>The seat number stops at 4.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>R2S4</p></statement>
+          <feedback><p>The inner loop starts over.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>R2S1</p></statement>
+          <feedback><p>The row goes up by one. Seats start at 1 again.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>Keep both loops in Java. Use <c>System.out.print</c> for each seat and <c>System.out.println()</c> for a line break at the end of a row.</p>
+
+    <exercise xml:id="loops-seats" label="loops-seats">
+      <title>Coding studio</title>
+      <statement><p>Fix the inner loop so it prints every seat. Add one to the count for each seat. For three rows of four, the count should be 12.</p></statement>
+      <program xml:id="loops-seats-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          // Firstname Lastname
+          public class Theater {
+              public static int show(int rows, int seats) {
+                  int count = 0;
+                  for (int r = 1; r <= rows; r++) {
+                      for (int s = 1; s < seats; s++) {
+                          System.out.print("R" + r + "S" + s + " ");
+                          // Update the count here.
+                      }
+                      System.out.println();
+                  }
+                  return count;
+              }
+
+              public static void main(String[] args) {
+                  System.out.println(show(3, 4));
+              }
+          }
+        ]]></code>
+        <tests><![CDATA[
+          import static org.junit.Assert.*;
+          import org.junit.Test;
+
+          public class RunestoneTests extends CodeTestHelper {
+              @Test
+              public void room() {
+                  String actual = String.valueOf(Theater.show(3, 4));
+                  assertTrue(getResults("12", actual, "Three rows of four", actual.equals("12")));
+              }
+              @Test
+              public void one() {
+                  String actual = String.valueOf(Theater.show(1, 1));
+                  assertTrue(getResults("1", actual, "One seat", actual.equals("1")));
+              }
+              @Test
+              public void empty() {
+                  String actual = String.valueOf(Theater.show(0, 4));
+                  assertTrue(getResults("0", actual, "No rows", actual.equals("0")));
+              }
+              @Test
+              public void wide() {
+                  String actual = String.valueOf(Theater.show(2, 5));
+                  assertTrue(getResults("10", actual, "Two rows of five", actual.equals("10")));
+              }
+          }
+        ]]></tests>
+      </program>
+    </exercise>
+
+    <exercise xml:id="loops-exit" label="loops-exit">
+      <title>Exit ticket</title>
+      <statement><p>In the 3 by 4 room, skip R2S3 before you print or count it. Which rule leaves 11 seats?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>if (r == 2 &amp;&amp; s == 3) continue;</c></p></statement>
+          <feedback><p>Both parts must match. Only one seat is skipped.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>if (r == 2 || s == 3) continue;</c></p></statement>
+          <feedback><p>This skips the whole second row and every third seat.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>if (r == 2 &amp;&amp; s == 3) break;</c></p></statement>
+          <feedback><p>This skips the last seat in row 2 as well.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+  </section>
+</chapter>

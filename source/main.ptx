@@ -2,7 +2,11 @@
 <pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en-US">
   <docinfo>
     <document-id>ready4programming2</document-id>
-    <blurb shelf="Computer Science">A short Programming I to Programming II bridge module on functions and tests.</blurb>
+    <defaults>
+      <programs language="java"/>
+      <parsons language="java"/>
+    </defaults>
+    <blurb shelf="Computer Science">Review C++ and learn Java through short labs, code puzzles, and quizzes.</blurb>
   </docinfo>
   <book xml:id="programming-bridge">
     <title>Ready for Programming II</title>
@@ -16,6 +20,14 @@
         <titlepage-items/>
       </titlepage>
     </frontmatter>
-    <xi:include href="pilot.ptx"/>
+    <xi:include href="chapters/00-introduction.ptx"/>
+    <xi:include href="chapters/01-readiness-check.ptx"/>
+    <xi:include href="chapters/02-cpp-to-java-basics.ptx"/>
+    <xi:include href="chapters/03-decisions-conditionals.ptx"/>
+    <xi:include href="chapters/04-loops.ptx"/>
+    <xi:include href="chapters/05-functions-and-methods.ptx"/>
+    <xi:include href="chapters/06-arrays.ptx"/>
+    <xi:include href="chapters/07-files.ptx"/>
+    <xi:include href="chapters/08-first-java-classes.ptx"/>
   </book>
 </pretext>
