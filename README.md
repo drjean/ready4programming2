@@ -15,29 +15,42 @@ pretext view web
 
 For a new local setup, first make a Python virtual environment and run `python -m pip install -r requirements.txt` in it.
 
-The web build lets you answer questions and put code blocks in order. To run a Java lab in this view, copy the starter into a file named for its public class. For example, with JDK 11 or later, run `java Bonus.java` from that folder. A short code sample may show only part of a program.
+## Take the two checks
 
-Use `pretext build runestone` for the Runestone edition. The Java editor and its JUnit checks need a Runestone server. Each lab has starter code inside `<code>` and checks inside `<tests>`. They are practice checks. Anyone can read the source.
+Start with the C++ readiness check. Use the review plan to pick a lesson. Try the final check in Java after you finish the book.
 
-[PreTeXt program guide](https://pretextbook.org/doc/guide/html/topic-program.html) · [Interactive exercises](https://pretextbook.org/doc/guide/html/topic-interactive-exercises.html)
+Each check has 18 topics with five tasks each. Predict the output, fill in a blank, spot a bug, put code in order, and fix a program. Each correct answer earns one practice point. The chart uses your latest checked answer and lists skipped tasks separately. You can also mark each reading complete for a reading point.
+
+Use the full web build for the points and review plan. Keep using the same browser and site. The two charts are stored separately in that browser. Use **Clear this practice chart** on a shared computer when you finish. This does not erase answers or grades on a Runestone server.
+
+The web preview lets you try three code changes. It shows results saved from real runs. On Runestone, edit the C++ or Java program and run it on three inputs. The Java labs in the lessons also use JUnit. All tests are public practice material.
+
+Run `pretext build runestone` to build the server edition. The PreTeXt guide describes [programs and tests](https://pretextbook.org/doc/guide/html/topic-program.html) and [interactive exercises](https://pretextbook.org/doc/guide/html/topic-interactive-exercises.html).
 
 ## Chapter leads
 
-| Chapter file | Lead | Practice |
+| Chapter file | Lead | Goal and example |
 | --- | --- | --- |
-| [00-introduction.ptx](source/chapters/00-introduction.ptx) | drjean | Trace a score and fix one line |
-| [01-readiness-check.ptx](source/chapters/01-readiness-check.ptx) | drjean | Pick a place to start |
-| [02-cpp-to-java-basics.ptx](source/chapters/02-cpp-to-java-basics.ptx) | Student 1 | Print a receipt and split a bill |
-| [03-decisions-conditionals.ptx](source/chapters/03-decisions-conditionals.ptx) | Student 2 | Check grades and fix a menu |
-| [04-loops.ptx](source/chapters/04-loops.ptx) | Student 3 | Count steps and label seats |
-| [05-functions-and-methods.ptx](source/chapters/05-functions-and-methods.ptx) | Student 4 | Build a score report |
-| [06-arrays.ptx](source/chapters/06-arrays.ptx) | Student 5 | Find seats, sort sales, and search lockers |
-| [07-files.ptx](source/chapters/07-files.ptx) | Student 6 | Read and write reports |
+| [00-introduction.ptx](source/chapters/00-introduction.ptx) | drjean | See how to plan a project and check AI output |
+| [01-readiness-check.ptx](source/chapters/01-readiness-check.ptx) | drjean | Find skills to review in C++ |
+| [02-cpp-to-java-basics.ptx](source/chapters/02-cpp-to-java-basics.ptx) | Student 1 | Read a full name and print a receipt. Three items at $12.50 with 10% off and 7.5% tax cost $36.28. |
+| [03-decisions-conditionals.ptx](source/chapters/03-decisions-conditionals.ptx) | Student 2 | Use conditions to check grades. Give 70 a C and reject 101. |
+| [04-loops.ptx](source/chapters/04-loops.ptx) | Student 3 | Use nested loops to label seats. Three rows of four give 12 seats, ending at R3S4. |
+| [05-functions-and-methods.ptx](source/chapters/05-functions-and-methods.ptx) | Student 4 | Write a method to find the mean. Scores of 80 and 91 give 85.50. |
+| [06-arrays.ptx](source/chapters/06-arrays.ptx) | Student 5 | Visit each spot in an array. Count two good days in 10,000, 9,999, and 10,000 steps. |
+| [07-files.ptx](source/chapters/07-files.ptx) | Student 6 | Read scores and handle an empty file. Print No scores if the file is empty. |
 | [08-first-java-classes.ptx](source/chapters/08-first-java-classes.ptx) | drjean | Build a small grade book |
+| [09-final-check.ptx](source/chapters/09-final-check.ptx) | drjean | Check the same 18 skills in Java |
 
 The student labels are work slots. For credit and the pull request steps, see [the student guide](CONTRIBUTING.md). The file numbers start at 00. The book shows Introduction as Chapter 1.
 
 The earlier [Python pilot](source/pilot.ptx) is kept as a sample. It is outside the book.
+
+## For the instructor
+
+The chapter files hold the questions. The [web check settings](tools/checks.json) give the code choices and lesson links. After changing a coding task, review the program and all three choices. Run `python3 tools/prepare_checks.py` with a C++17 compiler and a JDK installed. It runs the programs locally, checks that each starter fails and just one change passes, and updates `assets/assessment-data.js`. Commit that file with the source change. Then rebuild both targets.
+
+The checks use PreTeXt interactive features. Use `pretext validate web` and `pretext validate runestone` with Jing installed. Test an incorrect answer, a retry and a report in the full web book. Review the report in the hosted course too when upgrading the Runestone tools.
 
 ## Publish on Runestone Academy
 

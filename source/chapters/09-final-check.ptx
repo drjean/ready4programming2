@@ -1,0 +1,1671 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Chapter lead: drjean -->
+<chapter xml:id="ch-final" label="ch-final">
+  <title>Final Check in Java</title>
+  <introduction>
+    <p>Can you use the same skills in Java? Try the questions on your own first. Then use the feedback to fix your mistakes.</p>
+    <p>Assume the short samples have the imports they need and that file errors are handled. On Runestone, edit the last program in each set and run it. In the web book, try a code change and compare its results. You get one practice point for each task you solve.</p>
+    <p>See <xref ref="final-report" text="title"/> at any time. Your practice points stay in this browser.</p>
+  </introduction>
+
+  <section xml:id="final-types" label="final-types">
+    <title>Names, types, and values</title>
+    <p>Try one topic at a time. Each has five checks. You can stop and come back in the same browser. Use the link at the end of each set to see your results.</p>
+    <program language="java"><![CDATA[
+      int items = 12;
+      items -= 4;
+      System.out.println(items);
+    ]]></program>
+
+    <exercise xml:id="final-types-trace" label="final-types-trace">
+      <title>Predict the result</title>
+      <statement><p>What will you see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>8</c></p></statement>
+          <feedback><p>Take four away from twelve.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>Four is the amount taken away.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>12</c></p></statement>
+          <feedback><p>Read the second line too.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-types-fill" label="final-types-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which type holds true or false? Type the keyword. <fillin mode="string" characters="10" answer="boolean"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the type meant for yes or no values.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the type meant for yes or no values.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-types-bug" label="final-types-bug">
+      <title>Find the bug</title>
+      <statement><p>Keep all of the price, including the cents. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="yes">int price = (int) 6.25;</area></cline>
+        <cline><area correct="no">int count = 2;</area></cline>
+        <cline><area correct="no">System.out.println(price * count);</area></cline>
+      </areas>
+      <feedback><p>Use a double for the price. Keep the decimal part when you store it.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-types-order" label="final-types-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Start with a count, set the cost, then print the cost.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int count = 5;</cline></block>
+        <block order="3"><cline>double cost = count * 1.25;</cline></block>
+        <block order="1"><cline>System.out.println(cost);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-types-code" label="final-types-code">
+      <title>Make it work</title>
+      <statement><p>Read the old count and a new shipment. Print the count after the shipment arrives. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-types-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int oldCount = in.nextInt(), added = in.nextInt();
+                  System.out.println(oldCount /* FIX */ - /* end */ added);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>9 4</input><output>13</output></iotest>
+          <iotest><input>0 7</input><output>7</output></iotest>
+          <iotest><input>2 0</input><output>2</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="basics-input" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-text" label="final-text">
+    <title>Text, input, and output</title>
+    <p>Read a full line and print the right text.</p>
+    <program language="java"><![CDATA[
+      String name = "Jo Ray";
+      System.out.println(name.charAt(3));
+    ]]></program>
+
+    <exercise xml:id="final-text-trace" label="final-text-trace">
+      <title>Predict the result</title>
+      <statement><p>Which letter prints?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>R</c></p></statement>
+          <feedback><p>The space at index two counts.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>o</c></p></statement>
+          <feedback><p>That is index one.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>a</c></p></statement>
+          <feedback><p>That is index four.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-text-fill" label="final-text-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which Scanner method reads a whole line? Type its name only. <fillin mode="string" characters="10" answer="nextLine"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the line read that keeps spaces in a name.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the line read that keeps spaces in a name.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-text-bug" label="final-text-bug">
+      <title>Find the bug</title>
+      <statement><p>Read a number on one line and a full name on the next. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int age = in.nextInt();</area></cline>
+        <cline><area correct="yes">String name = in.nextLine();</area></cline>
+        <cline><area correct="no">System.out.println(name);</area></cline>
+      </areas>
+      <feedback><p>Finish the age line with a call to nextLine before you read the full name.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-text-order" label="final-text-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Read a line. Add a greeting and print it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>String name = in.nextLine();</cline></block>
+        <block order="3"><cline>String msg = "Hi " + name;</cline></block>
+        <block order="1"><cline>System.out.println(msg);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-text-code" label="final-text-code">
+      <title>Make it work</title>
+      <statement><p>Read a full name. Print the number of characters, including spaces. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-text-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  String s = in.nextLine();
+                  System.out.println(/* FIX */ s.length() - 1 /* end */);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>Jo Ray</input><output>6</output></iotest>
+          <iotest><input>K</input><output>1</output></iotest>
+          <iotest><input>Hana</input><output>4</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="basics-input" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-math" label="final-math">
+    <title>Math and money</title>
+    <p>Keep decimals and split a bill.</p>
+    <program language="java"><![CDATA[
+      int cost = 23;
+      System.out.println(cost / 4);
+    ]]></program>
+
+    <exercise xml:id="final-math-trace" label="final-math-trace">
+      <title>Predict the result</title>
+      <statement><p>What is the result of this divide?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>5</c></p></statement>
+          <feedback><p>Whole number math drops the fraction.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>5.75</c></p></statement>
+          <feedback><p>Both inputs are ints.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>This would be the remainder.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-math-fill" label="final-math-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What does <c>26 % 6</c> give? <fillin mode="string" characters="10" answer="2"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Find the amount left after making full groups.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Find the amount left after making full groups.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-math-bug" label="final-math-bug">
+      <title>Find the bug</title>
+      <statement><p>Keep the fraction when you split a bill. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int bill = 15;</area></cline>
+        <cline><area correct="yes">double share = bill / 2;</area></cline>
+        <cline><area correct="no">System.out.println(share);</area></cline>
+      </areas>
+      <feedback><p>Use 2.0. The divide happens before the result goes into share.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-math-order" label="final-math-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Find the cost, take ten percent off, then add tax and print.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>double cost = 4 * 8.50;</cline></block>
+        <block order="3"><cline>double sale = cost * 0.90;</cline></block>
+        <block order="4"><cline>double due = sale * 1.075;</cline></block>
+        <block order="1"><cline>System.out.println(due);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-math-code" label="final-math-code">
+      <title>Make it work</title>
+      <statement><p>A shop lists prices in cents. Read the price per item and the count. Print the full cost in cents. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-math-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int price = in.nextInt(), count = in.nextInt();
+                  System.out.println(price /* FIX */ + /* end */ count);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>80 5</input><output>400</output></iotest>
+          <iotest><input>25 0</input><output>0</output></iotest>
+          <iotest><input>33 1</input><output>33</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="basics-math" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-if" label="final-if">
+    <title>Decisions and logic</title>
+    <p>Check both ends of a range.</p>
+    <program language="java"><![CDATA[
+      int age = 17;
+      boolean ticket = true;
+      if (age >= 18 && ticket) System.out.println("Enter");
+      else System.out.println("Wait");
+    ]]></program>
+
+    <exercise xml:id="final-if-trace" label="final-if-trace">
+      <title>Predict the result</title>
+      <statement><p>What does the clerk see?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>false</c></p></statement>
+          <feedback><p>The else branch prints a word.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>Wait</c></p></statement>
+          <feedback><p>The age must be at least 18 too.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Enter</c></p></statement>
+          <feedback><p>Check the age too.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-if-fill" label="final-if-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which symbol joins two tests when either one can pass? <fillin mode="string" characters="10" answer="||"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use two bars for OR.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use two bars for OR.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-if-bug" label="final-if-bug">
+      <title>Find the bug</title>
+      <statement><p>Scores from 0 through 100 are valid. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int score = 100;</area></cline>
+        <cline><area correct="yes">if (score &gt;= 0 &amp;&amp; score &lt; 100) System.out.println("OK");</area></cline>
+        <cline><area correct="no">else System.out.println("Bad");</area></cline>
+      </areas>
+      <feedback><p>Check the ends. Both 0 and 100 must pass.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-if-order" label="final-if-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Set the score. Check the top grade first, then the next grade.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int s = 92;</cline></block>
+        <block order="3"><cline>if (s &gt;= 90) System.out.println("A");</cline></block>
+        <block order="4"><cline>else if (s &gt;= 80) System.out.println("B");</cline></block>
+        <block order="1"><cline>else System.out.println("Other");</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-if-code" label="final-if-code">
+      <title>Make it work</title>
+      <statement><p>Print 1 if the score meets or beats the goal. Print 0 if it falls short. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-if-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int score = in.nextInt(), goal = in.nextInt();
+                  System.out.println((score /* FIX */ > /* end */ goal ? 1 : 0));
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>50 50</input><output>1</output></iotest>
+          <iotest><input>51 50</input><output>1</output></iotest>
+          <iotest><input>49 50</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="choices-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-switch" label="final-switch">
+    <title>Menus and switch</title>
+    <p>Match a case and stop at the right place.</p>
+    <program language="java"><![CDATA[
+      int pick = 2;
+      switch (pick) {
+          case 1: System.out.println("Add");
+          case 2: System.out.println("Pay"); break;
+          default: System.out.println("Help");
+      }
+    ]]></program>
+
+    <exercise xml:id="final-switch-trace" label="final-switch-trace">
+      <title>Predict the result</title>
+      <statement><p>Which words print, in order?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>Add, then Pay</c></p></statement>
+          <feedback><p>Start at the matching case.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>Pay</c></p></statement>
+          <feedback><p>The break ends the switch.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Help</c></p></statement>
+          <feedback><p>The second case matches.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-switch-fill" label="final-switch-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What keyword starts the part for an unknown choice? <fillin mode="string" characters="10" answer="default"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the fallback label when no number matches.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the fallback label when no number matches.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-switch-bug" label="final-switch-bug">
+      <title>Find the bug</title>
+      <statement><p>The menu must subtract b from a for choice 2. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int a = 20, b = 5;</area></cline>
+        <cline><area correct="no">int pick = 2;</area></cline>
+        <cline><area correct="no">switch (pick) {</area></cline>
+        <cline><area correct="no">    case 1: System.out.println(a + b); break;</area></cline>
+        <cline><area correct="yes">    case 2: System.out.println(a * b); break;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Choice 2 should give 15. Check the order and the sign.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-switch-order" label="final-switch-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Start the menu. Put choice 1 first, then the fallback.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int pick = 7;</cline></block>
+        <block order="3"><cline>switch (pick) {</cline></block>
+        <block order="4"><cline>    case 1: System.out.println("Add"); break;</cline></block>
+        <block order="5"><cline>    default: System.out.println("Help");</cline></block>
+        <block order="1"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-switch-code" label="final-switch-code">
+      <title>Make it work</title>
+      <statement><p>Choice 1 adds, and choice 2 multiplies. For any other choice, print 0. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-switch-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int pick = in.nextInt(), a = in.nextInt(), b = in.nextInt();
+                  switch (pick) {
+                      case 1: System.out.println(a + b); break;
+                      case 2: System.out.println(a /* FIX */ - /* end */ b); break;
+                      default: System.out.println(0);
+                  }
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>1 6 2</input><output>8</output></iotest>
+          <iotest><input>2 6 2</input><output>12</output></iotest>
+          <iotest><input>8 1 2</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="choices-menu" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-while" label="final-while">
+    <title>While loops and stop values</title>
+    <p>Check when a loop starts and stops.</p>
+    <program language="java"><![CDATA[
+      int n = 0;
+      do {
+          n++;
+      } while (n < 0);
+      System.out.println(n);
+    ]]></program>
+
+    <exercise xml:id="final-while-trace" label="final-while-trace">
+      <title>Predict the result</title>
+      <statement><p>What will print after the loop?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>1</c></p></statement>
+          <feedback><p>A do loop runs once before the test.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>0</c></p></statement>
+          <feedback><p>The first check comes after the change.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>2</c></p></statement>
+          <feedback><p>The test fails after one turn.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-while-fill" label="final-while-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Try ratings 8, 0, 6, 4 in order. How many reads are needed to get a rating from 1 to 5? <fillin mode="string" characters="10" answer="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Count each bad try and the good one.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Count each bad try and the good one.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-while-bug" label="final-while-bug">
+      <title>Find the bug</title>
+      <statement><p>The loop must count down to zero and stop. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int n = 5;</area></cline>
+        <cline><area correct="no">while (n &gt; 0) {</area></cline>
+        <cline><area correct="yes">    n = n;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="no">System.out.println(n);</area></cline>
+      </areas>
+      <feedback><p>Each turn should make n smaller.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-while-order" label="final-while-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Use a do loop. Read a new rating until it is in range. Print it once.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int rating;</cline></block>
+        <block order="3"><cline>do {</cline></block>
+        <block order="4"><cline>    rating = in.nextInt();</cline></block>
+        <block order="5"><cline>} while (rating &lt; 1 || rating &gt; 5);</cline></block>
+        <block order="1"><cline>System.out.println(rating);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-while-code" label="final-while-code">
+      <title>Make it work</title>
+      <statement><p>Read a start value. Count how many positive numbers you visit as you step down by one. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-while-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int n = in.nextInt();
+                  int count = 0;
+                  while (n /* FIX */ >= /* end */ 0) {
+                      count++;
+                      n--;
+                  }
+                  System.out.println(count);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>5</input><output>5</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+          <iotest><input>-2</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="loops-countdown" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-for" label="final-for">
+    <title>For loops, totals, and counters</title>
+    <p>Track what each turn adds.</p>
+    <program language="java"><![CDATA[
+      int total = 0;
+      for (int n = 1; n <= 5; n++) {
+          if (n == 2) continue;
+          total += n;
+      }
+      System.out.println(total);
+    ]]></program>
+
+    <exercise xml:id="final-for-trace" label="final-for-trace">
+      <title>Predict the result</title>
+      <statement><p>What is the total?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>13</c></p></statement>
+          <feedback><p>Add 1, 3, 4, and 5.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>15</c></p></statement>
+          <feedback><p>Skip the 2.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>1</c></p></statement>
+          <feedback><p>Continue does not end the loop.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-for-fill" label="final-for-fill">
+      <title>Fill in the blank</title>
+      <statement><p>How many turns run for <c>for (int i = 2; i &lt;= 8; i += 2)</c>? <fillin mode="string" characters="10" answer="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Write down 2, 4, 6, and 8.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Write down 2, 4, 6, and 8.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-for-bug" label="final-for-bug">
+      <title>Find the bug</title>
+      <statement><p>Add all step counts. Do not just count the days. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int total = 0;</area></cline>
+        <cline><area correct="no">for (int day = 1; day &lt;= 7; day++) {</area></cline>
+        <cline><area correct="no">    int steps = day * 1000;</area></cline>
+        <cline><area correct="yes">    total = steps;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Add steps to the old total on every turn.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-for-order" label="final-for-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Add the first three day numbers, then show the sum.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int sum = 0;</cline></block>
+        <block order="3"><cline>for (int day = 1; day &lt;= 3; day++) {</cline></block>
+        <block order="4"><cline>    sum += day;</cline></block>
+        <block order="5"><cline>}</cline></block>
+        <block order="1"><cline>System.out.println(sum);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-for-code" label="final-for-code">
+      <title>Make it work</title>
+      <statement><p>Read a number n. Find the sum from 1 through n. For 0, print 0. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-for-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int n = in.nextInt();
+                  int sum = 0;
+                  for (int i = 1; i /* FIX */ < /* end */ n; i++) sum += i;
+                  System.out.println(sum);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>5</input><output>15</output></iotest>
+          <iotest><input>2</input><output>3</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="loops-steps" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-nested" label="final-nested">
+    <title>Nested loops</title>
+    <p>Trace each row and seat.</p>
+    <program language="java"><![CDATA[
+      int count = 0;
+      for (int r = 1; r <= 2; r++) {
+          for (int s = 1; s <= 5; s++) {
+              if (r == 2 && s == 3) continue;
+              count++;
+          }
+      }
+      System.out.println(count);
+    ]]></program>
+
+    <exercise xml:id="final-nested-trace" label="final-nested-trace">
+      <title>Predict the result</title>
+      <statement><p>How many seats are counted?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>9</c></p></statement>
+          <feedback><p>Ten spots minus one taken seat.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>5</c></p></statement>
+          <feedback><p>One spot is skipped, not the whole row.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>10</c></p></statement>
+          <feedback><p>Read the continue line.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-nested-fill" label="final-nested-fill">
+      <title>Fill in the blank</title>
+      <statement><p>There are 18 seats in three equal rows. How many trips does the inner loop make per row? <fillin mode="string" characters="10" answer="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Split the total across three rows.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Split the total across three rows.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-nested-bug" label="final-nested-bug">
+      <title>Find the bug</title>
+      <statement><p>Visit four seats in each of three rows. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int seats = 0;</area></cline>
+        <cline><area correct="no">for (int r = 1; r &lt;= 3; r++) {</area></cline>
+        <cline><area correct="yes">    for (int s = 1; s &lt;= 3; s++) {</area></cline>
+        <cline><area correct="no">        seats++;</area></cline>
+        <cline><area correct="no">    }</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>With a start of 1, the seat loop must reach 4.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-nested-order" label="final-nested-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Count two rows of three. Put the row loop on the outside.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int n = 0;</cline></block>
+        <block order="3"><cline>for (int r = 0; r &lt; 2; r++) {</cline></block>
+        <block order="4"><cline>    for (int s = 0; s &lt; 3; s++) n++;</cline></block>
+        <block order="5"><cline>}</cline></block>
+        <block order="1"><cline>System.out.println(n);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-nested-code" label="final-nested-code">
+      <title>Make it work</title>
+      <statement><p>Read the row count and seats per row. Count every seat in the room. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-nested-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int rows = in.nextInt(), seats = in.nextInt();
+                  int total = 0;
+                  for (int r = 0; r < rows; r++) {
+                      for (int s = 0; s < /* FIX */ rows /* end */; s++) total++;
+                  }
+                  System.out.println(total);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>2 5</input><output>10</output></iotest>
+          <iotest><input>3 0</input><output>0</output></iotest>
+          <iotest><input>1 1</input><output>1</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="loops-theater" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-calls" label="final-calls">
+    <title>Methods and return values</title>
+    <p>Follow inputs into a call and bring a result back.</p>
+    <program language="java"><![CDATA[
+      static int cost(int n, int price) {
+          return n * price;
+      }
+      // In main
+      System.out.println(cost(4, 6));
+    ]]></program>
+
+    <exercise xml:id="final-calls-trace" label="final-calls-trace">
+      <title>Predict the result</title>
+      <statement><p>What does the call print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>10</c></p></statement>
+          <feedback><p>Read the sign in the return line.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>6</c></p></statement>
+          <feedback><p>Use both inputs.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>24</c></p></statement>
+          <feedback><p>Multiply four by six.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-calls-fill" label="final-calls-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which keyword goes before the method name if the method sends no value back? <fillin mode="string" characters="10" answer="void"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Think of the type for a job that only prints.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Think of the type for a job that only prints.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-calls-bug" label="final-calls-bug">
+      <title>Find the bug</title>
+      <statement><p>Find the mean of two scores. Keep half points. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">static double mean(int a, int b) {</area></cline>
+        <cline><area correct="no">    int total = a + b;</area></cline>
+        <cline><area correct="yes">    return total / 2;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Use 2.0 when you divide the sum.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-calls-order" label="final-calls-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Write the body that returns a price after a cut.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>static int sale(int cost, int cut) {</cline></block>
+        <block order="3"><cline>    int due = cost - cut;</cline></block>
+        <block order="4"><cline>    return due;</cline></block>
+        <block order="1"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-calls-code" label="final-calls-code">
+      <title>Make it work</title>
+      <statement><p>Read two numbers and print the larger one. A tie should give that same number. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-calls-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              static int larger(int a, int b) {
+                  return (/* FIX */ a < b /* end */) ? a : b;
+              }
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int a = in.nextInt(), b = in.nextInt();
+                  System.out.println(larger(a, b));
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>9 1</input><output>9</output></iotest>
+          <iotest><input>8 8</input><output>8</output></iotest>
+          <iotest><input>4 10</input><output>10</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="methods-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-scope" label="final-scope">
+    <title>Local names and copies</title>
+    <p>Which value changes, the copy or the one in <c>main</c>?</p>
+    <program language="java"><![CDATA[
+      static void bump(int x) {
+          x++;
+      }
+      // In main
+      int mark = 84;
+      bump(mark);
+      System.out.println(mark);
+    ]]></program>
+
+    <exercise xml:id="final-scope-trace" label="final-scope-trace">
+      <title>Predict the result</title>
+      <statement><p>What does main print?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>84</c></p></statement>
+          <feedback><p>The method changes its own copy.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>85</c></p></statement>
+          <feedback><p>No new value is stored in mark.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>1</c></p></statement>
+          <feedback><p>The old mark stays in main.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-scope-fill" label="final-scope-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Inside <c>static int half(int score)</c>, which name holds the input? <fillin mode="string" characters="10" answer="score"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Look between the round brackets after the name.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Look between the round brackets after the name.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-scope-bug" label="final-scope-bug">
+      <title>Find the bug</title>
+      <statement><p>Print the local value while the name is still in scope. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int a = 3;</area></cline>
+        <cline><area correct="no">if (a &gt; 0) {</area></cline>
+        <cline><area correct="no">    int doubleA = a * 2;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="yes">System.out.println(doubleA);</area></cline>
+      </areas>
+      <feedback><p>The name doubleA ends at the closing brace. Print it inside the block.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-scope-order" label="final-scope-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Save the result of a call before you show it. Assume bump returns the new value.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int mark = 55;</cline></block>
+        <block order="3"><cline>int next = bump(mark);</cline></block>
+        <block order="4"><cline>mark = next;</cline></block>
+        <block order="1"><cline>System.out.println(mark);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-scope-code" label="final-scope-code">
+      <title>Make it work</title>
+      <statement><p>The helper returns a score plus five. Save that value in mark. Print the updated mark. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-scope-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              static int bonus(int n) {
+                  return n + 5;
+              }
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int mark = in.nextInt();
+                  mark = /* FIX */ mark /* end */;
+                  System.out.println(mark);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>22</input><output>27</output></iotest>
+          <iotest><input>89</input><output>94</output></iotest>
+          <iotest><input>0</input><output>5</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="methods-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-array" label="final-array">
+    <title>Arrays and indexes</title>
+    <p>Choose a valid index and visit each value.</p>
+    <program language="java"><![CDATA[
+      int[] a = {9, 3, 7, 8};
+      System.out.println(a[a.length - 2]);
+    ]]></program>
+
+    <exercise xml:id="final-array-trace" label="final-array-trace">
+      <title>Predict the result</title>
+      <statement><p>Which value prints?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>8</c></p></statement>
+          <feedback><p>The last index is length minus one.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>The length counts all four values.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>7</c></p></statement>
+          <feedback><p>Four minus two gives index 2.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-array-fill" label="final-array-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What is the last valid index when <c>a.length</c> is 12? <fillin mode="string" characters="10" answer="11"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Start at zero. Take one away from the length.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Start at zero. Take one away from the length.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-array-bug" label="final-array-bug">
+      <title>Find the bug</title>
+      <statement><p>Print just the three values in the array. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int[] a = {4, 8, 12};</area></cline>
+        <cline><area correct="yes">for (int i = 0; i &lt;= a.length; i++) {</area></cline>
+        <cline><area correct="no">    System.out.println(a[i]);</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>The end test must use less than. The length itself is past the last spot.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-array-order" label="final-array-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Set up the list. Start at the first value and look for a high.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int[] a = {8, 12, 6};</cline></block>
+        <block order="3"><cline>int high = a[0];</cline></block>
+        <block order="4"><cline>for (int i = 1; i &lt; 3; i++) {</cline></block>
+        <block order="5"><cline>    if (a[i] &gt; high) high = a[i];</cline></block>
+        <block order="6"><cline>}</cline></block>
+        <block order="1"><cline>System.out.println(high);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-array-code" label="final-array-code">
+      <title>Make it work</title>
+      <statement><p>Read three daily step counts. Print the count for day two. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-array-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int x = in.nextInt(), y = in.nextInt(), z = in.nextInt();
+                  int[] a = {x, y, z};
+                  System.out.println(a[/* FIX */ 2 /* end */]);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>30 20 10</input><output>20</output></iotest>
+          <iotest><input>8 6 9</input><output>6</output></iotest>
+          <iotest><input>1 0 4</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-grid" label="final-grid">
+    <title>Rows and columns</title>
+    <p>Read a grid by row and column.</p>
+    <program language="java"><![CDATA[
+      int[][] seats = {{2, 4, 6}, {1, 3, 5}};
+      System.out.println(seats[0][2]);
+    ]]></program>
+
+    <exercise xml:id="final-grid-trace" label="final-grid-trace">
+      <title>Predict the result</title>
+      <statement><p>What will you see?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>5</c></p></statement>
+          <feedback><p>Look in row zero.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>6</c></p></statement>
+          <feedback><p>The first row ends in 6.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>Column 2 is the third spot.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-grid-fill" label="final-grid-fill">
+      <title>Fill in the blank</title>
+      <statement><p>A grid has four rows with five seats each. What is the last column index? <fillin mode="string" characters="10" answer="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. The first column is zero.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>The first column is zero.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-grid-bug" label="final-grid-bug">
+      <title>Find the bug</title>
+      <statement><p>Count all six spots, even the ones marked zero. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int[][] seats = {{1, 0, 1}, {1, 1, 0}};</area></cline>
+        <cline><area correct="no">int count = 0;</area></cline>
+        <cline><area correct="no">for (int r = 0; r &lt; 2; r++) {</area></cline>
+        <cline><area correct="yes">    for (int c = 0; c &lt; 2; c++) count++;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>There are two rows and three columns. Check the inner bound.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-grid-order" label="final-grid-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Use the first grid on this page. Add up row 1 and print its total.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int total = 0;</cline></block>
+        <block order="3"><cline>for (int c = 0; c &lt; 3; c++) {</cline></block>
+        <block order="4"><cline>    total += seats[1][c];</cline></block>
+        <block order="5"><cline>}</cline></block>
+        <block order="1"><cline>System.out.println(total);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-grid-code" label="final-grid-code">
+      <title>Make it work</title>
+      <statement><p>The input gives a row and a column. Use zero as the first index. Print the value at that spot. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-grid-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int r = in.nextInt(), c = in.nextInt();
+                  int[][] seats = {{2, 4, 6}, {1, 3, 5}};
+                  System.out.println(/* FIX */ seats[0][c] /* end */);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>1 2</input><output>5</output></iotest>
+          <iotest><input>0 1</input><output>4</output></iotest>
+          <iotest><input>0 0</input><output>2</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-more" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-search" label="final-search">
+    <title>Linear and binary search</title>
+    <p>Find a match or rule out half a sorted list.</p>
+    <program language="java"><![CDATA[
+      int[] a = {101, 115, 127, 140, 156, 168, 190, 205};
+      int low = 4, high = 7;
+      int mid = (low + high) / 2;
+      System.out.println(a[mid]);
+    ]]></program>
+
+    <exercise xml:id="final-search-trace" label="final-search-trace">
+      <title>Predict the result</title>
+      <statement><p>Which locker is checked?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>168</c></p></statement>
+          <feedback><p>Eleven divided by two gives index 5.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>5</c></p></statement>
+          <feedback><p>Print the locker, not its index.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>156</c></p></statement>
+          <feedback><p>Index 4 is the low end.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-search-fill" label="final-search-fill">
+      <title>Fill in the blank</title>
+      <statement><p>The middle index is 3. The target is larger in a sorted list that goes up. What is the next low index? <fillin mode="string" characters="10" answer="4"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Skip the middle spot you just checked.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Skip the middle spot you just checked.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-search-bug" label="final-search-bug">
+      <title>Find the bug</title>
+      <statement><p>Return the first matching index. Use minus one for no match. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int[] a = {7, 2, 7};</area></cline>
+        <cline><area correct="no">int found = -1;</area></cline>
+        <cline><area correct="no">for (int i = 0; i &lt; 3; i++) {</area></cline>
+        <cline><area correct="yes">    if (a[i] == 7) found = i;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="no">System.out.println(found);</area></cline>
+      </areas>
+      <feedback><p>Stop at the first match with break. A later match can change the answer.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-search-order" label="final-search-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Search a sorted list. Compute the middle, then skip the lower half if the target is larger.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int[] a = {2, 5, 8, 9};</cline></block>
+        <block order="3"><cline>int low = 0, high = 3;</cline></block>
+        <block order="4"><cline>int mid = (low + high) / 2;</cline></block>
+        <block order="1"><cline>if (a[mid] &lt; 8) low = mid + 1;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-search-code" label="final-search-code">
+      <title>Make it work</title>
+      <statement><p>Read the code to find. Print its first index or minus one if it is missing. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-search-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int key = in.nextInt();
+                  int[] a = {12, 9, 12, 4};
+                  int found = -1;
+                  for (int i = 0; i < 4; i++) {
+                      if (a[i] /* FIX */ != /* end */ key) { found = i; break; }
+                  }
+                  System.out.println(found);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>9</input><output>1</output></iotest>
+          <iotest><input>12</input><output>0</output></iotest>
+          <iotest><input>6</input><output>-1</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-more" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-sort" label="final-sort">
+    <title>Selection sort</title>
+    <p>Find the smallest item and make a safe swap.</p>
+    <program language="java"><![CDATA[
+      int[] a = {6, 2, 4};
+      int saved = a[0];
+      a[0] = a[1];
+      a[1] = saved;
+      System.out.println(a[1]);
+    ]]></program>
+
+    <exercise xml:id="final-sort-trace" label="final-sort-trace">
+      <title>Predict the result</title>
+      <statement><p>Which value is now in the second spot?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>6</c></p></statement>
+          <feedback><p>The saved item goes into the second spot.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>The swap leaves the last item alone.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>2</c></p></statement>
+          <feedback><p>It moves to the first spot.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-sort-fill" label="final-sort-fill">
+      <title>Fill in the blank</title>
+      <statement><p>In the list 8, 13, 4, 9, what is the index of the least value? <fillin mode="string" characters="10" answer="2"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Find the smallest item and count from zero.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Find the smallest item and count from zero.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-sort-bug" label="final-sort-bug">
+      <title>Find the bug</title>
+      <statement><p>Swap two items without losing either value. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int[] a = {8, 2};</area></cline>
+        <cline><area correct="no">int saved = a[0];</area></cline>
+        <cline><area correct="no">a[0] = a[1];</area></cline>
+        <cline><area correct="yes">a[1] = a[0];</area></cline>
+      </areas>
+      <feedback><p>The first spot now holds 2. Put the saved value into the second spot.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-sort-order" label="final-sort-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Bring the lower value to the front. Save the first value before changing it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int[] a = {9, 3};</cline></block>
+        <block order="3"><cline>int saved = a[0];</cline></block>
+        <block order="4"><cline>a[0] = a[1];</cline></block>
+        <block order="5"><cline>a[1] = saved;</cline></block>
+        <block order="1"><cline>System.out.println(a[0]);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-sort-code" label="final-sort-code">
+      <title>Make it work</title>
+      <statement><p>Find the value that belongs at the front of an ascending list. Read three numbers and print the least. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-sort-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int x = in.nextInt(), y = in.nextInt(), z = in.nextInt();
+                  int[] a = {x, y, z};
+                  int least = 0;
+                  for (int i = 1; i < 3; i++) {
+                      if (a[i] /* FIX */ > /* end */ a[least]) least = i;
+                  }
+                  System.out.println(a[least]);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>8 2 4</input><output>2</output></iotest>
+          <iotest><input>7 3 1</input><output>1</output></iotest>
+          <iotest><input>-3 -1 0</input><output>-3</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-more" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-read" label="final-read">
+    <title>Reading text files</title>
+    <p>Check a read and handle an empty file.</p>
+    <program language="java"><![CDATA[
+      // Assume scores.txt holds 9 4 skip 7.
+      Scanner file = new Scanner(new File("scores.txt"));
+      int count = 0;
+      while (file.hasNextInt()) {
+          file.nextInt();
+          count++;
+      }
+      System.out.println(count);
+    ]]></program>
+
+    <exercise xml:id="final-read-trace" label="final-read-trace">
+      <title>Predict the result</title>
+      <statement><p>The file opened. How many scores count?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>Only integers count.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>This loop stops at the word skip.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>2</c></p></statement>
+          <feedback><p>The next word after 4 is not a whole number.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-read-fill" label="final-read-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which Scanner method checks for a whole number without reading it? Give the name only. <fillin mode="string" characters="10" answer="hasNextInt"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Start with has and end with Int.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Start with has and end with Int.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-read-bug" label="final-read-bug">
+      <title>Find the bug</title>
+      <statement><p>Count scores from a file already open as file. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int count = 0;</area></cline>
+        <cline><area correct="no">while (file.hasNextInt()) {</area></cline>
+        <cline><area correct="yes">    count++;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="no">System.out.println(count);</area></cline>
+      </areas>
+      <feedback><p>Counting alone leaves the score in place. Read it with file.nextInt() on each turn.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-read-order" label="final-read-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Open the score file first. Set up the count, count the numbers, then close it. Assume the file exists and any open error is handled.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>Scanner file = new Scanner(new File("scores.txt"));</cline></block>
+        <block order="3"><cline>int count = 0;</cline></block>
+        <block order="4"><cline>while (file.hasNextInt()) {</cline><cline>    file.nextInt();</cline><cline>    count++;</cline><cline>}</cline></block>
+        <block order="1"><cline>file.close();</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-read-code" label="final-read-code">
+      <title>Make it work</title>
+      <statement><p>Use the input as a score file. Read to the end. Add the scores and print the total. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-read-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int total = 0;
+                  while (in.hasNextInt()) {
+                      int score = in.nextInt();
+                      total += /* FIX */ 1 /* end */;
+                  }
+                  System.out.println(total);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>12 4</input><output>16</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+          <iotest><input>6 8 2</input><output>16</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="files-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-write" label="final-write">
+    <title>Writing a report</title>
+    <p>Write a report without replacing the source data.</p>
+    <program language="java"><![CDATA[
+      PrintWriter out = new PrintWriter("report.txt");
+      int count = 7;
+      out.print("Days " + count);
+      out.close();
+    ]]></program>
+
+    <exercise xml:id="final-write-trace" label="final-write-trace">
+      <title>Predict the result</title>
+      <statement><p>The file opens. What text goes in it?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>Days 7</c></p></statement>
+          <feedback><p>The plus sign joins the word and the number.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Days7</c></p></statement>
+          <feedback><p>Keep the space in the string.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>7</c></p></statement>
+          <feedback><p>The text comes first.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-write-fill" label="final-write-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which Java class in the lesson writes text with println? <fillin mode="string" characters="10" answer="PrintWriter"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Its name joins Print and Writer.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Its name joins Print and Writer.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-write-bug" label="final-write-bug">
+      <title>Find the bug</title>
+      <statement><p>Keep the original names.txt. Write a count to a new file. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">int count = 10;</area></cline>
+        <cline><area correct="yes">PrintWriter out = new PrintWriter("names.txt");</area></cline>
+        <cline><area correct="no">out.println(count);</area></cline>
+        <cline><area correct="no">out.close();</area></cline>
+      </areas>
+      <feedback><p>A new writer can erase the file it opens. Give the report its own name.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-write-order" label="final-write-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Open a report. Write the heading, then the number, then close it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>PrintWriter out = new PrintWriter("week.txt");</cline></block>
+        <block order="3"><cline>out.print("Days ");</cline></block>
+        <block order="4"><cline>out.println(7);</cline></block>
+        <block order="1"><cline>out.close();</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-write-code" label="final-write-code">
+      <title>Make it work</title>
+      <statement><p>Build one report line in memory. Read two costs. Print Total, one space, and their sum. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-write-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int a = in.nextInt(), b = in.nextInt();
+                  java.io.StringWriter text = new java.io.StringWriter();
+                  java.io.PrintWriter report = new java.io.PrintWriter(text);
+                  report.print("Total " + (a /* FIX */ - /* end */ b));
+                  report.close();
+                  System.out.print(text);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>4 6</input><output>Total 10</output></iotest>
+          <iotest><input>0 2</input><output>Total 2</output></iotest>
+          <iotest><input>9 3</input><output>Total 12</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="files-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-objects" label="final-objects">
+    <title>Fields and constructors</title>
+    <p>Connect a name with its own score.</p>
+    <program language="java"><![CDATA[
+      class Entry {
+          String name;
+          int score;
+          Entry(String who, int n) { name = who; score = n; }
+      }
+      // In main
+      Entry a = new Entry("Jo", 78);
+      System.out.println(a.name + " " + a.score);
+    ]]></program>
+
+    <exercise xml:id="final-objects-trace" label="final-objects-trace">
+      <title>Predict the result</title>
+      <statement><p>Which pair prints?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>Jo 0</c></p></statement>
+          <feedback><p>The constructor sets score.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>Jo 78</c></p></statement>
+          <feedback><p>The constructor saves both inputs.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>who n</c></p></statement>
+          <feedback><p>The fields hold values.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-objects-fill" label="final-objects-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What keyword makes a new object in the example? <fillin mode="string" characters="10" answer="new"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Look just before the call to Entry.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Look just before the call to Entry.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-objects-bug" label="final-objects-bug">
+      <title>Find the bug</title>
+      <statement><p>Save the input in the field. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">class Mark {</area></cline>
+        <cline><area correct="no">    private int score;</area></cline>
+        <cline><area correct="no">    Mark(int score) {</area></cline>
+        <cline><area correct="yes">        score = score;</area></cline>
+        <cline><area correct="no">    }</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Use this.score on the left to reach the field.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-objects-order" label="final-objects-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Build a class with a private field first. Then set it in the constructor.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>class Mark {</cline></block>
+        <block order="3"><cline>    private int score;</cline></block>
+        <block order="4"><cline>    Mark(int n) {</cline></block>
+        <block order="5"><cline>        score = n;</cline></block>
+        <block order="1"><cline>    }</cline><cline>}</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-objects-code" label="final-objects-code">
+      <title>Make it work</title>
+      <statement><p>Make an entry from the given score. Save the value in the field and print the result. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-objects-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              static class Entry {
+                  int score;
+                  Entry(int n) { score = /* FIX */ 0 /* end */; }
+              }
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int n = in.nextInt();
+                  Entry a = new Entry(n);
+                  System.out.println(a.score);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>88</input><output>88</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+          <iotest><input>100</input><output>100</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="classes-object" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-updates" label="final-updates">
+    <title>Instance methods and updates</title>
+    <p>Update one score and leave the rest alone.</p>
+    <program language="java"><![CDATA[
+      class Mark {
+          int value = 72;
+          void add() { value += 3; }
+      }
+      // In main
+      Mark a = new Mark();
+      Mark b = new Mark();
+      a.add();
+      System.out.println(b.value);
+    ]]></program>
+
+    <exercise xml:id="final-updates-trace" label="final-updates-trace">
+      <title>Predict the result</title>
+      <statement><p>What will you see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>72</c></p></statement>
+          <feedback><p>The call was on a. Object b keeps its own value.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>0</c></p></statement>
+          <feedback><p>Each value starts at 72.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>75</c></p></statement>
+          <feedback><p>That is the new value in a.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="final-updates-fill" label="final-updates-fill">
+      <title>Fill in the blank</title>
+      <statement><p>A score starts at 78. The update method takes scores from 0 to 100. After 95 and then -1, what score is saved? <fillin mode="string" characters="10" answer="95"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Keep the last valid change.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Keep the last valid change.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="final-updates-bug" label="final-updates-bug">
+      <title>Find the bug</title>
+      <statement><p>Allow a score change only in the range 0 to 100. Pick the one line to fix.</p></statement>
+      <areas language="java">
+        <cline><area correct="no">private int score;</area></cline>
+        <cline><area correct="no">void update(int n) {</area></cline>
+        <cline><area correct="yes">    if (n &gt;= 0 || n &lt;= 100) score = n;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Require both checks. With OR, any whole number gets through.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="final-updates-order" label="final-updates-order" language="java" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Make an entry with 60. Update to 80 and print. Assume Entry has update and report methods.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>Entry a = new Entry(60);</cline></block>
+        <block order="3"><cline>a.update(80);</cline></block>
+        <block order="4"><cline>String result = a.report();</cline></block>
+        <block order="1"><cline>System.out.println(result);</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="final-updates-code" label="final-updates-code">
+      <title>Make it work</title>
+      <statement><p>Start at 70. Read a new score. Keep it only if it is from 0 through 100. Print the saved score. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="final-updates-editor" language="java" interactive="activecode">
+        <code><![CDATA[
+          import java.util.Scanner;
+          public class Practice {
+              static class Entry {
+                  private int score = 70;
+                  void update(int n) {
+                      if (n >= 0 /* FIX */ || /* end */ n <= 100) score = n;
+                  }
+              }
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  Entry a = new Entry();
+                  a.update(in.nextInt());
+                  System.out.println(a.score);
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>-1</input><output>70</output></iotest>
+          <iotest><input>100</input><output>100</output></iotest>
+          <iotest><input>101</input><output>70</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="classes-studio" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="final-report" label="final-report">
+    <title>My Java review plan</title>
+    <p>Check each row. Start with a skill you missed. Follow the lesson link, trace the example, then try that set again.</p>
+    <p xml:id="final-results">Your chart uses the answers you checked in this browser. Open the full web book to see it. If you are on paper, mark each missed question and use the lesson links at the end of each set.</p>
+    <p>When you took Programming I, even a missing semicolon could stop you. Now you can read a program in two languages and explain why it works. Pick one problem that matters to you. Write the first small part today, try it, and make it better. I look forward to seeing what you build.</p>
+  </section>
+</chapter>

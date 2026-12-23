@@ -1,0 +1,13 @@
+# The instructor reviews shared settings, assessment logic and book order.
+/source/main.ptx @drjean
+/source/chapters/00-introduction.ptx @drjean
+/source/chapters/01-readiness-check.ptx @drjean
+/source/chapters/08-first-java-classes.ptx @drjean
+/source/chapters/09-final-check.ptx @drjean
+/project.ptx @drjean
+/publication/ @drjean
+/requirements.txt @drjean
+/.devcontainer/ @drjean
+/.github/ @drjean
+/assets/ @drjean
+/tools/ @drjean

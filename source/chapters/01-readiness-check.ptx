@@ -1,158 +1,1657 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: drjean. Based on the Programming I review prompts from Chapters 2 through 7. -->
+<!-- Chapter lead: drjean -->
 <chapter xml:id="ch-ready" label="ch-ready">
-  <title>Readiness Check</title>
+  <title>Readiness Check in C++</title>
+  <introduction>
+    <p>How much C++ do you remember? Start with what you know. Try each task before you look up the answer. Your report will show you what to review.</p>
+    <p>Assume the short samples have the needed headers and use standard names such as <c>cout</c>. On Runestone, edit the last program in each set and run it. In the web book, try a code change and compare its results. You get one practice point for each task you solve.</p>
+    <p>See <xref ref="ready-report" text="title"/> at any time. Your practice points stay in this browser.</p>
+  </introduction>
 
-  <section xml:id="ready-cpp" label="ready-cpp">
-    <title>Trace C++ with your notes closed</title>
-    <p>Use paper for this check. Write down each skill you want to review. A missed question helps you pick a place to start.</p>
+  <section xml:id="ready-types" label="ready-types">
+    <title>Names, types, and values</title>
+    <p>Try one topic at a time. Each has five checks. You can stop and come back in the same browser. Use the link at the end of each set to see your results.</p>
     <program language="cpp"><![CDATA[
-      int boxes = 18 / 4;
-      int left = 18 % 4;
-      std::cout << boxes << " " << left;
+      int items = 6;
+      items += 3;
+      cout << items;
     ]]></program>
 
-    <exercise xml:id="ready-boxes" label="ready-boxes">
-      <title>Packing boxes</title>
-      <statement><p>Each box holds four items. What will the code print?</p></statement>
+    <exercise xml:id="ready-types-trace" label="ready-types-trace">
+      <title>Predict the result</title>
+      <statement><p>What will you see?</p></statement>
       <choices>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>Three is the amount added.</p></feedback>
+        </choice>
         <choice correct="yes">
-          <statement><p><c>4 2</c></p></statement>
-          <feedback><p>Four full boxes hold 16 items. Two items are left.</p></feedback>
+          <statement><p><c>9</c></p></statement>
+          <feedback><p>Add three to six.</p></feedback>
         </choice>
         <choice>
-          <statement><p><c>4.5 0</c></p></statement>
-          <feedback><p>Two whole numbers give a whole number here.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p><c>2 4</c></p></statement>
-          <feedback><p>The full box count comes first.</p></feedback>
+          <statement><p><c>6</c></p></statement>
+          <feedback><p>The second line changes items.</p></feedback>
         </choice>
       </choices>
     </exercise>
+
+    <exercise xml:id="ready-types-fill" label="ready-types-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which type holds true or false? Type the keyword. <fillin mode="string" characters="10" answer="bool"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the type meant for yes or no values.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the type meant for yes or no values.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-types-bug" label="ready-types-bug">
+      <title>Find the bug</title>
+      <statement><p>Keep all of the price, including the cents. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="yes">int price = 4.75;</area></cline>
+        <cline><area correct="no">int count = 2;</area></cline>
+        <cline><area correct="no">cout &lt;&lt; price * count;</area></cline>
+      </areas>
+      <feedback><p>Use a double for the price. Keep the decimal part when you store it.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-types-order" label="ready-types-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Start with a count, set the cost, then print the cost.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int count = 3;</cline></block>
+        <block order="3"><cline>double cost = count * 2.50;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; cost;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-types-code" label="ready-types-code">
+      <title>Make it work</title>
+      <statement><p>Read the old count and a new shipment. Print the count after the shipment arrives. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-types-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int oldCount, added;
+              cin >> oldCount >> added;
+              cout << oldCount /* FIX */ - /* end */ added;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>7 3</input><output>10</output></iotest>
+          <iotest><input>0 4</input><output>4</output></iotest>
+          <iotest><input>5 0</input><output>5</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="basics-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-text" label="ready-text">
+    <title>Text, input, and output</title>
+    <p>Read a full line and print the right text.</p>
+    <program language="cpp"><![CDATA[
+      string name = "Sam Lee";
+      cout << name[0];
+    ]]></program>
+
+    <exercise xml:id="ready-text-trace" label="ready-text-trace">
+      <title>Predict the result</title>
+      <statement><p>Which letter prints?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>L</c></p></statement>
+          <feedback><p>Start at the first letter of the full name.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>a</c></p></statement>
+          <feedback><p>That is index one.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>S</c></p></statement>
+          <feedback><p>Index zero is the first spot.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-text-fill" label="ready-text-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which function in the lesson reads a full line from cin? Type its name only. <fillin mode="string" characters="10" answer="getline"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the line read that keeps spaces in a name.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the line read that keeps spaces in a name.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-text-bug" label="ready-text-bug">
+      <title>Find the bug</title>
+      <statement><p>Read both words of a name. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">string name;</area></cline>
+        <cline><area correct="yes">cin &gt;&gt; name;</area></cline>
+        <cline><area correct="no">cout &lt;&lt; name;</area></cline>
+      </areas>
+      <feedback><p>A word read stops at a space. Read the whole line instead.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-text-order" label="ready-text-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Read a line. Add a greeting and print it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>string name;</cline></block>
+        <block order="3"><cline>getline(cin, name);</cline></block>
+        <block order="4"><cline>string msg = "Hi " + name;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; msg;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-text-code" label="ready-text-code">
+      <title>Make it work</title>
+      <statement><p>Read a full name. Print the number of characters, including spaces. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-text-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              string s;
+              getline(cin, s);
+              cout << /* FIX */ s.size() + 1 /* end */;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>Sam Lee</input><output>7</output></iotest>
+          <iotest><input>Q</input><output>1</output></iotest>
+          <iotest><input>Noa</input><output>3</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="basics-input" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-math" label="ready-math">
+    <title>Math and money</title>
+    <p>Keep decimals and split a bill.</p>
+    <program language="cpp"><![CDATA[
+      int cost = 19;
+      cout << cost / 4;
+    ]]></program>
+
+    <exercise xml:id="ready-math-trace" label="ready-math-trace">
+      <title>Predict the result</title>
+      <statement><p>What is the result of this divide?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>4.75</c></p></statement>
+          <feedback><p>Make one input a double to get this.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>That is the part left over.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>Both inputs are whole numbers.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-math-fill" label="ready-math-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What does <c>23 % 5</c> give? <fillin mode="string" characters="10" answer="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Find the amount left after making full groups.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Find the amount left after making full groups.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-math-bug" label="ready-math-bug">
+      <title>Find the bug</title>
+      <statement><p>Keep the fraction when you split a bill. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int bill = 15;</area></cline>
+        <cline><area correct="yes">double share = bill / 2;</area></cline>
+        <cline><area correct="no">cout &lt;&lt; share;</area></cline>
+      </areas>
+      <feedback><p>Use 2.0. The divide happens before the result goes into share.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-math-order" label="ready-math-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Find the cost, take ten percent off, then add tax and print.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>double cost = 3 * 12.50;</cline></block>
+        <block order="3"><cline>double sale = cost * 0.90;</cline></block>
+        <block order="4"><cline>double due = sale * 1.075;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; due;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-math-code" label="ready-math-code">
+      <title>Make it work</title>
+      <statement><p>A shop lists prices in cents. Read the price per item and the count. Print the full cost in cents. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-math-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int price, count;
+              cin >> price >> count;
+              cout << price /* FIX */ + /* end */ count;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>125 3</input><output>375</output></iotest>
+          <iotest><input>40 0</input><output>0</output></iotest>
+          <iotest><input>50 1</input><output>50</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="basics-math" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-if" label="ready-if">
+    <title>Decisions and logic</title>
+    <p>Check both ends of a range.</p>
+    <program language="cpp"><![CDATA[
+      int age = 18;
+      bool ticket = true;
+      if (age >= 18 && ticket) cout << "Enter";
+      else cout << "Wait";
+    ]]></program>
+
+    <exercise xml:id="ready-if-trace" label="ready-if-trace">
+      <title>Predict the result</title>
+      <statement><p>What does the clerk see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>Enter</c></p></statement>
+          <feedback><p>Both rules hold. The age includes 18.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>true</c></p></statement>
+          <feedback><p>The print line gives a word for the clerk.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Wait</c></p></statement>
+          <feedback><p>The rule includes age 18.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-if-fill" label="ready-if-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which symbol joins two tests when both must pass? <fillin mode="string" characters="10" answer="&amp;&amp;"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use two ampersands for AND.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use two ampersands for AND.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-if-bug" label="ready-if-bug">
+      <title>Find the bug</title>
+      <statement><p>Scores from 0 through 100 are valid. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int score = 0;</area></cline>
+        <cline><area correct="yes">if (score &gt; 0 &amp;&amp; score &lt;= 100) cout &lt;&lt; "OK";</area></cline>
+        <cline><area correct="no">else cout &lt;&lt; "Bad";</area></cline>
+      </areas>
+      <feedback><p>Check the ends. Both 0 and 100 must pass.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-if-order" label="ready-if-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Set the score. Check the top grade first, then the next grade.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int s = 87;</cline></block>
+        <block order="3"><cline>if (s &gt;= 90) cout &lt;&lt; "A";</cline></block>
+        <block order="4"><cline>else if (s &gt;= 80) cout &lt;&lt; "B";</cline></block>
+        <block order="1"><cline>else cout &lt;&lt; "Other";</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-if-code" label="ready-if-code">
+      <title>Make it work</title>
+      <statement><p>Print 1 if the score meets or beats the goal. Print 0 if it falls short. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-if-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int score, goal;
+              cin >> score >> goal;
+              cout << (score /* FIX */ > /* end */ goal ? 1 : 0);
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>70 70</input><output>1</output></iotest>
+          <iotest><input>80 70</input><output>1</output></iotest>
+          <iotest><input>69 70</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="choices-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-switch" label="ready-switch">
+    <title>Menus and switch</title>
+    <p>Match a case and stop at the right place.</p>
+    <program language="cpp"><![CDATA[
+      int pick = 1;
+      switch (pick) {
+          case 1: cout << "Add";
+          case 2: cout << "Pay"; break;
+          default: cout << "Help";
+      }
+    ]]></program>
+
+    <exercise xml:id="ready-switch-trace" label="ready-switch-trace">
+      <title>Predict the result</title>
+      <statement><p>Which words print, in order?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>Add, then Pay</c></p></statement>
+          <feedback><p>The first case has no break.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Add</c></p></statement>
+          <feedback><p>Follow the code into case 2.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Help</c></p></statement>
+          <feedback><p>Case 1 matches.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-switch-fill" label="ready-switch-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What keyword ends the current switch case and leaves the switch? <fillin mode="string" characters="10" answer="break"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the word that can also leave a loop.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the word that can also leave a loop.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-switch-bug" label="ready-switch-bug">
+      <title>Find the bug</title>
+      <statement><p>The menu must subtract b from a for choice 2. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int a = 20, b = 5;</area></cline>
+        <cline><area correct="no">int pick = 2;</area></cline>
+        <cline><area correct="no">switch (pick) {</area></cline>
+        <cline><area correct="no">    case 1: cout &lt;&lt; a + b; break;</area></cline>
+        <cline><area correct="yes">    case 2: cout &lt;&lt; b - a; break;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Choice 2 should give 15. Check the order and the sign.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-switch-order" label="ready-switch-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Start the menu. Put choice 1 first, then the fallback.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int pick = 1;</cline></block>
+        <block order="3"><cline>switch (pick) {</cline></block>
+        <block order="4"><cline>    case 1: cout &lt;&lt; "Add"; break;</cline></block>
+        <block order="5"><cline>    default: cout &lt;&lt; "Help";</cline></block>
+        <block order="1"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-switch-code" label="ready-switch-code">
+      <title>Make it work</title>
+      <statement><p>Choice 1 adds, and choice 2 multiplies. For any other choice, print 0. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-switch-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int pick, a, b;
+              cin >> pick >> a >> b;
+              switch (pick) {
+                  case 1: cout << a + b; break;
+                  case 2: cout << a /* FIX */ - /* end */ b; break;
+                  default: cout << 0;
+              }
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>1 5 3</input><output>8</output></iotest>
+          <iotest><input>2 5 3</input><output>15</output></iotest>
+          <iotest><input>0 4 2</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="choices-menu" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-while" label="ready-while">
+    <title>While loops and stop values</title>
+    <p>Check when a loop starts and stops.</p>
+    <program language="cpp"><![CDATA[
+      int n = 3;
+      while (n >= 0) {
+          n--;
+      }
+      cout << n;
+    ]]></program>
+
+    <exercise xml:id="ready-while-trace" label="ready-while-trace">
+      <title>Predict the result</title>
+      <statement><p>What will print after the loop?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>The loop changes n.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>-1</c></p></statement>
+          <feedback><p>Zero still passes the test.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>0</c></p></statement>
+          <feedback><p>Check the equals sign.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-while-fill" label="ready-while-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Start at 8. While the value is above 1, divide it by 2. How many turns run? <fillin mode="string" characters="10" answer="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Count the changes from 8 to 4 to 2 to 1.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Count the changes from 8 to 4 to 2 to 1.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-while-bug" label="ready-while-bug">
+      <title>Find the bug</title>
+      <statement><p>The loop must count down to zero and stop. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int n = 3;</area></cline>
+        <cline><area correct="no">while (n &gt; 0) {</area></cline>
+        <cline><area correct="yes">    n++;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="no">cout &lt;&lt; n;</area></cline>
+      </areas>
+      <feedback><p>Each turn should make n smaller.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-while-order" label="ready-while-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Use a do loop. Read a new rating until it is in range. Print it once.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int rating;</cline></block>
+        <block order="3"><cline>do {</cline></block>
+        <block order="4"><cline>    cin &gt;&gt; rating;</cline></block>
+        <block order="5"><cline>} while (rating &lt; 1 || rating &gt; 5);</cline></block>
+        <block order="1"><cline>cout &lt;&lt; rating;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-while-code" label="ready-while-code">
+      <title>Make it work</title>
+      <statement><p>Read a start value. Count how many positive numbers you visit as you step down by one. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-while-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int n;
+              cin >> n;
+              int count = 0;
+              while (n /* FIX */ >= /* end */ 0) {
+                  count++;
+                  n--;
+              }
+              cout << count;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>3</input><output>3</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+          <iotest><input>1</input><output>1</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="loops-countdown" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-for" label="ready-for">
+    <title>For loops, totals, and counters</title>
+    <p>Track what each turn adds.</p>
     <program language="cpp"><![CDATA[
       int total = 0;
-      for (int n = 1; n <= 3; ++n) {
-          if (n != 2) total += n;
+      for (int n = 1; n <= 4; n++) {
+          if (n == 2) continue;
+          total += n;
       }
-      std::cout << total;
+      cout << total;
     ]]></program>
 
-    <exercise xml:id="ready-trace" label="ready-trace">
-      <title>Trace the loop</title>
-      <statement><p>Which list shows the total after each trip through the loop?</p></statement>
+    <exercise xml:id="ready-for-trace" label="ready-for-trace">
+      <title>Predict the result</title>
+      <statement><p>What is the total?</p></statement>
       <choices>
         <choice>
-          <statement><p><c>1, 3, 6</c></p></statement>
-          <feedback><p>The test skips the addition when n is 2.</p></feedback>
+          <statement><p><c>10</c></p></statement>
+          <feedback><p>The second turn skips the sum.</p></feedback>
         </choice>
         <choice correct="yes">
-          <statement><p><c>1, 1, 4</c></p></statement>
-          <feedback><p>Add 1, skip 2, then add 3.</p></feedback>
+          <statement><p><c>8</c></p></statement>
+          <feedback><p>Add 1, 3, and 4.</p></feedback>
         </choice>
         <choice>
-          <statement><p><c>1, 1, 1</c></p></statement>
-          <feedback><p>The loop runs once more when n is 3.</p></feedback>
+          <statement><p><c>1</c></p></statement>
+          <feedback><p>Continue skips just one turn.</p></feedback>
         </choice>
       </choices>
     </exercise>
+
+    <exercise xml:id="ready-for-fill" label="ready-for-fill">
+      <title>Fill in the blank</title>
+      <statement><p>How many turns run for <c>for (int i = 0; i &lt; 7; i++)</c>? <fillin mode="string" characters="10" answer="7"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Count from 0 through 6.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Count from 0 through 6.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-for-bug" label="ready-for-bug">
+      <title>Find the bug</title>
+      <statement><p>Add all step counts. Do not just count the days. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int total = 0;</area></cline>
+        <cline><area correct="no">for (int day = 1; day &lt;= 7; day++) {</area></cline>
+        <cline><area correct="no">    int steps = day * 1000;</area></cline>
+        <cline><area correct="yes">    total++;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Add steps to the old total on every turn.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-for-order" label="ready-for-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Add the first three day numbers, then show the sum.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int sum = 0;</cline></block>
+        <block order="3"><cline>for (int day = 1; day &lt;= 3; day++) {</cline></block>
+        <block order="4"><cline>    sum += day;</cline></block>
+        <block order="5"><cline>}</cline></block>
+        <block order="1"><cline>cout &lt;&lt; sum;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-for-code" label="ready-for-code">
+      <title>Make it work</title>
+      <statement><p>Read a number n. Find the sum from 1 through n. For 0, print 0. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-for-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int n;
+              cin >> n;
+              int sum = 0;
+              for (int i = 1; i /* FIX */ < /* end */ n; i++) sum += i;
+              cout << sum;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>4</input><output>10</output></iotest>
+          <iotest><input>1</input><output>1</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="loops-steps" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-nested" label="ready-nested">
+    <title>Nested loops</title>
+    <p>Trace each row and seat.</p>
     <program language="cpp"><![CDATA[
-      #include <iostream>
-      int points(int x) { return x + 2; }
-      int main() {
-          int a[] = {6, 8, 9};
-          std::cout << points(a[1]);
-      }
-    ]]></program>
-
-    <exercise xml:id="ready-call" label="ready-call">
-      <title>Trace a call</title>
-      <statement><p>Trace the two lines in <c>main</c>. What value comes back?</p></statement>
-      <choices>
-        <choice>
-          <statement><p>8</p></statement>
-          <feedback><p>That is the input. Now add two.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p>11</p></statement>
-          <feedback><p>Index 1 picks the second item.</p></feedback>
-        </choice>
-        <choice correct="yes">
-          <statement><p>10</p></statement>
-          <feedback><p>The second item is 8. The function adds 2.</p></feedback>
-        </choice>
-      </choices>
-    </exercise>
-  </section>
-
-  <section xml:id="ready-java" label="ready-java">
-    <title>Read the same ideas in Java</title>
-    <p>Look for signs you know. In Java, <c>int</c>, <c>%</c>, and <c>for</c> still do the same jobs. An array is a row of values, and its first spot is 0.</p>
-    <program language="java"><![CDATA[
-      int[] scores = {69, 70, 90};
       int count = 0;
-      for (int s : scores) {
-          if (s >= 70) count++;
+      for (int r = 1; r <= 3; r++) {
+          for (int s = 1; s <= 4; s++) {
+              if (r == 2 && s == 3) continue;
+              count++;
+          }
       }
-      System.out.println(count);
+      cout << count;
     ]]></program>
 
-    <exercise xml:id="ready-count" label="ready-count">
-      <title>Read a Java loop</title>
-      <statement><p>The loop takes one score at a time. What will it print?</p></statement>
+    <exercise xml:id="ready-nested-trace" label="ready-nested-trace">
+      <title>Predict the result</title>
+      <statement><p>How many seats are counted?</p></statement>
       <choices>
-        <choice>
-          <statement><p>1</p></statement>
-          <feedback><p>Check the score right on the cut line.</p></feedback>
-        </choice>
         <choice correct="yes">
-          <statement><p>2</p></statement>
-          <feedback><p>Both 70 and 90 count.</p></feedback>
+          <statement><p><c>11</c></p></statement>
+          <feedback><p>Twelve spots minus one taken seat.</p></feedback>
         </choice>
         <choice>
-          <statement><p>3</p></statement>
-          <feedback><p>The first score is too low.</p></feedback>
+          <statement><p><c>12</c></p></statement>
+          <feedback><p>Skip one seat.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>8</c></p></statement>
+          <feedback><p>Only one seat in row 2 is skipped.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>A file can hold one score per line. Each time a read works, we add that score to the total. To find the mean, divide the total by the count.</p>
 
-    <exercise xml:id="ready-empty" label="ready-empty">
-      <title>Plan a file report</title>
-      <statement><p>Your file is empty. What should the report do before it tries to find the mean?</p></statement>
-      <choices>
-        <choice correct="yes">
-          <statement><p>Show <q>No scores</q> and skip the math.</p></statement>
-          <feedback><p>There is no count to divide by.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p>Give a mean of zero.</p></statement>
-          <feedback><p>A score of zero and no scores mean two different things.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p>Divide the total by the count.</p></statement>
-          <feedback><p>The count is zero. Check it first.</p></feedback>
-        </choice>
-      </choices>
+    <exercise xml:id="ready-nested-fill" label="ready-nested-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Four rows have six seats each. How often does the inner body run? <fillin mode="string" characters="10" answer="24"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Each row needs six trips.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Each row needs six trips.</p></feedback></test>
+        </evaluate>
+      </evaluation>
     </exercise>
+
+    <exercise xml:id="ready-nested-bug" label="ready-nested-bug">
+      <title>Find the bug</title>
+      <statement><p>Visit four seats in each of three rows. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int seats = 0;</area></cline>
+        <cline><area correct="no">for (int r = 1; r &lt;= 3; r++) {</area></cline>
+        <cline><area correct="yes">    for (int s = 1; s &lt; 4; s++) {</area></cline>
+        <cline><area correct="no">        seats++;</area></cline>
+        <cline><area correct="no">    }</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>With a start of 1, the seat loop must reach 4.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-nested-order" label="ready-nested-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Count two rows of three. Put the row loop on the outside.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int n = 0;</cline></block>
+        <block order="3"><cline>for (int r = 0; r &lt; 2; r++) {</cline></block>
+        <block order="4"><cline>    for (int s = 0; s &lt; 3; s++) n++;</cline></block>
+        <block order="5"><cline>}</cline></block>
+        <block order="1"><cline>cout &lt;&lt; n;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-nested-code" label="ready-nested-code">
+      <title>Make it work</title>
+      <statement><p>Read the row count and seats per row. Count every seat in the room. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-nested-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int rows, seats;
+              cin >> rows >> seats;
+              int total = 0;
+              for (int r = 0; r < rows; r++) {
+                  for (int s = 0; s < /* FIX */ rows /* end */; s++) total++;
+              }
+              cout << total;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>3 4</input><output>12</output></iotest>
+          <iotest><input>1 2</input><output>2</output></iotest>
+          <iotest><input>0 6</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="loops-theater" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
   </section>
 
-  <section xml:id="ready-path" label="ready-path">
-    <title>Pick your next lesson</title>
-    <p>Circle the first check that slowed you down. Use these links to find a short review. Then try that check again.</p>
-    <p>For boxes, start with <xref ref="ch-basics" text="title"/>. For the loop, check <xref ref="ch-choices" text="title"/> and <xref ref="ch-loops" text="title"/>.</p>
+  <section xml:id="ready-calls" label="ready-calls">
+    <title>Functions and return values</title>
+    <p>Follow inputs into a call and bring a result back.</p>
+    <program language="cpp"><![CDATA[
+      int cost(int n, int price) {
+          return n * price;
+      }
+      // In main
+      cout << cost(3, 7);
+    ]]></program>
 
-    <exercise xml:id="ready-retry" label="ready-retry">
-      <title>Check your plan</title>
-      <statement><p>Change 18 items to 23. Keep four items per box. Show how you got your new answers.</p></statement>
-      <hint><p>Five full boxes use 20 items. What is left?</p></hint>
+    <exercise xml:id="ready-calls-trace" label="ready-calls-trace">
+      <title>Predict the result</title>
+      <statement><p>What does the call print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>7</c></p></statement>
+          <feedback><p>The call sends in both values.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>10</c></p></statement>
+          <feedback><p>Read the math sign inside cost.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>21</c></p></statement>
+          <feedback><p>Three groups of seven.</p></feedback>
+        </choice>
+      </choices>
     </exercise>
-    <p>For the call, try <xref ref="ch-methods" text="title"/>. For scores, try <xref ref="ch-arrays" text="title"/> or <xref ref="ch-files" text="title"/>. If all five felt easy, try <xref ref="ch-classes" text="title"/>.</p>
 
-    <exercise xml:id="ready-exit" label="ready-exit">
-      <title>Exit ticket</title>
-      <statement><p>Write down the lesson you picked and one thing you will try there. If you got all five right, explain one answer to a friend.</p></statement>
-      <hint><p>Use a new input so your friend can try it too.</p></hint>
+    <exercise xml:id="ready-calls-fill" label="ready-calls-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which keyword sends a result back to the caller? <fillin mode="string" characters="10" answer="return"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the word that hands a value back.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Use the word that hands a value back.</p></feedback></test>
+        </evaluate>
+      </evaluation>
     </exercise>
+
+    <exercise xml:id="ready-calls-bug" label="ready-calls-bug">
+      <title>Find the bug</title>
+      <statement><p>Find the mean of two scores. Keep half points. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">double mean(int a, int b) {</area></cline>
+        <cline><area correct="no">    int total = a + b;</area></cline>
+        <cline><area correct="yes">    return total / 2;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>Use 2.0 when you divide the sum.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-calls-order" label="ready-calls-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Write the body that returns a price after a cut.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int sale(int cost, int cut) {</cline></block>
+        <block order="3"><cline>    int due = cost - cut;</cline></block>
+        <block order="4"><cline>    return due;</cline></block>
+        <block order="1"><cline>}</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-calls-code" label="ready-calls-code">
+      <title>Make it work</title>
+      <statement><p>Read two numbers and print the larger one. A tie should give that same number. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-calls-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int larger(int a, int b) {
+              return (/* FIX */ a < b /* end */) ? a : b;
+          }
+          int main() {
+              int a, b;
+              cin >> a >> b;
+              cout << larger(a, b);
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>7 3</input><output>7</output></iotest>
+          <iotest><input>2 6</input><output>6</output></iotest>
+          <iotest><input>4 4</input><output>4</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="methods-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-scope" label="ready-scope">
+    <title>Local names and copies</title>
+    <p>Which value changes, the copy or the one in <c>main</c>?</p>
+    <program language="cpp"><![CDATA[
+      void bump(int x) {
+          x++;
+      }
+      // In main
+      int mark = 69;
+      bump(mark);
+      cout << mark;
+    ]]></program>
+
+    <exercise xml:id="ready-scope-trace" label="ready-scope-trace">
+      <title>Predict the result</title>
+      <statement><p>What does main print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>70</c></p></statement>
+          <feedback><p>The input is passed by value.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>0</c></p></statement>
+          <feedback><p>The caller keeps its old mark.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>69</c></p></statement>
+          <feedback><p>Only the copy changed.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-scope-fill" label="ready-scope-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Inside <c>int twice(int n)</c>, which name holds the input? <fillin mode="string" characters="10" answer="n"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Look between the round brackets after the name.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Look between the round brackets after the name.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-scope-bug" label="ready-scope-bug">
+      <title>Find the bug</title>
+      <statement><p>Print the local value while the name is still in scope. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int a = 3;</area></cline>
+        <cline><area correct="no">if (a &gt; 0) {</area></cline>
+        <cline><area correct="no">    int doubleA = a * 2;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="yes">cout &lt;&lt; doubleA;</area></cline>
+      </areas>
+      <feedback><p>The name doubleA ends at the closing brace. Print it inside the block.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-scope-order" label="ready-scope-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Save the result of a call before you show it. Assume bump returns the new value.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int mark = 50;</cline></block>
+        <block order="3"><cline>int next = bump(mark);</cline></block>
+        <block order="4"><cline>mark = next;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; mark;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-scope-code" label="ready-scope-code">
+      <title>Make it work</title>
+      <statement><p>The helper returns a score plus five. Save that value in mark. Print the updated mark. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-scope-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int bonus(int n) {
+              return n + 5;
+          }
+          int main() {
+              int mark;
+              cin >> mark;
+              mark = /* FIX */ mark /* end */;
+              cout << mark;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>0</input><output>5</output></iotest>
+          <iotest><input>70</input><output>75</output></iotest>
+          <iotest><input>10</input><output>15</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="methods-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-array" label="ready-array">
+    <title>Arrays and indexes</title>
+    <p>Choose a valid index and visit each value.</p>
+    <program language="cpp"><![CDATA[
+      int a[] = {72, 75, 69, 74};
+      cout << a[2];
+    ]]></program>
+
+    <exercise xml:id="ready-array-trace" label="ready-array-trace">
+      <title>Predict the result</title>
+      <statement><p>Which value prints?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>75</c></p></statement>
+          <feedback><p>Start at zero.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>74</c></p></statement>
+          <feedback><p>The last index is 3.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>69</c></p></statement>
+          <feedback><p>The third spot has index 2.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-array-fill" label="ready-array-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What is the last valid index in an array with seven items? <fillin mode="string" characters="10" answer="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Start at zero. Take one away from the length.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Start at zero. Take one away from the length.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-array-bug" label="ready-array-bug">
+      <title>Find the bug</title>
+      <statement><p>Print just the three values in the array. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int a[] = {4, 8, 12};</area></cline>
+        <cline><area correct="yes">for (int i = 0; i &lt;= 3; i++) {</area></cline>
+        <cline><area correct="no">    cout &lt;&lt; a[i];</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>The end test must use less than. The length itself is past the last spot.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-array-order" label="ready-array-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Set up the list. Start at the first value and look for a high.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int a[] = {-8, -3, -5};</cline></block>
+        <block order="3"><cline>int high = a[0];</cline></block>
+        <block order="4"><cline>for (int i = 1; i &lt; 3; i++) {</cline></block>
+        <block order="5"><cline>    if (a[i] &gt; high) high = a[i];</cline></block>
+        <block order="6"><cline>}</cline></block>
+        <block order="1"><cline>cout &lt;&lt; high;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-array-code" label="ready-array-code">
+      <title>Make it work</title>
+      <statement><p>Read three daily step counts. Print the count for day two. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-array-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int x, y, z;
+              cin >> x >> y >> z;
+              int a[] = {x, y, z};
+              cout << a[/* FIX */ 2 /* end */];
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>4 7 2</input><output>7</output></iotest>
+          <iotest><input>3 0 6</input><output>0</output></iotest>
+          <iotest><input>8 4 5</input><output>4</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-grid" label="ready-grid">
+    <title>Rows and columns</title>
+    <p>Read a grid by row and column.</p>
+    <program language="cpp"><![CDATA[
+      int seats[2][3] = {{2, 4, 6}, {1, 3, 5}};
+      cout << seats[1][0];
+    ]]></program>
+
+    <exercise xml:id="ready-grid-trace" label="ready-grid-trace">
+      <title>Predict the result</title>
+      <statement><p>What will you see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>1</c></p></statement>
+          <feedback><p>Row 1 is the second row. Column 0 comes first.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>Use the row index first.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>2</c></p></statement>
+          <feedback><p>Row 0 holds that value.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-grid-fill" label="ready-grid-fill">
+      <title>Fill in the blank</title>
+      <statement><p>In a grid with three rows and four columns, how many cells are there? <fillin mode="string" characters="10" answer="12"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Multiply rows by spots in each row.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Multiply rows by spots in each row.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-grid-bug" label="ready-grid-bug">
+      <title>Find the bug</title>
+      <statement><p>Count all six spots, even the ones marked zero. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int seats[2][3] = {{1, 0, 1}, {1, 1, 0}};</area></cline>
+        <cline><area correct="no">int count = 0;</area></cline>
+        <cline><area correct="no">for (int r = 0; r &lt; 2; r++) {</area></cline>
+        <cline><area correct="yes">    for (int c = 0; c &lt; 2; c++) count++;</area></cline>
+        <cline><area correct="no">}</area></cline>
+      </areas>
+      <feedback><p>There are two rows and three columns. Check the inner bound.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-grid-order" label="ready-grid-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Use the first grid on this page. Add up row 1 and print its total.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int total = 0;</cline></block>
+        <block order="3"><cline>for (int c = 0; c &lt; 3; c++) {</cline></block>
+        <block order="4"><cline>    total += seats[1][c];</cline></block>
+        <block order="5"><cline>}</cline></block>
+        <block order="1"><cline>cout &lt;&lt; total;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-grid-code" label="ready-grid-code">
+      <title>Make it work</title>
+      <statement><p>The input gives a row and a column. Use zero as the first index. Print the value at that spot. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-grid-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int r, c;
+              cin >> r >> c;
+              int seats[2][3] = {{2, 4, 6}, {1, 3, 5}};
+              cout << /* FIX */ seats[0][c] /* end */;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>0 2</input><output>6</output></iotest>
+          <iotest><input>1 1</input><output>3</output></iotest>
+          <iotest><input>1 0</input><output>1</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-more" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-search" label="ready-search">
+    <title>Linear and binary search</title>
+    <p>Find a match or rule out half a sorted list.</p>
+    <program language="cpp"><![CDATA[
+      int a[] = {101, 115, 127, 140, 156, 168, 190, 205};
+      int low = 0, high = 7;
+      int mid = (low + high) / 2;
+      cout << a[mid];
+    ]]></program>
+
+    <exercise xml:id="ready-search-trace" label="ready-search-trace">
+      <title>Predict the result</title>
+      <statement><p>Which locker is checked?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>156</c></p></statement>
+          <feedback><p>Whole number math drops the half.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>140</c></p></statement>
+          <feedback><p>The middle index is 3.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>We print the value at the index.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-search-fill" label="ready-search-fill">
+      <title>Fill in the blank</title>
+      <statement><p>In a linear search of 9, 2, 8, 5, how many values do you check to find 8? <fillin mode="string" characters="10" answer="3"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Start with 9. Count the match too.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Start with 9. Count the match too.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-search-bug" label="ready-search-bug">
+      <title>Find the bug</title>
+      <statement><p>Return the first matching index. Use minus one for no match. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int a[] = {7, 2, 7};</area></cline>
+        <cline><area correct="no">int found = -1;</area></cline>
+        <cline><area correct="no">for (int i = 0; i &lt; 3; i++) {</area></cline>
+        <cline><area correct="yes">    if (a[i] == 7) found = i;</area></cline>
+        <cline><area correct="no">}</area></cline>
+        <cline><area correct="no">cout &lt;&lt; found;</area></cline>
+      </areas>
+      <feedback><p>Stop at the first match with break. A later match can change the answer.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-search-order" label="ready-search-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Search a sorted list. Compute the middle, then skip the lower half if the target is larger.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int a[] = {2, 5, 8, 9};</cline></block>
+        <block order="3"><cline>int low = 0, high = 3;</cline></block>
+        <block order="4"><cline>int mid = (low + high) / 2;</cline></block>
+        <block order="1"><cline>if (a[mid] &lt; 8) low = mid + 1;</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-search-code" label="ready-search-code">
+      <title>Make it work</title>
+      <statement><p>Read the code to find. Print its first index or minus one if it is missing. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-search-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int key;
+              cin >> key;
+              int a[] = {12, 9, 12, 4};
+              int found = -1;
+              for (int i = 0; i < 4; i++) {
+                  if (a[i] /* FIX */ != /* end */ key) { found = i; break; }
+              }
+              cout << found;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>12</input><output>0</output></iotest>
+          <iotest><input>4</input><output>3</output></iotest>
+          <iotest><input>30</input><output>-1</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-more" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-sort" label="ready-sort">
+    <title>Selection sort</title>
+    <p>Find the smallest item and make a safe swap.</p>
+    <program language="cpp"><![CDATA[
+      int a[] = {8, 3, 5};
+      int saved = a[0];
+      a[0] = a[1];
+      a[1] = saved;
+      cout << a[1];
+    ]]></program>
+
+    <exercise xml:id="ready-sort-trace" label="ready-sort-trace">
+      <title>Predict the result</title>
+      <statement><p>Which value is now in the second spot?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>8</c></p></statement>
+          <feedback><p>The old first item moves to index 1.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>That moved to index 0.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>5</c></p></statement>
+          <feedback><p>The last spot stays put.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-sort-fill" label="ready-sort-fill">
+      <title>Fill in the blank</title>
+      <statement><p>Which value moves to the front after one pass on 70, 14, 21, 6? <fillin mode="string" characters="10" answer="6"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. An ascending sort looks for the smallest value first.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>An ascending sort looks for the smallest value first.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-sort-bug" label="ready-sort-bug">
+      <title>Find the bug</title>
+      <statement><p>Swap two items without losing either value. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int a[] = {8, 2};</area></cline>
+        <cline><area correct="no">int saved = a[0];</area></cline>
+        <cline><area correct="no">a[0] = a[1];</area></cline>
+        <cline><area correct="yes">a[1] = a[0];</area></cline>
+      </areas>
+      <feedback><p>The first spot now holds 2. Put the saved value into the second spot.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-sort-order" label="ready-sort-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Bring the lower value to the front. Save the first value before changing it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int a[] = {9, 3};</cline></block>
+        <block order="3"><cline>int saved = a[0];</cline></block>
+        <block order="4"><cline>a[0] = a[1];</cline></block>
+        <block order="5"><cline>a[1] = saved;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; a[0];</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-sort-code" label="ready-sort-code">
+      <title>Make it work</title>
+      <statement><p>Find the value that belongs at the front of an ascending list. Read three numbers and print the least. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-sort-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int x, y, z;
+              cin >> x >> y >> z;
+              int a[] = {x, y, z};
+              int least = 0;
+              for (int i = 1; i < 3; i++) {
+                  if (a[i] /* FIX */ > /* end */ a[least]) least = i;
+              }
+              cout << a[least];
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>7 3 9</input><output>3</output></iotest>
+          <iotest><input>2 4 5</input><output>2</output></iotest>
+          <iotest><input>3 5 -1</input><output>-1</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="arrays-more" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-read" label="ready-read">
+    <title>Reading text files</title>
+    <p>Check a read and handle an empty file.</p>
+    <program language="cpp"><![CDATA[
+      // Assume scores.txt holds 8 0 4.
+      ifstream file("scores.txt");
+      int n, count = 0;
+      while (file >> n) count++;
+      cout << count;
+    ]]></program>
+
+    <exercise xml:id="ready-read-trace" label="ready-read-trace">
+      <title>Predict the result</title>
+      <statement><p>The file opened. How many scores count?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>4</c></p></statement>
+          <feedback><p>A failed read skips the body.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>2</c></p></statement>
+          <feedback><p>A score of zero still counts.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>3</c></p></statement>
+          <feedback><p>Zero is a score, too.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-read-fill" label="ready-read-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What C++ stream type opens a file for input only? <fillin mode="string" characters="10" answer="ifstream"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. The name starts with i for input.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>The name starts with i for input.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-read-bug" label="ready-read-bug">
+      <title>Find the bug</title>
+      <statement><p>Count only reads that work, even with a blank line at the end. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">ifstream file("scores.txt");</area></cline>
+        <cline><area correct="no">int n, count = 0;</area></cline>
+        <cline><area correct="yes">while (!file.eof()) { file &gt;&gt; n; count++; }</area></cline>
+        <cline><area correct="no">cout &lt;&lt; count;</area></cline>
+      </areas>
+      <feedback><p>Test file &gt;&gt; n in the loop header. Increase the count only after a good read.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-read-order" label="ready-read-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Open the score file first. Set up the count, count the numbers, then close it. Assume the file exists and any open error is handled.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>ifstream file("scores.txt");</cline></block>
+        <block order="3"><cline>int n, count = 0;</cline></block>
+        <block order="4"><cline>while (file &gt;&gt; n) count++;</cline></block>
+        <block order="1"><cline>file.close();</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-read-code" label="ready-read-code">
+      <title>Make it work</title>
+      <statement><p>Use the input as a score file. Read to the end. Add the scores and print the total. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-read-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int score, total = 0;
+              while (cin >> score) {
+                  total += /* FIX */ 1 /* end */;
+              }
+              cout << total;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>5 0 7</input><output>12</output></iotest>
+          <iotest><input>3</input><output>3</output></iotest>
+          <iotest><input>0 0</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="files-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-write" label="ready-write">
+    <title>Writing a report</title>
+    <p>Write a report without replacing the source data.</p>
+    <program language="cpp"><![CDATA[
+      ofstream out("report.txt");
+      int count = 4;
+      out << "Days " << count;
+      out.close();
+    ]]></program>
+
+    <exercise xml:id="ready-write-trace" label="ready-write-trace">
+      <title>Predict the result</title>
+      <statement><p>The file opens. What text goes in it?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>Days4</c></p></statement>
+          <feedback><p>Look inside the quotes.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>count</c></p></statement>
+          <feedback><p>The variable gives its value.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>Days 4</c></p></statement>
+          <feedback><p>The space is part of the text.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-write-fill" label="ready-write-fill">
+      <title>Fill in the blank</title>
+      <statement><p>What C++ file stream type is used for output only? <fillin mode="string" characters="10" answer="ofstream"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. The name starts with o for output.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>The name starts with o for output.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-write-bug" label="ready-write-bug">
+      <title>Find the bug</title>
+      <statement><p>Keep the original scores.txt. Write the sum to a new file. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int sum = 80;</area></cline>
+        <cline><area correct="yes">ofstream out("scores.txt");</area></cline>
+        <cline><area correct="no">out &lt;&lt; sum;</area></cline>
+        <cline><area correct="no">out.close();</area></cline>
+      </areas>
+      <feedback><p>A new writer can erase the file it opens. Give the report its own name.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-write-order" label="ready-write-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Open a report. Write the heading, then the number, then close it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>ofstream out("week.txt");</cline></block>
+        <block order="3"><cline>out &lt;&lt; "Days ";</cline></block>
+        <block order="4"><cline>out &lt;&lt; 7;</cline></block>
+        <block order="1"><cline>out.close();</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-write-code" label="ready-write-code">
+      <title>Make it work</title>
+      <statement><p>Build one report line in memory. Read two costs. Print Total, one space, and their sum. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-write-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int a, b;
+              cin >> a >> b;
+              ostringstream report;
+              report << "Total " << (a /* FIX */ - /* end */ b);
+              cout << report.str();
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>6 8</input><output>Total 14</output></iotest>
+          <iotest><input>0 5</input><output>Total 5</output></iotest>
+          <iotest><input>7 0</input><output>Total 7</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="files-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-objects" label="ready-objects">
+    <title>Keeping names and scores together</title>
+    <p>Connect a name with its own score.</p>
+    <program language="cpp"><![CDATA[
+      string names[] = {"Mia", "Kai"};
+      int scores[] = {84, 91};
+      int i = 1;
+      cout << names[i] << " " << scores[i];
+    ]]></program>
+
+    <exercise xml:id="ready-objects-trace" label="ready-objects-trace">
+      <title>Predict the result</title>
+      <statement><p>Which pair prints?</p></statement>
+      <choices>
+        <choice>
+          <statement><p><c>Kai 84</c></p></statement>
+          <feedback><p>The first score belongs to Mia.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><c>Kai 91</c></p></statement>
+          <feedback><p>Index one picks the second name and score.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>Mia 91</c></p></statement>
+          <feedback><p>Use the same index twice.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-objects-fill" label="ready-objects-fill">
+      <title>Fill in the blank</title>
+      <statement><p>In two matching arrays, which index holds the third name and its score? <fillin mode="string" characters="10" answer="2"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. The first pair is at index zero.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>The first pair is at index zero.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-objects-bug" label="ready-objects-bug">
+      <title>Find the bug</title>
+      <statement><p>Print the pair at index 1. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">string names[] = {"Mia", "Kai"};</area></cline>
+        <cline><area correct="no">int scores[] = {84, 91};</area></cline>
+        <cline><area correct="no">cout &lt;&lt; names[1];</area></cline>
+        <cline><area correct="yes">cout &lt;&lt; scores[0];</area></cline>
+      </areas>
+      <feedback><p>Use the same index for both pieces of the record.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-objects-order" label="ready-objects-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Pick the second student, set the name, set the score, and show the name. The arrays already exist.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int i = 1;</cline></block>
+        <block order="3"><cline>names[i] = "Jo";</cline></block>
+        <block order="4"><cline>scores[i] = 78;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; names[i];</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-objects-code" label="ready-objects-code">
+      <title>Make it work</title>
+      <statement><p>Read two scores for Mia and Kai, in that order. Print the score that belongs to Kai. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-objects-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int mia, kai;
+              cin >> mia >> kai;
+              int scores[] = {mia, kai};
+              cout << /* FIX */ scores[0] /* end */;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>61 80</input><output>80</output></iotest>
+          <iotest><input>0 6</input><output>6</output></iotest>
+          <iotest><input>8 0</input><output>0</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="classes-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-updates" label="ready-updates">
+    <title>Updating one record</title>
+    <p>Update one score and leave the rest alone.</p>
+    <program language="cpp"><![CDATA[
+      int scores[] = {72, 83};
+      scores[0] += 3;
+      cout << scores[1];
+    ]]></program>
+
+    <exercise xml:id="ready-updates-trace" label="ready-updates-trace">
+      <title>Predict the result</title>
+      <statement><p>What will you see?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p><c>83</c></p></statement>
+          <feedback><p>The first spot changed, and the second stayed the same.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>86</c></p></statement>
+          <feedback><p>Only index zero changed.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>75</c></p></statement>
+          <feedback><p>That is the new first score.</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+
+    <exercise xml:id="ready-updates-fill" label="ready-updates-fill">
+      <title>Fill in the blank</title>
+      <statement><p>A score starts at 84. You accept only updates from 0 to 100. After 90 and then 105, what score is saved? <fillin mode="string" characters="10" answer="90"/></p></statement>
+      <evaluation>
+        <evaluate>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Keep the last valid change.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Keep the last valid change.</p></feedback></test>
+        </evaluate>
+      </evaluation>
+    </exercise>
+
+    <exercise xml:id="ready-updates-bug" label="ready-updates-bug">
+      <title>Find the bug</title>
+      <statement><p>Only the first score may change. Pick the one line to fix.</p></statement>
+      <areas language="cpp">
+        <cline><area correct="no">int scores[] = {65, 92};</area></cline>
+        <cline><area correct="yes">scores[1] = 70;</area></cline>
+        <cline><area correct="no">cout &lt;&lt; scores[0];</area></cline>
+      </areas>
+      <feedback><p>The first spot has index 0.</p></feedback>
+    </exercise>
+
+    <exercise xml:id="ready-updates-order" label="ready-updates-order" language="cpp" indentation="show">
+      <title>Put the code in order</title>
+      <statement><p>Make two scores, set a new value, update just the second spot, and print it.</p></statement>
+      <blocks randomize="yes">
+        <block order="2"><cline>int scores[] = {60, 70};</cline></block>
+        <block order="3"><cline>int next = 80;</cline></block>
+        <block order="4"><cline>scores[1] = next;</cline></block>
+        <block order="1"><cline>cout &lt;&lt; scores[1];</cline></block>
+      </blocks>
+    </exercise>
+
+    <exercise xml:id="ready-updates-code" label="ready-updates-code">
+      <title>Make it work</title>
+      <statement><p>Start at 70. Read a new score. Keep it only if it is from 0 through 100. Print the saved score. Change the part marked FIX. Check all three cases.</p></statement>
+      <program xml:id="ready-updates-editor" language="cpp" interactive="activecode">
+        <code><![CDATA[
+          #include <iostream>
+          #include <string>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              int score = 70, n;
+              cin >> n;
+              if (n >= 0 /* FIX */ || /* end */ n <= 100) score = n;
+              cout << score;
+          }
+        ]]></code>
+        <tests>
+          <iotest><input>-2</input><output>70</output></iotest>
+          <iotest><input>0</input><output>0</output></iotest>
+          <iotest><input>106</input><output>70</output></iotest>
+        </tests>
+      </program>
+    </exercise>
+    <p>Need a hand? Review <xref ref="classes-cpp" text="title"/> or see <xref ref="ready-report" text="title"/>.</p>
+  </section>
+
+  <section xml:id="ready-report" label="ready-report">
+    <title>My C++ review plan</title>
+    <p>Check each row. Start with a skill you missed. Follow the lesson link, trace the example, then try that set again.</p>
+    <p xml:id="ready-results">Your chart uses the answers you checked in this browser. Open the full web book to see it. If you are on paper, mark each missed question and use the lesson links at the end of each set.</p>
   </section>
 </chapter>

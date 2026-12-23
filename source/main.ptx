@@ -2,9 +2,11 @@
 <pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en-US">
   <docinfo>
     <document-id>ready4programming2</document-id>
+    <directories external="../assets"/>
+    <!-- PreTeXt uses one default per kind. Each exercise also names its own language. -->
     <defaults>
       <programs language="java"/>
-      <parsons language="java"/>
+      <parsons language="cpp"/>
     </defaults>
     <blurb shelf="Computer Science">Review C++ and learn Java through short labs, code puzzles, and quizzes.</blurb>
   </docinfo>
@@ -29,5 +31,6 @@
     <xi:include href="chapters/06-arrays.ptx"/>
     <xi:include href="chapters/07-files.ptx"/>
     <xi:include href="chapters/08-first-java-classes.ptx"/>
+    <xi:include href="chapters/09-final-check.ptx"/>
   </book>
 </pretext>

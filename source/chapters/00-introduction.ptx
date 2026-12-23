@@ -1,155 +1,165 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: drjean. Based on Programming I, Chapter 1 and the Chapter 2 profile lab. -->
+<!-- Chapter lead: drjean -->
 <chapter xml:id="ch-intro" label="ch-intro">
   <title>Introduction</title>
 
   <section xml:id="intro-start" label="intro-start">
-    <title>Be the computer</title>
-    <p>Start with a C++ skill you know. Read the code and guess what it will print. We will use the same steps in Java. By the end, you will build a small grade book. Short code samples show just the lines you need to trace.</p>
+    <title>Why I wrote this book</title>
+    <p>In Programming I, we learned C++. By the time we start Java in Programming II, many of you have forgotten some of that C++. I end up spending a lot of class time going over it again. I wrote this book to help you review what you learned and use it in Java.</p>
+    <p>Let me ask you a question.</p>
     <program language="cpp"><![CDATA[
       int score = 69;
-      score = score + 1;
+      score++;
       std::cout << score;
     ]]></program>
 
     <exercise xml:id="intro-predict" label="intro-predict">
-      <title>Warm-up</title>
-      <statement><p>You are the computer. What do you print?</p></statement>
+      <title>Do you remember this?</title>
+      <statement><p>What output will this C++ code produce?</p></statement>
       <choices>
         <choice>
           <statement><p>69</p></statement>
-          <feedback><p>That was the first value. Run the next line too.</p></feedback>
+          <feedback><p>That was the score before the second line ran.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>70</p></statement>
-          <feedback><p>Read the old score, add one, then save the new score.</p></feedback>
+          <feedback><p>Right. The two plus signs add one to the score.</p></feedback>
         </choice>
         <choice>
           <statement><p>71</p></statement>
-          <feedback><p>The code adds one just once.</p></feedback>
+          <feedback><p>The two plus signs mean add one, just once.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>A plan made of clear steps is an algorithm. An app takes in data, works on it, and gives back a result. We call these parts input, process, and output.</p>
+    <p>How long did that take you? If you knew the answer, you could move on. If you missed it, you got a clue right away. Now look at the same steps in Java.</p>
+    <program language="java"><![CDATA[
+      int score = 69;
+      score++;
+      System.out.println(score);
+    ]]></program>
 
-    <exercise xml:id="intro-human" label="intro-human">
-      <title>Human computer</title>
-      <statement><p>Pick a partner or play both parts. Tell the computer how to find the high score in 6, 9, 4. Follow each step as written. Which step would you fix?</p></statement>
-      <hint><p>Start by saving 6 as the best score. Say just when to swap it for the next score.</p></hint>
+    <exercise xml:id="intro-same" label="intro-same">
+      <title>Try it in Java</title>
+      <statement><p>What did I have to change when I switched to Java?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>The line that prints the score.</p></statement>
+          <feedback><p>Yes. You already knew how to do the math.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The way I store a whole number.</p></statement>
+          <feedback><p>Both programs use int.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The way I add a point.</p></statement>
+          <feedback><p>Look at the second line in each program.</p></feedback>
+        </choice>
+      </choices>
     </exercise>
   </section>
 
   <section xml:id="intro-java" label="intro-java">
-    <title>Try the same steps in Java</title>
-    <p>Java can store the same whole number in an <c>int</c>. The print line looks new. Read it as <q>show this value and start a new line.</q></p>
-    <program language="java"><![CDATA[
-      int score = 69;
-      score = score + 1;
-      System.out.println(score);
-    ]]></program>
+    <title>How I want you to use this book</title>
+    <p>I've noticed that many students don't like to read long textbooks. Some of you ask me to slow down. If I go too slowly, I lose your attention. So I'll explain one idea, show you an example, and ask you to try it.</p>
+    <p>I use short sentences and explain new words as we go, especially for those of you who speak English as a second language.</p>
 
-    <exercise xml:id="intro-order" label="intro-order" language="java" indentation="show">
-      <title>Put the steps in order</title>
-      <statement><p>Build the Java code. Start at 69, add one point, then show the score.</p></statement>
-      <blocks randomize="yes">
-        <block order="3"><cline>int score = 69;</cline></block>
-        <block order="1"><cline>score = score + 1;</cline></block>
-        <block order="2"><cline>System.out.println(score);</cline></block>
-      </blocks>
-    </exercise>
-    <p>For each check, pick an answer. Read the hint or feedback and try again if you miss it. In a code puzzle, drag the lines into place. For a trace, write down what each line does.</p>
-
-    <exercise xml:id="intro-change" label="intro-change">
-      <title>Try a new input</title>
-      <statement><p>You change the first line to <c>int score = 70;</c>. Which part of the plan changed?</p></statement>
+    <exercise xml:id="intro-plan" label="intro-plan">
+      <title>Make a prediction</title>
+      <statement><p>Suppose I show you a loop. What would help you find out if you understand it?</p></statement>
       <choices>
         <choice>
-          <statement><p>The rule for adding a point</p></statement>
-          <feedback><p>We still add one.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p>The way we show the score</p></statement>
-          <feedback><p>We still use the same print line.</p></feedback>
+          <statement><p>Run it and copy what it prints.</p></statement>
+          <feedback><p>You can copy the right answer and still miss a step.</p></feedback>
         </choice>
         <choice correct="yes">
-          <statement><p>The starting value</p></statement>
-          <feedback><p>The input went up by one. The new output is 71.</p></feedback>
+          <statement><p>Write down what it will print, then run it.</p></statement>
+          <feedback><p>If the two answers differ, find the first step where they split.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Read it until it looks familiar.</p></statement>
+          <feedback><p>Try to say what each turn does to the numbers.</p></feedback>
         </choice>
       </choices>
+    </exercise>
+    <p>Take the C++ readiness check first. Each topic has five tasks, and you earn one practice point for each one you get right. You can try again. You can also earn one point when you mark a reading complete. Use your report to pick what to review, then take the Java check at the end.</p>
+
+    <exercise xml:id="intro-goal" label="intro-goal">
+      <title>Set a goal</title>
+      <statement><p>Which topic would you like to explain without looking at your notes? Write it down now. Come back to it when you finish the book.</p></statement>
+      <hint><p>Try a small goal. Can you show a classmate why a loop runs one extra time?</p></hint>
     </exercise>
   </section>
 
   <section xml:id="intro-lab" label="intro-lab">
-    <title>Coding studio and exit ticket</title>
-    <p>Use Runestone to edit and run the code where you see a Run button. In a web preview, copy the code into a file with the class name and <c>.java</c>. Use the sample calls in <c>main</c> to check your work. Put your name in the first comment of your own copy.</p>
+    <title>Why learn to code when we have AI?</title>
+    <p>You may ask me, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Let's say I ask an AI tool to find the best score in a file. What should it do if the file is empty? If I don't tell it, it may guess.</p>
 
-    <exercise xml:id="intro-file" label="intro-file">
-      <title>Pick the file name</title>
-      <statement><p>Look at the line <c>public class Bonus</c> in the lab below. Which file should hold this class?</p></statement>
+    <exercise xml:id="intro-spec" label="intro-spec">
+      <title>Give clear directions</title>
+      <statement><p>Which request tells you exactly how to check the result?</p></statement>
       <choices>
         <choice>
-          <statement><p>bonus.java</p></statement>
-          <feedback><p>Keep the same upper and lower case letters.</p></feedback>
-        </choice>
-        <choice correct="yes">
-          <statement><p>Bonus.java</p></statement>
-          <feedback><p>The file name matches the class name.</p></feedback>
+          <statement><p>Find the best score.</p></statement>
+          <feedback><p>What should the tool do if it finds no scores?</p></feedback>
         </choice>
         <choice>
-          <statement><p>Bonus.cpp</p></statement>
-          <feedback><p>Use .java for Java source code.</p></feedback>
+          <statement><p>Write a good program that works fast.</p></statement>
+          <feedback><p>What would a good answer look like?</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Find the highest score. If the file is empty, print No scores.</p></statement>
+          <feedback><p>Now you can try a file with scores and one without any.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>In this first lab, just change the line that starts with <c>return</c>. It sends a value back. The two calls in <c>main</c> let you see what happens. In a terminal with a Java kit, run <c>java Bonus.java</c> from the folder that holds your file.</p>
+    <p>First, break the job into small parts. Open the file, read the scores, and keep the best one so far. A clear set of steps like this is called an algorithm. When the answer is wrong, find the step that went wrong and fix it. That is debugging.</p>
 
-    <exercise xml:id="intro-bonus" label="intro-bonus">
-      <title>Add a point</title>
-      <statement><p>Fix the line that gives one extra point. Run the code with 69 and 10. Look for 70 and 11.</p></statement>
-      <program xml:id="intro-bonus-editor" language="java" interactive="activecode">
-        <code><![CDATA[
-          // Firstname Lastname
-          public class Bonus {
-              public static int addPoint(int score) {
-                  return score; // Fix this line.
-              }
-
-              public static void main(String[] args) {
-                  System.out.println(addPoint(69));
-                  System.out.println(addPoint(10));
-              }
-          }
-        ]]></code>
-        <tests><![CDATA[
-          import static org.junit.Assert.*;
-          import org.junit.Test;
-
-          public class RunestoneTests extends CodeTestHelper {
-              @Test
-              public void nearPass() {
-                  String actual = String.valueOf(Bonus.addPoint(69));
-                  assertTrue(getResults("70", actual, "Start at 69", actual.equals("70")));
-              }
-              @Test
-              public void low() {
-                  String actual = String.valueOf(Bonus.addPoint(10));
-                  assertTrue(getResults("11", actual, "Start at 10", actual.equals("11")));
-              }
-              @Test
-              public void zero() {
-                  String actual = String.valueOf(Bonus.addPoint(0));
-                  assertTrue(getResults("1", actual, "Start at zero", actual.equals("1")));
-              }
-          }
-        ]]></tests>
-      </program>
+    <exercise xml:id="intro-empty" label="intro-empty">
+      <title>Check the work</title>
+      <statement><p>An AI tool gives you a program that prints 0 for an empty file. Why would you send it back?</p></statement>
+      <choices>
+        <choice correct="yes">
+          <statement><p>An empty file and a file with one score of 0 mean different things.</p></statement>
+          <feedback><p>Good catch. Try both files and compare the results to your rule.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Zero is never a valid score.</p></statement>
+          <feedback><p>A student can earn zero points.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>It should print the highest score twice.</p></statement>
+          <feedback><p>Read the request again. What did we ask for when the file is empty?</p></feedback>
+        </choice>
+      </choices>
     </exercise>
+    <p>You may never use C++ at work. Knowing both C++ and Java helps you show how you can learn a new language. You will still need to plan, check, and fix your code. In a coding interview, explain your steps and show why they work.</p>
+    <p>When you apply for a job as a junior software engineer, what can you show an employer besides a list of languages?</p>
 
-    <exercise xml:id="intro-reflect" label="intro-reflect">
-      <title>Exit ticket</title>
-      <statement><p>Name one thing you learned. Write one question you still have. Set one goal for your next lab.</p></statement>
-      <hint><p>Try a goal you can check, such as <q>I can trace a loop on paper.</q></p></hint>
+    <exercise xml:id="intro-job" label="intro-job">
+      <title>Show your work</title>
+      <statement><p>What would help someone see what you can do?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>A list of ten languages you have tried.</p></statement>
+          <feedback><p>Pick a language you know well. Show how you used it.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>A project someone uses, with code, a short guide, and a bug fix on GitHub.</p></statement>
+          <feedback><p>The employer can try your project and see how you solved a problem.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>A screen shot of code with no notes.</p></statement>
+          <feedback><p>How will the reader know what the code does or how to run it?</p></feedback>
+        </choice>
+      </choices>
     </exercise>
-    <p>Have an idea for a better example? Read the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>. Share course edits there. Keep your own lab work private.</p>
+    <p>Take the seat map from this book and build a tool for a club. If the club uses it to book real seats, you have a project in production. On GitHub, save small changes called commits and say why you made each one. Add a README that shows how to run your project and what to expect.</p>
+
+    <exercise xml:id="intro-pitch" label="intro-pitch">
+      <title>Your first interview question</title>
+      <statement><p>Pick a project you would like to build. Who would use it? What problem would it solve? Tell a partner how you would check that it works.</p></statement>
+      <hint><p>For a seat map, try to book the same seat twice. What should the second person see?</p></hint>
+    </exercise>
+    <p>Ready to try it? Start with the <xref ref="ch-ready" text="title"/>. To help write a lesson, see the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>.</p>
   </section>
 </chapter>

@@ -1,0 +1,37 @@
+.bridge-panel, .bridge-row {
+  display: grid;
+  gap: .6rem;
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-inline-start: .32rem solid #247885;
+  border-radius: .4rem;
+  background: color-mix(in srgb, #248598 7%, transparent);
+}
+.bridge-panel strong, .bridge-row strong {font-size: 1.08em}
+.bridge-panel progress {width: 100%; accent-color: #197264}
+.bridge-panel label, .bridge-panel small, .bridge-status {display: block}
+.bridge-items {display: flex; gap: .4rem 1rem; flex-wrap: wrap; align-items: baseline}
+.bridge-row a, .bridge-panel a {text-decoration: underline; text-underline-offset: .18em; width: fit-content}
+.bridge-row p {margin: 0}
+.bridge-panel button, .bridge-report button, .bridge-panel select {
+  justify-self: start;
+  color: white;
+  background: #155b66;
+  border: 1px solid #155b66;
+  border-radius: .3rem;
+  cursor: pointer;
+  font: inherit;
+  padding: .42rem .8rem;
+}
+.bridge-panel button:hover, .bridge-report button:hover {background: #133e50}
+.bridge-panel select {font-family: monospace; color: #132d35; background: white; max-width: 100%}
+.bridge-panel table {border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums}
+.bridge-panel th, .bridge-panel td {text-align: left; padding: .3em; border-bottom: 1px solid currentColor; overflow-wrap: anywhere}
+.bridge-panel caption {text-align: left; font-weight: bold}
+.bridge-status:not(:empty) {margin-block: .5rem 1.4rem; font-weight: bold}
+.bridge-report h2 {margin-top: 1.5em; font-size: 1.2em}
+.bridge-report .bridge-row {margin: .75rem 0; background: transparent}
+@media print {
+  .bridge-panel button, .bridge-report button, .bridge-status {display: none}
+}
