@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: Student 1. Based on Programming I, Chapters 2 and 3, student profile and store receipt. -->
+<!-- Lead: Student 1. Based on C++ practice labs. -->
 <chapter xml:id="ch-basics" label="ch-basics">
   <title>From C++ to Java Basics</title>
 
   <section xml:id="basics-cpp" label="basics-cpp">
     <title>Warm-up with a C++ profile</title>
-    <p>You need a full name for a store receipt. In C++, <c>main</c> is where your code starts. The two headers give you tools for text and for input and output.</p>
+    <p>Let's start with a store receipt that needs a full name. In the C++ example, execution begins at <c>main</c>, and the two headers provide the tools for text, input, and output. As you read, pay attention to how the program keeps the whole name together.</p>
     <program language="cpp"><![CDATA[
       #include <iostream>
       #include <string>
@@ -36,7 +36,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>A type tells us what a name can hold. Use <c>int</c> for a count and <c>double</c> for a price with cents. A single letter can go in a <c>char</c>. A <c>bool</c> can hold true or false.</p>
+    <p>Now think about what else a receipt needs to store. An <c>int</c> can hold a count, while a <c>double</c> can hold a price with cents. A single character fits in a <c>char</c>, and a <c>bool</c> holds a true or false value.</p>
 
     <exercise xml:id="basics-type" label="basics-type">
       <title>Pick a type</title>
@@ -60,7 +60,7 @@
 
   <section xml:id="basics-input" label="basics-input">
     <title>Read a name in Java</title>
-    <p>In Java, put <c>main</c> in a class. Save this one as <c>Profile.java</c>. A <c>Scanner</c> reads input. Java uses <c>String</c> for text and <c>boolean</c> for true or false.</p>
+    <p>Let's read the same full name in Java. The program still starts in <c>main</c>, but the method now lives inside a class. Save the example as <c>Profile.java</c> and look for the <c>Scanner</c> that reads the name. Java calls its text type <c>String</c> and uses <c>boolean</c> for true or false.</p>
     <program language="java"><![CDATA[
       import java.util.Scanner;
       public class Profile {
@@ -92,7 +92,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>A plus sign can join text. After text, Java joins each new value as text. Use math in round brackets when you want a sum first.</p>
+    <p>Once we have a name and a few numbers, we can put them on the receipt. Java uses <c>+</c> to join text, so in a chain of additions it starts joining once the result is a string. If you want two numbers added before they appear in the text, put the sum in parentheses.</p>
 
     <exercise xml:id="basics-join" label="basics-join">
       <title>Predict the receipt</title>
@@ -116,7 +116,7 @@
 
   <section xml:id="basics-math" label="basics-math">
     <title>Split a bill and build a receipt</title>
-    <p>Recall the C++ bill split. Both inputs to the first divide are whole numbers. The second line turns the bill into a decimal first.</p>
+    <p>A receipt can also tell us how to split a bill. In the first C++ calculation, both operands are whole numbers, so the division drops the fractional part. Watch what happens when the second calculation converts the bill to a <c>double</c> first.</p>
     <program language="cpp"><![CDATA[
       int bill = 18;
       std::cout << bill / 4 << " ";
@@ -141,7 +141,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>In Java, write <c>(double) bill / 4</c> to keep the half. A fixed rate uses <c>final</c> where C++ uses <c>const</c>. Use <c>%.2f</c> to show two places after the point.</p>
+    <p>The same rule applies in Java. Write <c>(double) bill / 4</c> to keep the fraction. For a rate that should stay fixed, Java uses <c>final</c> where C++ uses <c>const</c>. Once you've calculated the amount, use <c>%.2f</c> to display two decimal places.</p>
     <program language="java"><![CDATA[
       final double TAX = 0.075;
       double cost = 20.0;

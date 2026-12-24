@@ -4,9 +4,10 @@
 
   <section xml:id="pilot-lesson" label="pilot-lesson">
     <title>From a loop to a function</title>
-    <p>In Programming I, you wrote loops and conditionals. In Programming II,
-    you will use them inside functions that other code can call. A function
-    contract tells callers what inputs the function accepts and what it returns.</p>
+    <p>If you've written loops and conditionals in C++, you've already used
+    the ideas behind this example. We'll put them inside a function that other
+    code can call. Before we write it, we'll describe what inputs it accepts
+    and what it returns. That description is the function's contract.</p>
     <p>Consider <c>count_passing(scores, cutoff)</c>. It accepts a list of
     integer scores and an integer cutoff. It returns the number of scores
     greater than or equal to the cutoff, counting repeated scores separately.

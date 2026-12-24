@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: Student 3. Based on Programming I, Chapter 5, countdown, rating, steps, and theater labs. -->
+<!-- Lead: Student 3. Based on C++ practice labs. -->
 <chapter xml:id="ch-loops" label="ch-loops">
   <title>Loops</title>
 
   <section xml:id="loops-countdown" label="loops-countdown">
     <title>Warm-up with a countdown</title>
-    <p>In C++, find the start, the test, the work, and the change. Trace each turn on paper. Make a row for the last test too.</p>
+    <p>When I trace a loop, I write down where it starts, what it checks, what it does, and how the value changes. Try that with the C++ example below. Include the last check in your trace, since that check explains why the loop stops.</p>
     <program language="cpp"><![CDATA[
       int n = 2;
       while (n >= 0) {
@@ -33,7 +33,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>Java reads the same test. A <c>while</c> checks first. A <c>do</c> loop runs its body once before it checks. That works well when we need at least one try.</p>
+    <p>The same trace works for Java. A <c>while</c> loop checks its condition before the body runs, while a <c>do</c> loop runs the body once before checking. If you're asking someone to enter a value, that first pass gives them a chance to try.</p>
     <program language="java"><![CDATA[
       java.util.Scanner in = new java.util.Scanner("8 0 4");
       int rating;
@@ -78,7 +78,7 @@
 
   <section xml:id="loops-steps" label="loops-steps">
     <title>Count days and add steps</title>
-    <p>A counter tracks how many times a thing happens. A running total adds up the values. In this C++ loop, each trip reads one day. A minus one marks the end of the data.</p>
+    <p>We can use a loop to keep track of more than one thing. In this C++ example, a counter records how many days we've read and a running total adds up their values. The input <c>-1</c> tells the loop that there are no more days to read.</p>
     <program language="cpp"><![CDATA[
       int steps, days = 0, total = 0;
       while (std::cin >> steps && steps != -1) {
@@ -105,7 +105,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>When you know the count, use a <c>for</c> loop. In Java, the three parts set the start, check the rule, and change the count. Here <c>continue</c> skips the rest of one turn. A <c>break</c> would end the loop.</p>
+    <p>When we know how many days to visit, a <c>for</c> loop makes the start, condition, and update easy to find in one line. In this Java example, <c>continue</c> skips the rest of the current iteration. To leave the loop altogether, we would use <c>break</c>.</p>
     <program language="java"><![CDATA[
       int logged = 0;
       for (int day = 1; day <= 7; day++) {
@@ -143,7 +143,7 @@
 
   <section xml:id="loops-theater" label="loops-theater">
     <title>Print theater seats</title>
-    <p>A loop inside a loop is a nested loop. In this C++ plan, the outer loop picks a row. The inner loop starts at seat 1 each time.</p>
+    <p>Once you can trace one loop, try following two. In this C++ example, the outer loop chooses a row and the inner loop visits the seats in that row. Notice that the inner loop starts back at seat 1 every time the row changes.</p>
     <program language="cpp"><![CDATA[
       for (int r = 1; r <= 3; r++) {
           for (int s = 1; s <= 4; s++) {
@@ -170,7 +170,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>Keep both loops in Java. Use <c>System.out.print</c> for each seat and <c>System.out.println()</c> for a line break at the end of a row.</p>
+    <p>We can keep that two-loop structure in Java. Use <c>System.out.print</c> to put the seats on the same line, then call <c>System.out.println()</c> after the inner loop finishes. Where you put that last call determines when the next row begins.</p>
 
     <exercise xml:id="loops-seats" label="loops-seats">
       <title>Coding studio</title>

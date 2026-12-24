@@ -8,14 +8,14 @@
       <programs language="java"/>
       <parsons language="cpp"/>
     </defaults>
-    <blurb shelf="Computer Science">Review C++ and learn Java through short labs, code puzzles, and quizzes.</blurb>
+    <blurb shelf="Computer Science">Learn Java by revisiting the C++ concepts you already know and applying them in short labs, code puzzles, and quizzes.</blurb>
   </docinfo>
   <book xml:id="programming-bridge">
-    <title>Ready for Programming II</title>
+    <title>Java for C++ Developers</title>
     <frontmatter>
       <bibinfo>
         <author>
-          <personname>drjean</personname>
+          <personname>Eugene Eruslanov</personname>
         </author>
       </bibinfo>
       <titlepage>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: Student 4. Based on Programming I, Chapter 6, student score functions and function toolbox. -->
+<!-- Lead: Student 4. Based on C++ practice labs. -->
 <chapter xml:id="ch-methods" label="ch-methods">
   <title>Functions and Methods</title>
 
   <section xml:id="methods-cpp" label="methods-cpp">
     <title>Warm-up with score functions</title>
-    <p>Give each job a name. A C++ function can check a score, find a mean, or show a report. A parameter is a name for an input. An argument is the value you send in.</p>
+    <p>When a program has several jobs, I give each one a name. In C++, one function can check a score while another finds the mean. The parameter names the input in the function's definition, and the argument is the value we pass when we call it.</p>
     <program language="cpp"><![CDATA[
       #include <iostream>
       double mean(int a, int b);
@@ -35,7 +35,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>When C++ passes an <c>int</c> by value, the function gets a copy. A name has a scope. That is the part of the code where you can use that name.</p>
+    <p>Now follow an integer into a C++ function. Passing an <c>int</c> by value gives the function a copy, so changing it inside the function leaves the caller's value alone. As you trace the example, watch where each name can be used. That part of the program is the name's scope.</p>
     <program language="cpp"><![CDATA[
       #include <iostream>
       void addPoint(int score) {
@@ -70,7 +70,7 @@
 
   <section xml:id="methods-java" label="methods-java">
     <title>Return a value in Java</title>
-    <p>A Java method is a job in a class. A <c>static</c> method belongs to the class. We can call it from <c>main</c> here. Java needs no separate prototype.</p>
+    <p>Let's move that named job into Java. A method lives inside a class, and a <c>static</c> method belongs to the class itself. In this example, <c>main</c> can call the method directly because both are in the same class. You can define the method below <c>main</c> without a separate prototype.</p>
     <program language="java"><![CDATA[
       public class Points {
           public static void main(String[] args) {
@@ -103,7 +103,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>A method marked <c>void</c> does a job with no value to send back. A method marked <c>boolean</c> can answer a yes or no question.</p>
+    <p>Before writing a method, decide what the caller needs back. Use <c>void</c> when the method has no value to return, and use <c>boolean</c> when the caller needs a yes or no answer.</p>
 
     <exercise xml:id="methods-valid" label="methods-valid" language="java" indentation="show">
       <title>Make a score check</title>
@@ -119,7 +119,7 @@
 
   <section xml:id="methods-report" label="methods-report">
     <title>Build a score report</title>
-    <p>Recall the C++ steps. Check two scores, find their mean, and print a report. In Java, give each job its own method. Keep the math apart from the print line so you can use the value again.</p>
+    <p>Now put the pieces together. We'll check two scores, find their mean, and print a report. Give each step its own Java method, just as you could use separate functions in C++. When the calculation returns the mean, the caller can print it, test it, or use it in another calculation.</p>
 
     <exercise xml:id="methods-scores" label="methods-scores">
       <title>Coding studio</title>

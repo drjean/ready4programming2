@@ -3,14 +3,14 @@
 <chapter xml:id="ch-ready" label="ch-ready">
   <title>Readiness Check in C++</title>
   <introduction>
-    <p>How much C++ do you remember? Start with what you know. Try each task before you look up the answer. Your report will show you what to review.</p>
-    <p>Assume the short samples have the needed headers and use standard names such as <c>cout</c>. On Runestone, edit the last program in each set and run it. In the web book, try a code change and compare its results. You get one practice point for each task you solve.</p>
-    <p>See <xref ref="ready-report" text="title"/> at any time. Your practice points stay in this browser.</p>
+    <p>Before we start writing Java, let's see which C++ ideas you can already explain and which ones need a little practice. Try each task on your own first. If you get stuck, the feedback can help you decide what to review.</p>
+    <p>For the short examples, assume the required headers are in place and standard names such as <c>cout</c> are available. On Runestone, you can edit and run the final program in each set. In the web book, choose a code change and compare its results with what you expected. Every correct task earns a practice point.</p>
+    <p>You can open <xref ref="ready-report" text="title"/> as you go. Your practice points are saved in this browser, so you can return to the report and pick up where you left off.</p>
   </introduction>
 
   <section xml:id="ready-types" label="ready-types">
     <title>Names, types, and values</title>
-    <p>Try one topic at a time. Each has five checks. You can stop and come back in the same browser. Use the link at the end of each set to see your results.</p>
+    <p>Let's start with the values a program stores and changes. Work through the five tasks on this topic, then use the link at the end to see how you did. If you need a break, come back in the same browser to continue.</p>
     <program language="cpp"><![CDATA[
       int items = 6;
       items += 3;
@@ -1651,7 +1651,7 @@
 
   <section xml:id="ready-report" label="ready-report">
     <title>My C++ review plan</title>
-    <p>Check each row. Start with a skill you missed. Follow the lesson link, trace the example, then try that set again.</p>
-    <p xml:id="ready-results">Your chart uses the answers you checked in this browser. Open the full web book to see it. If you are on paper, mark each missed question and use the lesson links at the end of each set.</p>
+    <p>Look through the report and spend the most time on the topics where you missed the most tasks. Follow the lesson link for each of those topics, trace the example, and then retry the tasks that gave you trouble.</p>
+    <p xml:id="ready-results">Open the full web book to see the report for the answers you checked in this browser. If you're working on paper, mark the questions you missed and use the lesson links at the end of each set to plan your review.</p>
   </section>
 </chapter>

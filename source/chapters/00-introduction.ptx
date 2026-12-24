@@ -5,8 +5,8 @@
 
   <section xml:id="intro-start" label="intro-start">
     <title>Why I wrote this book</title>
-    <p>In Programming I, we learned C++. By the time we start Java in Programming II, many of you have forgotten some of that C++. I end up spending a lot of class time going over it again. I wrote this book to help you review what you learned and use it in Java.</p>
-    <p>Let me ask you a question.</p>
+    <p>This book is for students who know the basics of C++ and would like to learn Java. As a college professor, I teach students the basics in C++ before we move on to Java. By the time we make that switch, many of my students have forgotten some of their C++, so I spend a lot of class time going over it again. I wrote this book to help you review those ideas and see how they translate into Java.</p>
+    <p>Before we begin, let me ask you a question.</p>
     <program language="cpp"><![CDATA[
       int score = 69;
       score++;
@@ -31,7 +31,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>How long did that take you? If you knew the answer, you could move on. If you missed it, you got a clue right away. Now look at the same steps in Java.</p>
+    <p>If you had to stop and think, take a moment to trace the value of <c>score</c> line by line. Once you can explain the result, look at the Java version and see how much of the C++ you already understand carries over.</p>
     <program language="java"><![CDATA[
       int score = 69;
       score++;
@@ -60,8 +60,8 @@
 
   <section xml:id="intro-java" label="intro-java">
     <title>How I want you to use this book</title>
-    <p>I've noticed that many students don't like to read long textbooks. Some of you ask me to slow down. If I go too slowly, I lose your attention. So I'll explain one idea, show you an example, and ask you to try it.</p>
-    <p>I use short sentences and explain new words as we go, especially for those of you who speak English as a second language.</p>
+    <p>My students come to Java with different amounts of practice, so I want you to work at a pace that suits you. In each lesson, we'll start with a C++ idea you may remember, see how it works in Java, and then try it together. I'll explain new terms as they come up so you can stay focused on what the code is doing.</p>
+    <p>As you read, pause before you run an example and make a prediction. The next question shows how a prediction can help you figure out exactly where you got stuck.</p>
 
     <exercise xml:id="intro-plan" label="intro-plan">
       <title>Make a prediction</title>
@@ -81,7 +81,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>Take the C++ readiness check first. Each topic has five tasks, and you earn one practice point for each one you get right. You can try again. You can also earn one point when you mark a reading complete. Use your report to pick what to review, then take the Java check at the end.</p>
+    <p>Start with the C++ readiness check. Each topic has five tasks, and you earn one practice point for every correct answer. You can retry tasks and earn a separate point each time you mark a reading complete. After you finish the check, look through your report and spend the most time on the topics where you missed the most tasks. Follow the lesson links, work through the examples, and retry the tasks you missed. Once you've practiced those skills in Java, take the Java check at the end of the book.</p>
 
     <exercise xml:id="intro-goal" label="intro-goal">
       <title>Set a goal</title>
@@ -92,7 +92,7 @@
 
   <section xml:id="intro-lab" label="intro-lab">
     <title>Why learn to code when we have AI?</title>
-    <p>You may ask me, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Let's say I ask an AI tool to find the best score in a file. What should it do if the file is empty? If I don't tell it, it may guess.</p>
+    <p>My students sometimes ask, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Suppose I ask an AI tool to find the highest score in a file. Before I can tell whether its program works, I have to decide what should happen when the file is empty. If I leave that out, the tool has to guess.</p>
 
     <exercise xml:id="intro-spec" label="intro-spec">
       <title>Give clear directions</title>
@@ -112,7 +112,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>First, break the job into small parts. Open the file, read the scores, and keep the best one so far. A clear set of steps like this is called an algorithm. When the answer is wrong, find the step that went wrong and fix it. That is debugging.</p>
+    <p>Once we've agreed on what the program should do, we can break the job into steps. We'll open the file, read the scores, and keep track of the highest score we've seen. That's our algorithm. If a test gives us an unexpected answer, we can trace those steps to find and fix the problem. That's debugging.</p>
 
     <exercise xml:id="intro-empty" label="intro-empty">
       <title>Check the work</title>
@@ -132,8 +132,8 @@
         </choice>
       </choices>
     </exercise>
-    <p>You may never use C++ at work. Knowing both C++ and Java helps you show how you can learn a new language. You will still need to plan, check, and fix your code. In a coding interview, explain your steps and show why they work.</p>
-    <p>When you apply for a job as a junior software engineer, what can you show an employer besides a list of languages?</p>
+    <p>The habits you practiced in that example carry from C++ to Java. In either language, you need to decide what the program should do, check what it actually does, and fix any differences. Those are the decisions you'll want to explain in a coding interview.</p>
+    <p>When you apply for a junior software engineering role, a project gives you something concrete to talk through. What would help an employer see how you work?</p>
 
     <exercise xml:id="intro-job" label="intro-job">
       <title>Show your work</title>
@@ -153,12 +153,13 @@
         </choice>
       </choices>
     </exercise>
-    <p>Take the seat map from this book and build a tool for a club. If the club uses it to book real seats, you have a project in production. On GitHub, save small changes called commits and say why you made each one. Add a README that shows how to run your project and what to expect.</p>
+    <p>Start building a portfolio of projects you can demonstrate on GitHub. Choose a few projects that solve problems you care about and link directly to their source repositories. In each README, explain who the project is for, what you built, and how someone can run it. If you've deployed the project on the web, add a link to the live app or demo so a reader can try it. Keep your commits focused and explain why you made each change.</p>
+    <p>Open-source contributions belong in your portfolio too. Start with a small fix, a test, or a documentation improvement. Link directly to the pull request and explain what you contributed and how you checked it. If you'd like to start with this book, follow the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student contribution guide</url>.</p>
 
     <exercise xml:id="intro-pitch" label="intro-pitch">
       <title>Your first interview question</title>
-      <statement><p>Pick a project you would like to build. Who would use it? What problem would it solve? Tell a partner how you would check that it works.</p></statement>
-      <hint><p>For a seat map, try to book the same seat twice. What should the second person see?</p></hint>
+      <statement><p>Pick a project you'd like to show in an interview. Tell a partner who would use it, what problem it would solve, and which feature you would demonstrate. Explain how you would test that feature and what links you would share so someone could review the code or try it for themselves.</p></statement>
+      <hint><p>If you build an expense tracker, try adding two expenses and check that the total is right. Think about where a reader would find that test and how they could run it.</p></hint>
     </exercise>
     <p>Ready to try it? Start with the <xref ref="ch-ready" text="title"/>. To help write a lesson, see the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>.</p>
   </section>

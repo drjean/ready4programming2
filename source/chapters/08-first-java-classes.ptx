@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: drjean. Based on the Programming I student directory and score report labs, extended to Java classes. -->
+<!-- Lead: drjean. Based on the C++ student directory and score report labs, extended to Java classes. -->
 <chapter xml:id="ch-classes" label="ch-classes">
   <title>First Java Classes</title>
 
   <section xml:id="classes-cpp" label="classes-cpp">
     <title>Warm-up with a student list</title>
-    <p>Think back to two C++ arrays that work as a pair. The same index links a name to a score. Our goal is to keep those two things together as the list grows.</p>
+    <p>Imagine keeping names in one C++ array and scores in another. The same index connects a student to a score, so any change in one array has to be reflected in the other. What might happen if we move a name and forget to move its score?</p>
     <program language="cpp"><![CDATA[
       std::string names[] = {"Mia", "Kai", "Jo"};
       int scores[] = {84, 91, 78};
@@ -44,7 +44,7 @@
 
   <section xml:id="classes-object" label="classes-object">
     <title>Keep each pair in one Java object</title>
-    <p>A class is a plan for a new type. An object is one thing made from that plan. A field is a value kept in the object. Here each student has a name and a score.</p>
+    <p>In Java, we can keep the name and score together in one object. A class defines the type of object we're making, and each field stores one piece of information about that object. Here, a <c>Student</c> object has a name and a score.</p>
     <program language="java"><![CDATA[
       class Student {
           private String name;
@@ -79,7 +79,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>The constructor sets the first values. Its name matches the class name. The word <c>this</c> means the object we are working on. In <c>this.score = score;</c>, the left side is a field and the right side is the input.</p>
+    <p>When we create a student, the constructor gives the fields their first values. It has the same name as the class. In <c>this.score = score</c>, <c>this.score</c> is the current object's field and <c>score</c> is the value passed to the constructor.</p>
 
     <exercise xml:id="classes-build" label="classes-build" language="java" indentation="show">
       <title>Build a small class</title>
@@ -92,7 +92,7 @@
         <block order="2"><cline>    }</cline><cline>}</cline></block>
       </blocks>
     </exercise>
-    <p>Use <c>new</c> to make an object. The dot calls a method on that object. An instance method can use the fields of the object that got the call.</p>
+    <p>Now use <c>new</c> to build two student objects. When you call a method with a dot, the object before the dot determines which fields the method will use. Watch what changes when the call goes to <c>a</c> instead of <c>b</c>.</p>
     <program language="java"><![CDATA[
       Student a = new Student("Mia", 84);
       Student b = new Student("Kai", 91);
@@ -121,7 +121,7 @@
 
   <section xml:id="classes-studio" label="classes-studio">
     <title>Build a small grade book</title>
-    <p>In C++, a function can check that a new score is in range. Use that same rule in a Java method. Mark the fields <c>private</c> so code in a separate class goes through the method to change a score.</p>
+    <p>We can also put the rules for a score in the class. Think of the C++ function that checked whether a score was in range. We'll give that job to a Java method and make the fields <c>private</c> so callers from other classes make changes through the method.</p>
 
     <exercise xml:id="classes-record" label="classes-record">
       <title>Coding studio</title>
@@ -206,7 +206,7 @@
         ]]></tests>
       </program>
     </exercise>
-    <p>Put objects in an array to keep the pairs in order. Each trip through the loop picks one full record. Add these lines at the end of <c>main</c> in your lab.</p>
+    <p>Now that each object keeps one student's data together, we can put the objects in an array. The loop picks up a whole record each time. Add these lines at the end of <c>main</c> to see how the lab prints each record.</p>
     <program language="java"><![CDATA[
       GradeEntry[] book = {a, b};
       for (GradeEntry entry : book) {
@@ -241,7 +241,7 @@
 
     <exercise xml:id="classes-reflect" label="classes-reflect">
       <title>Look back</title>
-      <statement><p>Pick a C++ lab you can now write in Java. Name one step that stayed the same, one that changed, and one question to take to Programming II.</p></statement>
+      <statement><p>Pick a C++ lab you could write in Java. Explain which part of your approach would carry over and which part you'd write differently. What question would you try to answer as you build the Java version?</p></statement>
       <hint><p>Try the weekly steps lab. What fields and methods would you give a Day object?</p></hint>
     </exercise>
   </section>

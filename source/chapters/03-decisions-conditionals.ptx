@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: Student 2. Based on Programming I, Chapter 4, grade, ticket, and menu labs. -->
+<!-- Lead: Student 2. Based on C++ practice labs. -->
 <chapter xml:id="ch-choices" label="ch-choices">
   <title>Decisions and Conditionals</title>
 
   <section xml:id="choices-cpp" label="choices-cpp">
     <title>Warm-up at the ticket desk</title>
-    <p>In C++, a test gives true or false. The sign <c>&amp;&amp;</c> means both parts must be true. The sign <c>||</c> means at least one part must be true. The sign <c>!</c> flips the result.</p>
+    <p>Think about how a C++ program decides whether a score is valid. A score must meet both limits, which is a good job for <c>&amp;&amp;</c>. Use <c>||</c> when either condition is enough, and use <c>!</c> to reverse a condition's result.</p>
     <program language="cpp"><![CDATA[
       int age = 18;
       bool ticket = false;
@@ -35,7 +35,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>An <c>if</c> checks a rule. An <c>else if</c> gets a turn only if the rules above it fail. An <c>else</c> handles what is left.</p>
+    <p>A true or false result is useful because it tells us which code to run. An <c>if</c> tries the first condition, and Java and C++ both reach an <c>else if</c> only after the earlier conditions fail. If none match, the <c>else</c> handles what's left.</p>
 
     <exercise xml:id="choices-truth" label="choices-truth">
       <title>Draw four rows</title>
@@ -46,7 +46,7 @@
 
   <section xml:id="choices-java" label="choices-java">
     <title>Check a grade in Java</title>
-    <p>Java uses the same signs. Use <c>==</c> to check two whole numbers and <c>=</c> to set a value. For the text in two Java strings, call <c>.equals()</c>.</p>
+    <p>Those operators carry over to Java. When you compare two integers, use <c>==</c>. A single <c>=</c> assigns a value. Strings need a different kind of comparison in Java, so use <c>.equals()</c> to check whether two strings contain the same text.</p>
     <program language="java"><![CDATA[
       String reply = "Y";
       boolean ticket = reply.equals("Y");
@@ -73,7 +73,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>A grade scale needs a check at each edge. Rule out bad scores first. Then start with the top grade and work down.</p>
+    <p>Let's put those comparisons to work in a grading program. First, reject scores outside the valid range. Then work down from the highest grade. When you test the program, include the score right at each cutoff so you'll know whether the boundaries work.</p>
 
     <exercise xml:id="choices-scale" label="choices-scale" language="java" indentation="show">
       <title>Build a grade check</title>
@@ -159,7 +159,7 @@
 
   <section xml:id="choices-menu" label="choices-menu">
     <title>Fix a menu</title>
-    <p>Recall a C++ menu. A <c>switch</c> jumps to a matching case. A <c>break</c> leaves the switch. See what this menu does when one is missing.</p>
+    <p>A menu gives us another way to make a decision. You may remember that a C++ <c>switch</c> jumps to the matching case, and <c>break</c> takes it out of the switch. Predict what the menu will print when one of those breaks is missing.</p>
     <program language="cpp"><![CDATA[
       int pick = 1;
       switch (pick) {
@@ -187,7 +187,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>Java can use the same style of switch. A <c>default</c> case catches a choice off the menu. Check for zero before you divide.</p>
+    <p>Now take the same menu to Java. A <c>default</c> case gives you a place to handle choices the menu doesn't recognize. A valid choice can still come with invalid input, so check for zero before carrying out division.</p>
     <program language="java"><![CDATA[
       int pick = 4;
       double a = 20, b = 5;

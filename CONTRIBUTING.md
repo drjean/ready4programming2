@@ -1,4 +1,4 @@
-# Help write Ready for Programming II
+# Help write Java for C++ Developers
 
 Pick your starter file in the [chapter list](README.md#chapter-leads). Each chapter has a goal and an example you can check. The instructor keeps the book order, the two checks, and the build settings under review.
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lead: Student 5. Based on Programming I, Chapters 7 and 8, temperatures, steps, seats, and lockers. -->
+<!-- Lead: Student 5. Based on C++ practice labs. -->
 <chapter xml:id="ch-arrays" label="ch-arrays">
   <title>Arrays</title>
 
   <section xml:id="arrays-cpp" label="arrays-cpp">
     <title>Warm-up with seven days</title>
-    <p>In C++, an array keeps a set of values of one type. Each spot has a number called an index. Start at 0. A week has seven days, so its last index is 6.</p>
+    <p>Let's use a week of temperatures to review arrays in C++. An array holds values of the same type, and the index tells us where to find each value. Since the first day is at index 0, the seventh day is at index 6.</p>
     <program language="cpp"><![CDATA[
       int temp[] = {72, 75, 69, 74, 78, 80, 71};
       int high = temp[0];
@@ -33,7 +33,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>Start with a real value from the list when you know it has at least one item. Starting at zero can fail on a cold day.</p>
+    <p>If you know the array has a value, start the search with that first temperature. A starting value of zero might look harmless until you try a week in which every temperature is below zero.</p>
 
     <exercise xml:id="arrays-cold" label="arrays-cold">
       <title>Try three cold days</title>
@@ -44,7 +44,7 @@
 
   <section xml:id="arrays-java" label="arrays-java">
     <title>Walk through an array in Java</title>
-    <p>In Java, put the brackets with the type. An array knows its own size. Use <c>.length</c> to read it. If you use an index past the end, Java stops with an error.</p>
+    <p>Now write the same temperature check in Java, with the brackets next to the type. The array tells you its size through <c>.length</c>, so you don't have to put the number of days in the loop. Java reports an error if you ask for an index outside the array.</p>
     <program language="java"><![CDATA[
       int[] temp = {72, 75, 69, 74, 78, 80, 71};
       int sum = 0;
@@ -72,7 +72,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>A for-each loop gives you one value at a time. It works well when you only need to read the list. Use an index when the spot itself matters.</p>
+    <p>If the task only needs the values, a for-each loop lets you read one temperature at a time without keeping track of its index. When you also need to know which day you're on, use a loop with an index.</p>
 
     <exercise xml:id="arrays-sum" label="arrays-sum" language="java" indentation="show">
       <title>Put the steps in order</title>
@@ -140,7 +140,7 @@
 
   <section xml:id="arrays-more" label="arrays-more">
     <title>Find a seat or a locker</title>
-    <p>A theater map has rows and seats. In C++, a grid uses two indexes. A 1 means open and a 0 means taken. Trace row 1, seat 2 with both counts starting at zero.</p>
+    <p>A theater layout gives us a reason to use two indexes at once. In the C++ grid, the first index picks a row and the second picks a seat. A 1 means the seat is available and a 0 means it's taken. Start both indexes at zero and trace row 1, seat 2.</p>
     <program language="cpp"><![CDATA[
       int seats[3][4] = {{1, 1, 0, 1},
                          {1, 0, 1, 1},
@@ -166,7 +166,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>Java can store one array for each row. Visit the rows first. Then visit each seat in that row.</p>
+    <p>The same layout works in Java, where each row can be an array of its own. Once the outer loop picks a row, the inner loop can use that row's length to visit every seat.</p>
     <program language="java"><![CDATA[
       int[][] seats = {{1, 1, 0, 1}, {1, 0, 1, 1}, {1, 1, 1, 0}};
       int open = 0;
@@ -181,7 +181,7 @@
       <statement><p>Predict the count. Close the first seat and run the code again. How much did the count fall?</p></statement>
       <hint><p>Each row starts with three open seats. Change just seats[0][0].</p></hint>
     </exercise>
-    <p>In C++, a linear search checks one spot at a time. A binary search checks the middle of a sorted list. It drops half the search area at each step. The same plans work in Java.</p>
+    <p>Once you can visit the values in an array, you can look for a specific one. A linear search can go through the values one at a time. A binary search can rule out about half of the remaining values at each step, as long as the array is sorted. Both approaches work in C++ and Java.</p>
     <program language="cpp"><![CDATA[
       int codes[] = {210, 95, 340, 120};
       int found = -1;
@@ -195,7 +195,7 @@
       <statement><p>Trace the C++ loop. Then write the same loop in Java with <c>int[] codes</c> and <c>codes.length</c>. Search for 340 and for 80.</p></statement>
       <hint><p>You should get index 2 and then −1. The list is out of order, so scan each spot.</p></hint>
     </exercise>
-    <p>To sort in C++, find the least value and swap it with the first one. Do the same for the rest of the list, one spot at a time. This is called selection sort. Java can use the same swaps.</p>
+    <p>What if you need to sort the values first? One approach is to find the smallest remaining value and swap it into the next position. Repeat until the array is in order. This is selection sort, and the same sequence of swaps works in Java.</p>
     <program language="cpp"><![CDATA[
       int sales[] = {210, 95, 340, 120};
       int least = 0;
@@ -243,7 +243,7 @@
       <statement><p>Use a new row on paper for each pass. Write the Java list when start is 0, 1, then 2. Ask a partner to check one row or trace it a second time.</p></statement>
       <hint><p>The first two spots should hold 95 and 120 after the second pass.</p></hint>
     </exercise>
-    <p>Now try a binary search on a sorted list of lockers. The low and high indexes mark the part still in play. Use whole number math to find the middle.</p>
+    <p>Now that the values are sorted, let's try a binary search on a list of locker numbers. Keep track of the first and last indexes you still need to consider. Use integer arithmetic to find the middle index, then decide which part of the list could still contain the target.</p>
     <program language="java"><![CDATA[
       int[] lockers = {101, 115, 127, 140, 156, 168, 190, 205};
       int low = 0, high = lockers.length - 1;

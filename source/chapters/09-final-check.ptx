@@ -3,14 +3,14 @@
 <chapter xml:id="ch-final" label="ch-final">
   <title>Final Check in Java</title>
   <introduction>
-    <p>Can you use the same skills in Java? Try the questions on your own first. Then use the feedback to fix your mistakes.</p>
-    <p>Assume the short samples have the imports they need and that file errors are handled. On Runestone, edit the last program in each set and run it. In the web book, try a code change and compare its results. You get one practice point for each task you solve.</p>
-    <p>See <xref ref="final-report" text="title"/> at any time. Your practice points stay in this browser.</p>
+    <p>At the start, you tried these skills in C++. Now let's see how you use them in Java. Make your own prediction before checking each answer, and use the feedback to trace any result you didn't expect.</p>
+    <p>For the short examples, assume the required imports are in place and file errors are handled. On Runestone, you can edit and run the final program in each set. In the web book, choose a code change and compare its results with what you expected. Every correct task earns a practice point.</p>
+    <p>Open <xref ref="final-report" text="title"/> whenever you want to see your progress. Your practice points are saved in this browser.</p>
   </introduction>
 
   <section xml:id="final-types" label="final-types">
     <title>Names, types, and values</title>
-    <p>Try one topic at a time. Each has five checks. You can stop and come back in the same browser. Use the link at the end of each set to see your results.</p>
+    <p>Let's begin with names, types, and values, just as we did in C++. Work through the five tasks, then follow the link at the end of the set to see how you did. If you need a break, come back in the same browser to continue.</p>
     <program language="java"><![CDATA[
       int items = 12;
       items -= 4;
@@ -1664,8 +1664,8 @@
 
   <section xml:id="final-report" label="final-report">
     <title>My Java review plan</title>
-    <p>Check each row. Start with a skill you missed. Follow the lesson link, trace the example, then try that set again.</p>
-    <p xml:id="final-results">Your chart uses the answers you checked in this browser. Open the full web book to see it. If you are on paper, mark each missed question and use the lesson links at the end of each set.</p>
-    <p>When you took Programming I, even a missing semicolon could stop you. Now you can read a program in two languages and explain why it works. Pick one problem that matters to you. Write the first small part today, try it, and make it better. I look forward to seeing what you build.</p>
+    <p>Look through your results and spend the most time on the Java topics where you missed the most tasks. Follow the lesson links to revisit those examples, then check your progress by retrying the tasks that gave you trouble.</p>
+    <p xml:id="final-results">Open the full web book to see the report for the answers you checked in this browser. If you're working on paper, mark the questions you missed and use the lesson links at the end of each set to plan your review.</p>
+    <p>When you started this book, you already knew how to solve problems in C++. Now you can take one of those solutions, write it in Java, and explain why it works. Pick a problem that matters to you and build one small feature you can test today. As your project grows, give it a home on GitHub so you can show what you built and how you checked it. I look forward to seeing what you make.</p>
   </section>
 </chapter>

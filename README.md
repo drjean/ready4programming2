@@ -1,8 +1,6 @@
-# Ready for Programming II
+# Java for C++ Developers
 
-Start with a short C++ review. Try the same task in Java. Predict the result, move code blocks, fix a bug, and check your work. End each lesson with an exit ticket.
-
-This book links COSC 1436 and COSC 1437. The examples draw on the instructor’s Programming I lesson plans. Use made-up names and scores for all labs.
+If you know the basics of C++ and want to learn Java, start by reviewing the ideas you already know. Each lesson takes a familiar C++ example and shows how it translates into Java. Along the way, you'll predict results, put code in order, fix bugs, and check your understanding. Use made-up names and scores for the labs.
 
 ## Preview the book
 
@@ -17,7 +15,7 @@ For a new local setup, first make a Python virtual environment and run `python -
 
 ## Take the two checks
 
-Start with the C++ readiness check. Use the review plan to pick a lesson. Try the final check in Java after you finish the book.
+Start with the C++ readiness check. Use your report to see where you missed the most tasks, then spend extra time on those lessons and retry the tasks you missed. Take the final Java check after you've practiced the same skills in Java.
 
 Each check has 18 topics with five tasks each. Predict the output, fill in a blank, spot a bug, put code in order, and fix a program. Each correct answer earns one practice point. The chart uses your latest checked answer and lists skipped tasks separately. You can also mark each reading complete for a reading point.
 
@@ -54,7 +52,7 @@ The checks use PreTeXt interactive features. Use `pretext validate web` and `pre
 
 ## Publish on Runestone Academy
 
-1. In `source/main.ptx`, update the author display name if desired. The document ID already matches the repository name. PreTeXt derives the Runestone output directory from this ID.
+1. Use the document ID in `source/main.ptx` when registering the book. It matches the repository name and determines the Runestone output directory.
 2. Confirm the course content license before requesting hosting. The public repository includes the quiz answers and embedded test cases.
 3. Open a [Runestone book-hosting request](https://github.com/RunestoneInteractive/rs/issues/new) with your public repository URL, document ID, and Runestone username. The Runestone team registers the book and grants author access.
 4. In the [Runestone Author Interface](https://author.runestone.academy/author), build a draft and try both quiz answers and code submissions. Publish the draft when ready.
