@@ -5,17 +5,17 @@
 
   <section xml:id="intro-start" label="intro-start">
     <title>Why I wrote this book</title>
-    <p>This book is for students who know the basics of C++ and would like to learn Java. As a college professor, I teach students the basics in C++ before we move on to Java. By the time we make that switch, many of my students have forgotten some of their C++, so I spend a lot of class time going over it again. I wrote this book to help you review those ideas and see how they translate into Java.</p>
+    <p>This book is for students who know the basics of C++ and would like to learn Java. As a college professor, I teach students the basics in C++ before we move on to Java. By the time we make that switch, many of my students have already forgotten the material from the previous class, and I have to spend a lot of class time going over it again. I wrote this book to help everyone refresh their C++ skills and see how they translate into Java.</p>
     <p>Before we begin, let me ask you a question.</p>
-    <program language="cpp"><![CDATA[
+    <exercise xml:id="intro-predict" label="intro-predict">
+      <title>Do you remember this?</title>
+      <statement><p>What output will this C++ code produce?</p>
+        <program language="cpp"><![CDATA[
       int score = 69;
       score++;
       std::cout << score;
     ]]></program>
-
-    <exercise xml:id="intro-predict" label="intro-predict">
-      <title>Do you remember this?</title>
-      <statement><p>What output will this C++ code produce?</p></statement>
+      </statement>
       <choices>
         <choice>
           <statement><p>69</p></statement>
@@ -82,12 +82,6 @@
       </choices>
     </exercise>
     <p>Start with the C++ readiness check. Each topic has five tasks, and you earn one practice point for every correct answer. You can retry tasks and earn a separate point each time you mark a reading complete. After you finish the check, look through your report and spend the most time on the topics where you missed the most tasks. Follow the lesson links, work through the examples, and retry the tasks you missed. Once you've practiced those skills in Java, take the Java check at the end of the book.</p>
-
-    <exercise xml:id="intro-goal" label="intro-goal">
-      <title>Set a goal</title>
-      <statement><p>Which topic would you like to explain without looking at your notes? Write it down now. Come back to it when you finish the book.</p></statement>
-      <hint><p>Try a small goal. Can you show a classmate why a loop runs one extra time?</p></hint>
-    </exercise>
   </section>
 
   <section xml:id="intro-lab" label="intro-lab">

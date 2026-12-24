@@ -15,7 +15,7 @@
     <c>count_passing([60, 70, 85], 70)</c> returns <c>2</c>.</p>
     <p>To implement it, start a counter at zero, visit every score, and
     increment the counter once for each qualifying score. Return the counter
-    after the loop. A unit test can compare the returned value with the
+    after the loop. Unit tests can compare the returned value with the
     expected count.</p>
   </section>
 
