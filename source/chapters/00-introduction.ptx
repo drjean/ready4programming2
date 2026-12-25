@@ -86,7 +86,7 @@
 
   <section xml:id="intro-lab" label="intro-lab">
     <title>Why learn to code when we have AI?</title>
-    <p>My students sometimes ask, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Suppose I ask an AI tool to find the highest score in a file. Before I can tell whether its program works, I have to decide what should happen when the file is empty. If I leave that out, the tool has to guess.</p>
+    <p>My students sometimes ask, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Suppose I ask an AI tool to find the highest score in a file. But how will I know that the generated code works? To do it, I need to think like a programmer and explain the requirements to the tool. For example, I have to decide what should happen when the file is empty. If I leave that out, the AI tool has to guess.</p>
 
     <exercise xml:id="intro-spec" label="intro-spec">
       <title>Give clear directions</title>
@@ -126,35 +126,9 @@
         </choice>
       </choices>
     </exercise>
-    <p>The habits you practiced in that example carry from C++ to Java. In either language, you need to decide what the program should do, check what it actually does, and fix any differences. Those are the decisions you'll want to explain in a coding interview.</p>
-    <p>When you apply for a junior software engineering role, a project gives you something concrete to talk through. What would help an employer see how you work?</p>
-
-    <exercise xml:id="intro-job" label="intro-job">
-      <title>Show your work</title>
-      <statement><p>What would help someone see what you can do?</p></statement>
-      <choices>
-        <choice>
-          <statement><p>A list of ten languages you have tried.</p></statement>
-          <feedback><p>Pick a language you know well. Show how you used it.</p></feedback>
-        </choice>
-        <choice correct="yes">
-          <statement><p>A project someone uses, with code, a short guide, and a bug fix on GitHub.</p></statement>
-          <feedback><p>The employer can try your project and see how you solved a problem.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p>A screen shot of code with no notes.</p></statement>
-          <feedback><p>How will the reader know what the code does or how to run it?</p></feedback>
-        </choice>
-      </choices>
-    </exercise>
-    <p>Start building a portfolio of projects you can demonstrate on GitHub. Choose a few projects that solve problems you care about and link directly to their source repositories. In each README, explain who the project is for, what you built, and how someone can run it. If you've deployed the project on the web, add a link to the live app or demo so a reader can try it. Keep your commits focused and explain why you made each change.</p>
-    <p>Open-source contributions belong in your portfolio too. Start with a small fix, a test, or a documentation improvement. Link directly to the pull request and explain what you contributed and how you checked it. If you'd like to start with this book, follow the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student contribution guide</url>.</p>
-
-    <exercise xml:id="intro-pitch" label="intro-pitch">
-      <title>Your first interview question</title>
-      <statement><p>Pick a project you'd like to show in an interview. Tell a partner who would use it, what problem it would solve, and which feature you would demonstrate. Explain how you would test that feature and what links you would share so someone could review the code or try it for themselves.</p></statement>
-      <hint><p>If you build an expense tracker, try adding two expenses and check that the total is right. Think about where a reader would find that test and how they could run it.</p></hint>
-    </exercise>
+    <p>The habits you practiced in that example carry from C++ to Java. In either language, you need to decide what the program should do, check what it actually does, and fix any differences. Those are the decisions you'll want to explain to your AI tool.</p>
+    <p>Now imagine that you apply for a software engineering role. What would help an employer see your skills? It's a coding interview where you'll be given a problem and will need to produce code that solves it.</p>
+    <p>These are the two major reasons why we're still learning coding.</p>
     <p>Ready to try it? Start with the <xref ref="ch-ready" text="title"/>. To help write a lesson, see the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>.</p>
   </section>
 </chapter>

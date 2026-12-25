@@ -3,14 +3,14 @@
 <chapter xml:id="ch-ready" label="ch-ready">
   <title>Readiness Check in C++</title>
   <introduction>
-    <p>Before we start writing Java, let's see which C++ ideas you can already explain and which ones need a little practice. Try each task on your own first. If you get stuck, the feedback can help you decide what to review.</p>
-    <p>For the short examples, assume the required headers are in place and standard names such as <c>cout</c> are available. On Runestone, you can edit and run the final program in each set. In the web book, choose a code change and compare its results with what you expected. Every correct task earns a practice point.</p>
+    <p>Before we start writing Java, let's see which C++ concepts you can already explain and which ones need a little practice. Try each task on your own first. If you get stuck, the feedback can help you decide what to review.</p>
+    <p>For the short examples, assume the required headers are in place and standard names such as <c>cout</c> are available. Every correct task earns a practice point.</p>
     <p>You can open <xref ref="ready-report" text="title"/> as you go. Your practice points are saved in this browser, so you can return to the report and pick up where you left off.</p>
   </introduction>
 
   <section xml:id="ready-types" label="ready-types">
     <title>Names, types, and values</title>
-    <p>Let's start with the values a program stores and changes. Work through the five tasks on this topic, then use the link at the end to see how you did. If you need a break, come back in the same browser to continue.</p>
+    <p>Let's start with the values a program stores and changes. Work through the tasks on this topic, then use the link at the end to see how you did. If you need a break, come back in the same browser to continue.</p>
     <program language="cpp"><![CDATA[
       int items = 6;
       items += 3;
@@ -70,7 +70,7 @@
 
     <exercise xml:id="ready-types-code" label="ready-types-code">
       <title>Make it work</title>
-      <statement><p>Read the old count and a new shipment. Print the count after the shipment arrives. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read the old count and a new shipment. Print the count after the shipment arrives. Change the part marked FIX.</p></statement>
       <program xml:id="ready-types-editor" language="cpp" interactive="activecode">
         <code><![CDATA[
           #include <iostream>
@@ -122,7 +122,7 @@
 
     <exercise xml:id="ready-text-fill" label="ready-text-fill">
       <title>Fill in the blank</title>
-      <statement><p>Which function in the lesson reads a full line from cin? Type its name only. <fillin mode="string" characters="10" answer="getline"/></p></statement>
+      <statement><p>Which function reads a full line from cin? Type its name only. <fillin mode="string" characters="10" answer="getline"/></p></statement>
       <evaluation>
         <evaluate>
           <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use the line read that keeps spaces in a name.</p></feedback></test>
@@ -155,7 +155,7 @@
 
     <exercise xml:id="ready-text-code" label="ready-text-code">
       <title>Make it work</title>
-      <statement><p>Read a full name. Print the number of characters, including spaces. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read a full name. Print the number of characters, including spaces. Change the part marked FIX.</p></statement>
       <program xml:id="ready-text-editor" language="cpp" interactive="activecode">
         <code><![CDATA[
           #include <iostream>
@@ -240,7 +240,7 @@
 
     <exercise xml:id="ready-math-code" label="ready-math-code">
       <title>Make it work</title>
-      <statement><p>A shop lists prices in cents. Read the price per item and the count. Print the full cost in cents. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>A shop lists prices in cents. Read the price per item and the count. Print the full cost in cents. Change the part marked FIX.</p></statement>
       <program xml:id="ready-math-editor" language="cpp" interactive="activecode">
         <code><![CDATA[
           #include <iostream>
@@ -294,7 +294,7 @@
 
     <exercise xml:id="ready-if-fill" label="ready-if-fill">
       <title>Fill in the blank</title>
-      <statement><p>Which symbol joins two tests when both must pass? <fillin mode="string" characters="10" answer="&amp;&amp;"/></p></statement>
+      <statement><p>Which symbol joins two conditions when both must pass? <fillin mode="string" characters="10" answer="&amp;&amp;"/></p></statement>
       <evaluation>
         <evaluate>
           <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use two ampersands for AND.</p></feedback></test>
@@ -327,7 +327,7 @@
 
     <exercise xml:id="ready-if-code" label="ready-if-code">
       <title>Make it work</title>
-      <statement><p>Print 1 if the score meets or beats the goal. Print 0 if it falls short. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Print 1 if the score meets or beats the goal. Print 0 if it falls short. Change the part marked FIX.</p></statement>
       <program xml:id="ready-if-editor" language="cpp" interactive="activecode">
         <code><![CDATA[
           #include <iostream>
@@ -515,7 +515,7 @@
 
     <exercise xml:id="ready-while-code" label="ready-while-code">
       <title>Make it work</title>
-      <statement><p>Read a start value. Count how many positive numbers you visit as you step down by one. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read a start value. Count how many positive numbers you visit as you step down by one. Change the part marked FIX.</p></statement>
       <program xml:id="ready-while-editor" language="cpp" interactive="activecode">
         <code><![CDATA[
           #include <iostream>
