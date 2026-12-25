@@ -21,6 +21,12 @@
       <titlepage>
         <titlepage-items/>
       </titlepage>
+      <acknowledgement xml:id="acknowledgments" label="acknowledgments">
+        <title>Acknowledgments</title>
+        <p>I'd like to thank my students in Programming I and Programming II. When you ask me to slow down and go over a line of code again, you help me see which steps I need to explain better.</p>
+        <p>I'd also like to thank Tony Gaddis for <pubtitle>Starting Out with C++: From Control Structures through Objects</pubtitle> (8th edition, Pearson, 2015). I used his book as a guide for the C++ review. I like the way he breaks a problem into small steps and shows how each step works.</p>
+        <p>Thank you to Frank Vahid, Roman Lysecky, and the zyBooks team for <pubtitle>Programming in C++ with zyLabs</pubtitle>. What I like about their lessons is that you get to try an idea right away. In this book, I'll often ask you to try it twice, first in C++ and then in Java.</p>
+      </acknowledgement>
     </frontmatter>
     <xi:include href="chapters/00-introduction.ptx"/>
     <xi:include href="chapters/01-readiness-check.ptx"/>
