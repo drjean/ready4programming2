@@ -4,7 +4,7 @@
   <title>From C++ to Java Basics</title>
 
   <section xml:id="basics-cpp" label="basics-cpp">
-    <title>Warm-up with a C++ profile</title>
+    <title>Warm-up with a C++ receipt</title>
     <p>Let's start with a store receipt that needs a full name. In the C++ example, execution begins at <c>main</c>, and the two headers provide the tools for text, input, and output. As you read, pay attention to how the program keeps the whole name together.</p>
     <program language="cpp"><![CDATA[
       #include <iostream>
@@ -24,7 +24,7 @@
       <choices>
         <choice>
           <statement><p>Sam</p></statement>
-          <feedback><p>A word read would stop at the space.</p></feedback>
+          <feedback><p>You'd get just Sam if you read one word. Here, <c>getline</c> reads the whole line.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>Sam Lee</p></statement>
@@ -32,7 +32,7 @@
         </choice>
         <choice>
           <statement><p>Lee</p></statement>
-          <feedback><p>The read starts at the first letter.</p></feedback>
+          <feedback><p><c>getline</c> starts with the first letter of Sam.</p></feedback>
         </choice>
       </choices>
     </exercise>
@@ -40,19 +40,19 @@
 
     <exercise xml:id="basics-type" label="basics-type">
       <title>Pick a type</title>
-      <statement><p>Which C++ line keeps all of a price of 12.50?</p></statement>
+      <statement><p>Which C++ line stores the full price of $12.50, including the cents?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p><c>double price = 12.50;</c></p></statement>
-          <feedback><p>A double can hold the half dollar.</p></feedback>
+          <feedback><p>A <c>double</c> can store the extra 50 cents.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>int price = 12.50;</c></p></statement>
-          <feedback><p>An int drops the part after the point.</p></feedback>
+          <feedback><p>Converting 12.50 to an <c>int</c> drops the part after the decimal point.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>char price = '1';</c></p></statement>
-          <feedback><p>That stores just one mark.</p></feedback>
+          <feedback><p>That stores just the character <c>'1'</c>.</p></feedback>
         </choice>
       </choices>
     </exercise>
@@ -83,16 +83,16 @@
           <feedback><p>The name starts on the next line.</p></feedback>
         </choice>
         <choice>
-          <statement><p>To turn age into text</p></statement>
-          <feedback><p>The age stays an int.</p></feedback>
+          <statement><p>To turn the age into text</p></statement>
+          <feedback><p>The age is still an <c>int</c>.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>To finish the line with 19</p></statement>
-          <feedback><p>The number read left the end of the line behind. C++ can do this too.</p></feedback>
+          <feedback><p><c>nextInt()</c> reads 19 and leaves the newline behind. The first call to <c>nextLine()</c> moves past it.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>Once we have a name and a few numbers, we can put them on the receipt. Java uses <c>+</c> to join text, so in a chain of additions it starts joining once the result is a string. If you want two numbers added before they appear in the text, put the sum in parentheses.</p>
+    <p>Once we have a name and a few numbers, we can put them on the receipt. Java works from left to right. When either side of <c>+</c> is a string, Java joins the two parts as text. If you want two numbers added before they appear in the text, put the sum in parentheses.</p>
 
     <exercise xml:id="basics-join" label="basics-join">
       <title>Predict the receipt</title>
@@ -116,7 +116,7 @@
 
   <section xml:id="basics-math" label="basics-math">
     <title>Split a bill and build a receipt</title>
-    <p>A receipt can also tell us how to split a bill. In the first C++ calculation, both operands are whole numbers, so the division drops the fractional part. Watch what happens when the second calculation converts the bill to a <c>double</c> first.</p>
+    <p>A receipt can also tell us how to split a bill. In the first C++ calculation, both numbers are integers, so the division drops the fractional part. Watch what happens when the second calculation converts the bill to a <c>double</c> first.</p>
     <program language="cpp"><![CDATA[
       int bill = 18;
       std::cout << bill / 4 << " ";
@@ -124,16 +124,16 @@
     ]]></program>
 
     <exercise xml:id="basics-divide" label="basics-divide">
-      <title>Trace the share</title>
+      <title>Find each person's share</title>
       <statement><p>What two amounts will you see?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p><c>4 4.5</c></p></statement>
-          <feedback><p>The second divide keeps the half.</p></feedback>
+          <feedback><p>The second calculation keeps the extra 50 cents.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>4.5 4.5</c></p></statement>
-          <feedback><p>Look at the type of each input on the first line.</p></feedback>
+          <feedback><p>In the first calculation, both <c>bill</c> and <c>4</c> are integers.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>4 4</c></p></statement>
@@ -161,10 +161,10 @@
 
     <exercise xml:id="basics-sale" label="basics-sale">
       <title>Coding studio</title>
-      <statement><p>Fix the two lines marked TODO. Apply the discount first. Then add tax on the sale price. The sample should show $36.28.</p></statement>
+      <statement><p>Fix the two lines marked TODO. Apply the discount first. Then add tax to the sale price. The sample should show $36.28.</p></statement>
       <program xml:id="basics-sale-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // Firstname Lastname
+          // First name and last name
           public class Receipt {
               public static double total(double price, int count,
                                          double discount, double tax) {
@@ -217,17 +217,17 @@
 
     <exercise xml:id="basics-budget" label="basics-budget">
       <title>Plan a weekly budget</title>
-      <statement><p>Start with $500 in pay. Spend $100, $60, and $25, then save $50. Write a C++ plan for what is left. Build it in Java and print the mean cost of the three bills too.</p></statement>
-      <hint><p>Use a double for each cost. The bills add up to $185. You should have $265 left and a mean cost of $61.67.</p></hint>
+      <statement><p>You earn $500. You pay three bills of $100, $60, and $25 and set aside $50 for savings. Write a C++ program to find out how much you have left. Then write it in Java and print the average of the three bills, too.</p></statement>
+      <hint><p>Use a <c>double</c> for each bill. The bills add up to $185. You should have $265 left. The average bill is $61.67.</p></hint>
     </exercise>
 
     <exercise xml:id="basics-exit" label="basics-exit">
       <title>Exit ticket</title>
-      <statement><p>You split $19 among four people. Which Java line keeps each cent?</p></statement>
+      <statement><p>You split $19 among four people. Which Java line gives each person the correct share, down to the cent?</p></statement>
       <choices>
         <choice>
           <statement><p><c>double share = 19 / 4;</c></p></statement>
-          <feedback><p>The divide happens before the result is stored.</p></feedback>
+          <feedback><p>Java does the integer division before it stores the result in <c>share</c>.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>double share = (double) (19 / 4);</c></p></statement>
@@ -235,7 +235,7 @@
         </choice>
         <choice correct="yes">
           <statement><p><c>double share = 19.0 / 4;</c></p></statement>
-          <feedback><p>One input is a double. Each share is 4.75.</p></feedback>
+          <feedback><p>Since <c>19.0</c> is a <c>double</c>, each share is $4.75.</p></feedback>
         </choice>
       </choices>
     </exercise>

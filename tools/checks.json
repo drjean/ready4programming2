@@ -19,7 +19,7 @@
       "id": "math",
       "title": "Math and money",
       "lesson": "basics-math",
-      "skill": "Keep decimals and split a bill.",
+      "skill": "Split a bill without losing the cents.",
       "finalTitle": "Math and money"
     },
     {
@@ -48,7 +48,7 @@
       "id": "for",
       "title": "For loops, totals, and counters",
       "lesson": "loops-steps",
-      "skill": "Track what each turn adds.",
+      "skill": "Track what the loop adds to the total each time it runs.",
       "finalTitle": "For loops, totals, and counters"
     },
     {
@@ -62,7 +62,7 @@
       "id": "calls",
       "title": "Functions and return values",
       "lesson": "methods-cpp",
-      "skill": "Follow inputs into a call and bring a result back.",
+      "skill": "Trace the arguments in a call and find the return value.",
       "finalTitle": "Methods and return values",
       "finalLesson": "methods-java"
     },
@@ -107,7 +107,7 @@
       "id": "read",
       "title": "Reading text files",
       "lesson": "files-cpp",
-      "skill": "Check a read and handle an empty file.",
+      "skill": "Check whether the program read a score and handle an empty file.",
       "finalTitle": "Reading text files",
       "finalLesson": "files-java"
     },
@@ -123,7 +123,7 @@
       "id": "objects",
       "title": "Keeping names and scores together",
       "lesson": "classes-cpp",
-      "skill": "Connect a name with its own score.",
+      "skill": "Match each student's name with the right score.",
       "finalTitle": "Fields and constructors",
       "finalLesson": "classes-object"
     },
@@ -199,7 +199,7 @@
         "1",
         "rows"
       ],
-      "clue": "Use the seat count in the inner loop. Rows and seats need not match."
+      "clue": "Use the number of seats per row in the inner loop. It can differ from the number of rows."
     },
     "ready-calls": {
       "options": [
@@ -207,7 +207,7 @@
         "a < b",
         "a > b"
       ],
-      "clue": "The left side of the question mark must be true when a wins."
+      "clue": "The condition before the question mark must be true when a is larger than b."
     },
     "ready-scope": {
       "options": [
@@ -247,7 +247,7 @@
         "<",
         "=="
       ],
-      "clue": "Keep the index of the smaller value seen so far."
+      "clue": "Keep the index of the smallest value you've seen so far."
     },
     "ready-read": {
       "options": [
@@ -255,7 +255,7 @@
         "1",
         "0"
       ],
-      "clue": "Each good read gives you a score. Add the score, not a count."
+      "clue": "Each time you read a score, add its value to the running total."
     },
     "ready-write": {
       "options": [
@@ -271,7 +271,7 @@
         "scores[0]",
         "scores[1]"
       ],
-      "clue": "Keep the value that came in for this record."
+      "clue": "Keep the score you read for this student."
     },
     "ready-updates": {
       "options": [
@@ -279,7 +279,7 @@
         "!=",
         "&&"
       ],
-      "clue": "A score must pass both rules. Check the two ends too."
+      "clue": "Check that the score is at least 0 and at most 100. Try both limits."
     },
     "final-types": {
       "options": [
@@ -343,7 +343,7 @@
         "rows",
         "1"
       ],
-      "clue": "Use the seat count in the inner loop. Rows and seats need not match."
+      "clue": "Use the number of seats per row in the inner loop. It can differ from the number of rows."
     },
     "final-calls": {
       "options": [
@@ -351,7 +351,7 @@
         "a > b",
         "a == b"
       ],
-      "clue": "The left side of the question mark must be true when a wins."
+      "clue": "The condition before the question mark must be true when a is larger than b."
     },
     "final-scope": {
       "options": [
@@ -391,7 +391,7 @@
         "==",
         ">"
       ],
-      "clue": "Keep the index of the smaller value seen so far."
+      "clue": "Keep the index of the smallest value you've seen so far."
     },
     "final-read": {
       "options": [
@@ -399,7 +399,7 @@
         "1",
         "0"
       ],
-      "clue": "Each good read gives you a score. Add the score, not a count."
+      "clue": "Each time you read a score, add its value to the running total."
     },
     "final-write": {
       "options": [
@@ -415,7 +415,7 @@
         "0",
         "n + 1"
       ],
-      "clue": "Keep the value that came in for this record."
+      "clue": "Keep the score you read for this student."
     },
     "final-updates": {
       "options": [
@@ -423,7 +423,7 @@
         "||",
         "!="
       ],
-      "clue": "A score must pass both rules. Check the two ends too."
+      "clue": "Check that the score is at least 0 and at most 100. Try both limits."
     }
   }
 }

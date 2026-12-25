@@ -5,7 +5,7 @@
 
   <section xml:id="choices-cpp" label="choices-cpp">
     <title>Warm-up at the ticket desk</title>
-    <p>Think about how a C++ program decides whether a score is valid. A score must meet both limits, which is a good job for <c>&amp;&amp;</c>. Use <c>||</c> when either condition is enough, and use <c>!</c> to reverse a condition's result.</p>
+    <p>Suppose you work at a ticket desk. First, check the age. Use <c>||</c> to flag an age below 0 or above 120. Then use <c>&amp;&amp;</c> to check that the person is at least 18 and has a ticket. You can use <c>!</c> to reverse a condition's result.</p>
     <program language="cpp"><![CDATA[
       int age = 18;
       bool ticket = false;
@@ -18,7 +18,7 @@
     ]]></program>
 
     <exercise xml:id="choices-gate" label="choices-gate">
-      <title>Trace the gate</title>
+      <title>Trace the ticket check</title>
       <statement><p>What does the clerk see?</p></statement>
       <choices>
         <choice>
@@ -35,18 +35,18 @@
         </choice>
       </choices>
     </exercise>
-    <p>A true or false result is useful because it tells us which code to run. An <c>if</c> tries the first condition, and Java and C++ both reach an <c>else if</c> only after the earlier conditions fail. If none match, the <c>else</c> handles what's left.</p>
+    <p>In both C++ and Java, an <c>if</c> statement checks the first condition. If it's false, the program checks the next <c>else if</c> condition. If all the conditions are false, the <c>else</c> block runs.</p>
 
     <exercise xml:id="choices-truth" label="choices-truth">
       <title>Draw four rows</title>
-      <statement><p>Try ages 17 and 18. For each age, try a ticket and no ticket. Mark each row that prints Adult with ticket.</p></statement>
+      <statement><p>Try ages 17 and 18. For each age, try the code once with a ticket and once without one. Mark each row where the program prints <c>Adult with ticket</c>.</p></statement>
       <hint><p>Check the age first. Then check the ticket in that row.</p></hint>
     </exercise>
   </section>
 
   <section xml:id="choices-java" label="choices-java">
     <title>Check a grade in Java</title>
-    <p>Those operators carry over to Java. When you compare two integers, use <c>==</c>. A single <c>=</c> assigns a value. Strings need a different kind of comparison in Java, so use <c>.equals()</c> to check whether two strings contain the same text.</p>
+    <p>Those operators carry over to Java. To check whether two integers are equal, use <c>==</c>. A single <c>=</c> assigns a value. Strings need a different kind of comparison in Java, so use <c>.equals()</c> to check whether two strings contain the same text.</p>
     <program language="java"><![CDATA[
       String reply = "Y";
       boolean ticket = reply.equals("Y");
@@ -56,12 +56,12 @@
     ]]></program>
 
     <exercise xml:id="choices-short" label="choices-short">
-      <title>Read a short choice</title>
-      <statement><p>The question mark picks the first word if the test is true. What will you see?</p></statement>
+      <title>Trace the Java ticket check</title>
+      <statement><p>If the test before <c>?</c> is true, Java picks the first word. Otherwise, it picks the second. What will you see?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p>Adult true</p></statement>
-          <feedback><p>18 meets the rule, and the text is Y.</p></feedback>
+          <feedback><p>The person is 18, and the reply is <c>Y</c>.</p></feedback>
         </choice>
         <choice>
           <statement><p>Minor true</p></statement>
@@ -77,7 +77,7 @@
 
     <exercise xml:id="choices-scale" label="choices-scale" language="java" indentation="show">
       <title>Build a grade check</title>
-      <statement><p>Put the lines in order. Flag a bad score first. Give an A for 90 or more and a B for 80 to 89. Send the rest to review.</p></statement>
+      <statement><p>Put the lines in order. Flag scores outside the range of 0 to 100 first. Give an A for 90 to 100 and a B for 80 to 89. Mark the rest for review.</p></statement>
       <blocks randomize="yes">
         <block order="3"><cline>if (score &lt; 0 || score &gt; 100) grade = "Bad";</cline></block>
         <block order="4"><cline>else if (score &gt;= 90) grade = "A";</cline></block>
@@ -88,10 +88,10 @@
 
     <exercise xml:id="choices-grade" label="choices-grade">
       <title>Coding studio</title>
-      <statement><p>Finish the grade scale. Use A at 90, B at 80, C at 70, and D at 60. Give F below 60. Keep the bad score check. Try 84 and 101.</p></statement>
+      <statement><p>Finish the grading scale. The cutoffs are 90 for an A, 80 for a B, 70 for a C, and 60 for a D. Give an F for scores from 0 to 59. Keep the check for invalid scores. Try 84 and 101.</p></statement>
       <program xml:id="choices-grade-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // Firstname Lastname
+          // First name and last name
           public class Grades {
               public static String letter(int s) {
                   if (s < 0 || s > 100) return "Bad";
@@ -175,11 +175,11 @@
       <choices>
         <choice>
           <statement><p>Add</p></statement>
-          <feedback><p>Look for a break after the first print.</p></feedback>
+          <feedback><p>Look for a <c>break</c> after the first output statement.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>Add Take away</p></statement>
-          <feedback><p>The first case runs into the next one.</p></feedback>
+          <feedback><p>With no <c>break</c>, the first case falls through to the next one.</p></feedback>
         </choice>
         <choice>
           <statement><p>Try again</p></statement>
@@ -203,8 +203,8 @@
 
     <exercise xml:id="choices-extend" label="choices-extend">
       <title>Your turn</title>
-      <statement><p>Add choice 2 to take away and 3 to multiply. Try all four choices with 20 and 5. Try choice 4 with 20 and 0. Try choice 9.</p></statement>
-      <hint><p>Look for 25, 15, 100, and 4. Each bad input should give one message.</p></hint>
+      <statement><p>Add choice 2 for subtraction and choice 3 for multiplication. Try all four choices with 20 and 5. Try choice 4 with 20 and 0. Try choice 9.</p></statement>
+      <hint><p>Look for 25.0, 15.0, 100.0, and 4.0. Each invalid input should produce one error message.</p></hint>
     </exercise>
 
     <exercise xml:id="choices-exit" label="choices-exit">
@@ -217,11 +217,11 @@
         </choice>
         <choice correct="yes">
           <statement><p><c>s &lt; 0 || s &gt; 100</c></p></statement>
-          <feedback><p>Either end can fail. Both 0 and 100 are valid.</p></feedback>
+          <feedback><p>A score can fall below 0 or above 100. Both 0 and 100 are valid.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>s &lt;= 0 || s &gt;= 100</c></p></statement>
-          <feedback><p>This would turn away two valid scores.</p></feedback>
+          <feedback><p>This would reject two valid scores.</p></feedback>
         </choice>
       </choices>
     </exercise>

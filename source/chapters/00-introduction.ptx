@@ -5,7 +5,7 @@
 
   <section xml:id="intro-start" label="intro-start">
     <title>Why I wrote this book</title>
-    <p>This book is for students who know the basics of C++ and would like to learn Java. As a college professor, I teach students the basics in C++ before we move on to Java. By the time we make that switch, many of my students have already forgotten the material from the previous class, and I have to spend a lot of class time going over it again. I wrote this book to help everyone refresh their C++ skills and see how they translate into Java.</p>
+    <p>My students learn C++ in Programming I. By the time we start Java in Programming II, many of them have forgotten some of what we covered. I spend a lot of class time going over it again. I wrote this book to help you brush up on C++ and use those same skills in Java.</p>
     <p>Before we begin, let me ask you a question.</p>
     <exercise xml:id="intro-predict" label="intro-predict">
       <title>Do you remember this?</title>
@@ -27,11 +27,11 @@
         </choice>
         <choice>
           <statement><p>71</p></statement>
-          <feedback><p>The two plus signs mean add one, just once.</p></feedback>
+          <feedback><p>There's only one <c>++</c> in this program. How much does it add?</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>If you had to stop and think, take a moment to trace the value of <c>score</c> line by line. Once you can explain the result, look at the Java version and see how much of the C++ you already understand carries over.</p>
+    <p>If you had to stop and think, take a moment to trace the value of <c>score</c> line by line. Once you can explain the result, look at the Java version. How much of it do you already recognize?</p>
     <program language="java"><![CDATA[
       int score = 69;
       score++;
@@ -48,7 +48,7 @@
         </choice>
         <choice>
           <statement><p>The way I store a whole number.</p></statement>
-          <feedback><p>Both programs use int.</p></feedback>
+          <feedback><p>Both programs use <c>int</c>.</p></feedback>
         </choice>
         <choice>
           <statement><p>The way I add a point.</p></statement>
@@ -61,7 +61,7 @@
   <section xml:id="intro-java" label="intro-java">
     <title>How I want you to use this book</title>
     <p>My students come to Java with different amounts of practice, so I want you to work at a pace that suits you. In each lesson, we'll start with a C++ idea you may remember, see how it works in Java, and then try it together. I'll explain new terms as they come up so you can stay focused on what the code is doing.</p>
-    <p>As you read, pause before you run an example and make a prediction. The next question shows how a prediction can help you figure out exactly where you got stuck.</p>
+    <p>Before you run an example, pause and predict what it will print. If you get a different result, see if you can find the first step you missed.</p>
 
     <exercise xml:id="intro-plan" label="intro-plan">
       <title>Make a prediction</title>
@@ -73,20 +73,20 @@
         </choice>
         <choice correct="yes">
           <statement><p>Write down what it will print, then run it.</p></statement>
-          <feedback><p>If the two answers differ, find the first step where they split.</p></feedback>
+          <feedback><p>If the results differ, find the first step where the loop did something you didn't expect.</p></feedback>
         </choice>
         <choice>
           <statement><p>Read it until it looks familiar.</p></statement>
-          <feedback><p>Try to say what each turn does to the numbers.</p></feedback>
+          <feedback><p>Can you explain how the numbers change each time through the loop?</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>Start with the C++ readiness check. Each topic has five tasks, and you earn one practice point for every correct answer. You can retry tasks and earn a separate point each time you mark a reading complete. After you finish the check, look through your report and spend the most time on the topics where you missed the most tasks. Follow the lesson links, work through the examples, and retry the tasks you missed. Once you've practiced those skills in Java, take the Java check at the end of the book.</p>
+    <p>Start with the C++ readiness check. Each topic has five tasks, and you earn one practice point for every correct answer. You also earn one point for each reading you mark complete. After you finish the check, use your report to see which topics need the most work. Follow the lesson links, work through the examples, and retry the tasks you missed. Once you've practiced those skills in Java, take the Java check at the end of the book.</p>
   </section>
 
   <section xml:id="intro-lab" label="intro-lab">
     <title>Why learn to code when we have AI?</title>
-    <p>My students sometimes ask, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Suppose I ask an AI tool to find the highest score in a file. But how will I know that the generated code works? To do it, I need to think like a programmer and explain the requirements to the tool. For example, I have to decide what should happen when the file is empty. If I leave that out, the AI tool has to guess.</p>
+    <p>My students sometimes ask, <q>Why do I need to learn this if Claude or Codex can write a program for me?</q> Suppose I ask an AI tool to find the highest score in a file. How will I know if the code works? First, I need to tell the tool exactly what I want the program to do. For example, I have to decide what should happen when the file is empty. If I leave that out, the AI tool has to guess.</p>
 
     <exercise xml:id="intro-spec" label="intro-spec">
       <title>Give clear directions</title>
@@ -101,7 +101,7 @@
           <feedback><p>What would a good answer look like?</p></feedback>
         </choice>
         <choice correct="yes">
-          <statement><p>Find the highest score. If the file is empty, print No scores.</p></statement>
+          <statement><p>Find the highest score. If the file is empty, print <c>No scores</c>.</p></statement>
           <feedback><p>Now you can try a file with scores and one without any.</p></feedback>
         </choice>
       </choices>
@@ -126,9 +126,9 @@
         </choice>
       </choices>
     </exercise>
-    <p>The habits you practiced in that example carry from C++ to Java. In either language, you need to decide what the program should do, check what it actually does, and fix any differences. Those are the decisions you'll want to explain to your AI tool.</p>
-    <p>Now imagine that you apply for a software engineering role. What would help an employer see your skills? It's a coding interview where you'll be given a problem and will need to produce code that solves it.</p>
-    <p>These are the two major reasons why we're still learning coding.</p>
+    <p>You can use these same skills to check the code an AI tool writes in C++ or Java.</p>
+    <p>Now suppose a job interviewer asks you to find the highest score in a file. Can you explain your plan, write the code, and show what happens when the file is empty?</p>
+    <p>That's why I still teach you how to code. You need to know how to check an AI tool's work and explain your own.</p>
     <p>Ready to try it? Start with the <xref ref="ch-ready" text="title"/>. To help write a lesson, see the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>.</p>
   </section>
 </chapter>

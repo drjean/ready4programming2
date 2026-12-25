@@ -5,7 +5,7 @@
 
   <section xml:id="methods-cpp" label="methods-cpp">
     <title>Warm-up with score functions</title>
-    <p>When a program has several jobs, I give each one a name. In C++, one function can check a score while another finds the mean. The parameter names the input in the function's definition, and the argument is the value we pass when we call it.</p>
+    <p>When a program has several jobs, I give each one a name. In C++, one function can check a score while another finds the mean. A parameter is a variable in the function's definition. An argument is what we pass to the function when we call it.</p>
     <program language="cpp"><![CDATA[
       #include <iostream>
       double mean(int a, int b);
@@ -23,11 +23,11 @@
       <choices>
         <choice>
           <statement><p><c>double mean(int a, int b);</c></p></statement>
-          <feedback><p>This first line is a plan called a prototype. It tells C++ what to expect.</p></feedback>
+          <feedback><p>This is a function prototype. It tells the compiler the function's name, the types of its inputs, and the type of value it returns.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p><c>mean(80, 91)</c></p></statement>
-          <feedback><p>The call sends 80 to a and 91 to b.</p></feedback>
+          <feedback><p>The call passes 80 to <c>a</c> and 91 to <c>b</c>.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>return (a + b) / 2.0;</c></p></statement>
@@ -50,19 +50,19 @@
 
     <exercise xml:id="methods-copy" label="methods-copy">
       <title>Trace the copy</title>
-      <statement><p>What does the last line print?</p></statement>
+      <statement><p>What does <c>main</c> print after it calls <c>addPoint</c>?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p>69</p></statement>
-          <feedback><p>The copy went up. The value in main stayed the same.</p></feedback>
+          <feedback><p>The copy went up by one. The value in <c>main</c> stayed the same.</p></feedback>
         </choice>
         <choice>
           <statement><p>70</p></statement>
-          <feedback><p>That would work with an int reference in C++.</p></feedback>
+          <feedback><p>You'd get 70 if you passed the score by reference.</p></feedback>
         </choice>
         <choice>
           <statement><p>0</p></statement>
-          <feedback><p>The call leaves mark alone.</p></feedback>
+          <feedback><p>The call leaves <c>mark</c> unchanged.</p></feedback>
         </choice>
       </choices>
     </exercise>
@@ -70,7 +70,7 @@
 
   <section xml:id="methods-java" label="methods-java">
     <title>Return a value in Java</title>
-    <p>Let's move that named job into Java. A method lives inside a class, and a <c>static</c> method belongs to the class itself. In this example, <c>main</c> can call the method directly because both are in the same class. You can define the method below <c>main</c> without a separate prototype.</p>
+    <p>Let's write <c>addPoint</c> in Java. A <c>static</c> method belongs to the class itself. Here, <c>main</c> can call <c>addPoint</c> directly because it's a <c>static</c> method in the same class. You can define the method below <c>main</c> without a separate prototype.</p>
     <program language="java"><![CDATA[
       public class Points {
           public static void main(String[] args) {
@@ -87,27 +87,27 @@
 
     <exercise xml:id="methods-scope" label="methods-scope">
       <title>Follow the result</title>
-      <statement><p>Why can Java show 70 here?</p></statement>
+      <statement><p>Why does this Java program print 70?</p></statement>
       <choices>
         <choice>
-          <statement><p>A method can change any name in main.</p></statement>
+          <statement><p>A method can change any local variable in <c>main</c>.</p></statement>
           <feedback><p>The method gets a copy of the number.</p></feedback>
         </choice>
         <choice>
-          <statement><p>The name score is shared with main.</p></statement>
-          <feedback><p>The name score lives only in addPoint.</p></feedback>
+          <statement><p>Both methods share the variable <c>score</c>.</p></statement>
+          <feedback><p>The parameter <c>score</c> is local to <c>addPoint</c>.</p></feedback>
         </choice>
         <choice correct="yes">
-          <statement><p>The caller saves the result back in mark.</p></statement>
-          <feedback><p>The method sends back 70. The line with = keeps it.</p></feedback>
+          <statement><p>The caller stores the result in <c>mark</c>.</p></statement>
+          <feedback><p>The method returns 70. The assignment saves that value in <c>mark</c>.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>Before writing a method, decide what the caller needs back. Use <c>void</c> when the method has no value to return, and use <c>boolean</c> when the caller needs a yes or no answer.</p>
+    <p>Before writing a method, decide what the caller needs back. Use <c>void</c> when the method has no value to return, and use <c>boolean</c> when the caller needs a yes-or-no answer.</p>
 
     <exercise xml:id="methods-valid" label="methods-valid" language="java" indentation="show">
-      <title>Make a score check</title>
-      <statement><p>Build a Java method. First reject scores below 0. Then check the top limit.</p></statement>
+      <title>Check a score</title>
+      <statement><p>Build a Java method. First reject scores below 0. Then check the upper limit.</p></statement>
       <blocks randomize="yes">
         <block order="3"><cline>static boolean valid(int s) {</cline></block>
         <block order="4"><cline>    if (s &lt; 0) return false;</cline></block>
@@ -119,14 +119,14 @@
 
   <section xml:id="methods-report" label="methods-report">
     <title>Build a score report</title>
-    <p>Now put the pieces together. We'll check two scores, find their mean, and print a report. Give each step its own Java method, just as you could use separate functions in C++. When the calculation returns the mean, the caller can print it, test it, or use it in another calculation.</p>
+    <p>Now put the pieces together. We'll check two scores, find their mean, and print a report. Give each step its own Java method, just as you could use separate functions in C++. When the method returns the mean, the caller can print it, test it, or use it in another calculation.</p>
 
     <exercise xml:id="methods-scores" label="methods-scores">
       <title>Coding studio</title>
-      <statement><p>Fix the range check and the mean. A score can be 0 through 100. Call the report with 80 and 91, then 80 and 105. Look for 85.50 and Bad score.</p></statement>
+      <statement><p>Fix the range check and the way the program finds the mean. Scores from 0 through 100 are valid. Run <c>report</c> with the two pairs of scores in <c>main</c>. Look for <c>Sam Lee 85.50</c> and then <c>Bad score</c>.</p></statement>
       <program xml:id="methods-scores-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // Firstname Lastname
+          // First name and last name
           public class Scores {
               public static boolean valid(int s) {
                   return s >= 0; // Check the top end too.
@@ -190,9 +190,9 @@
     </exercise>
 
     <exercise xml:id="methods-toolbox" label="methods-toolbox">
-      <title>Try the function toolbox</title>
-      <statement><p>In C++, write two functions named larger. Let one take two whole numbers and one take two decimals. Make the same pair in Java. Call both.</p></statement>
-      <hint><p>Using one name with two input lists is called overloading. Try larger(4, 9) and larger(4.5, 4.2).</p></hint>
+      <title>Try overloading</title>
+      <statement><p>In C++, write two functions named <c>larger</c>. Have one take two <c>int</c> values and the other take two <c>double</c> values. Each should return the larger value. Write the same two methods in Java and call both.</p></statement>
+      <hint><p>Using the same name with different parameter lists is called overloading. Try <c>larger(4, 9)</c> and <c>larger(4.5, 4.2)</c>.</p></hint>
     </exercise>
 
     <exercise xml:id="methods-exit" label="methods-exit">
@@ -201,15 +201,15 @@
       <choices>
         <choice>
           <statement><p><c>void show(double avg)</c></p></statement>
-          <feedback><p>A void method sends no value back.</p></feedback>
+          <feedback><p>A <c>void</c> method returns no value.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p><c>double mean(int a, int b)</c></p></statement>
-          <feedback><p>A double can keep the half point and go back to the caller.</p></feedback>
+          <feedback><p>The method returns a <c>double</c>, so the caller can save an average like 85.5.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>boolean valid(int s)</c></p></statement>
-          <feedback><p>This answers a yes or no question.</p></feedback>
+          <feedback><p>This answers a yes-or-no question.</p></feedback>
         </choice>
       </choices>
     </exercise>

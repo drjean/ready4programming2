@@ -20,7 +20,7 @@ window.bridgeChecks = {
       "id": "math",
       "title": "Math and money",
       "lesson": "basics-math",
-      "skill": "Keep decimals and split a bill.",
+      "skill": "Split a bill without losing the cents.",
       "finalTitle": "Math and money"
     },
     {
@@ -49,7 +49,7 @@ window.bridgeChecks = {
       "id": "for",
       "title": "For loops, totals, and counters",
       "lesson": "loops-steps",
-      "skill": "Track what each turn adds.",
+      "skill": "Track what the loop adds to the total each time it runs.",
       "finalTitle": "For loops, totals, and counters"
     },
     {
@@ -63,7 +63,7 @@ window.bridgeChecks = {
       "id": "calls",
       "title": "Functions and return values",
       "lesson": "methods-cpp",
-      "skill": "Follow inputs into a call and bring a result back.",
+      "skill": "Trace the arguments in a call and find the return value.",
       "finalTitle": "Methods and return values",
       "finalLesson": "methods-java"
     },
@@ -108,7 +108,7 @@ window.bridgeChecks = {
       "id": "read",
       "title": "Reading text files",
       "lesson": "files-cpp",
-      "skill": "Check a read and handle an empty file.",
+      "skill": "Check whether the program read a score and handle an empty file.",
       "finalTitle": "Reading text files",
       "finalLesson": "files-java"
     },
@@ -124,7 +124,7 @@ window.bridgeChecks = {
       "id": "objects",
       "title": "Keeping names and scores together",
       "lesson": "classes-cpp",
-      "skill": "Connect a name with its own score.",
+      "skill": "Match each student's name with the right score.",
       "finalTitle": "Fields and constructors",
       "finalLesson": "classes-object"
     },
@@ -389,7 +389,7 @@ window.bridgeChecks = {
         "1",
         "rows"
       ],
-      "clue": "Use the seat count in the inner loop. Rows and seats need not match.",
+      "clue": "Use the number of seats per row in the inner loop. It can differ from the number of rows.",
       "inputs": [
         "3 4",
         "1 2",
@@ -424,7 +424,7 @@ window.bridgeChecks = {
         "a < b",
         "a > b"
       ],
-      "clue": "The left side of the question mark must be true when a wins.",
+      "clue": "The condition before the question mark must be true when a is larger than b.",
       "inputs": [
         "7 3",
         "2 6",
@@ -599,7 +599,7 @@ window.bridgeChecks = {
         "<",
         "=="
       ],
-      "clue": "Keep the index of the smaller value seen so far.",
+      "clue": "Keep the index of the smallest value you've seen so far.",
       "inputs": [
         "7 3 9",
         "2 4 5",
@@ -634,7 +634,7 @@ window.bridgeChecks = {
         "1",
         "0"
       ],
-      "clue": "Each good read gives you a score. Add the score, not a count.",
+      "clue": "Each time you read a score, add its value to the running total.",
       "inputs": [
         "5 0 7",
         "3",
@@ -704,7 +704,7 @@ window.bridgeChecks = {
         "scores[0]",
         "scores[1]"
       ],
-      "clue": "Keep the value that came in for this record.",
+      "clue": "Keep the score you read for this student.",
       "inputs": [
         "61 80",
         "0 6",
@@ -739,7 +739,7 @@ window.bridgeChecks = {
         "!=",
         "&&"
       ],
-      "clue": "A score must pass both rules. Check the two ends too.",
+      "clue": "Check that the score is at least 0 and at most 100. Try both limits.",
       "inputs": [
         "-2",
         "0",
@@ -1019,7 +1019,7 @@ window.bridgeChecks = {
         "rows",
         "1"
       ],
-      "clue": "Use the seat count in the inner loop. Rows and seats need not match.",
+      "clue": "Use the number of seats per row in the inner loop. It can differ from the number of rows.",
       "inputs": [
         "2 5",
         "3 0",
@@ -1054,7 +1054,7 @@ window.bridgeChecks = {
         "a > b",
         "a == b"
       ],
-      "clue": "The left side of the question mark must be true when a wins.",
+      "clue": "The condition before the question mark must be true when a is larger than b.",
       "inputs": [
         "9 1",
         "8 8",
@@ -1229,7 +1229,7 @@ window.bridgeChecks = {
         "==",
         ">"
       ],
-      "clue": "Keep the index of the smaller value seen so far.",
+      "clue": "Keep the index of the smallest value you've seen so far.",
       "inputs": [
         "8 2 4",
         "7 3 1",
@@ -1264,7 +1264,7 @@ window.bridgeChecks = {
         "1",
         "0"
       ],
-      "clue": "Each good read gives you a score. Add the score, not a count.",
+      "clue": "Each time you read a score, add its value to the running total.",
       "inputs": [
         "12 4",
         "0",
@@ -1334,7 +1334,7 @@ window.bridgeChecks = {
         "0",
         "n + 1"
       ],
-      "clue": "Keep the value that came in for this record.",
+      "clue": "Keep the score you read for this student.",
       "inputs": [
         "88",
         "0",
@@ -1369,7 +1369,7 @@ window.bridgeChecks = {
         "||",
         "!="
       ],
-      "clue": "A score must pass both rules. Check the two ends too.",
+      "clue": "Check that the score is at least 0 and at most 100. Try both limits.",
       "inputs": [
         "-1",
         "100",

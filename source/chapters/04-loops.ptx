@@ -16,8 +16,8 @@
     ]]></program>
 
     <exercise xml:id="loops-last" label="loops-last">
-      <title>Find the last turn</title>
-      <statement><p>What is the value of <c>n</c> when the code prints Launch?</p></statement>
+      <title>When does the loop stop?</title>
+      <statement><p>What is the value of <c>n</c> when the code prints <c>Launch!</c>?</p></statement>
       <choices>
         <choice>
           <statement><p>0</p></statement>
@@ -25,15 +25,15 @@
         </choice>
         <choice correct="yes">
           <statement><p>−1</p></statement>
-          <feedback><p>After zero prints, the code takes away one. The test now fails.</p></feedback>
+          <feedback><p>After the program prints 0, it subtracts 1 from <c>n</c>. The test now fails.</p></feedback>
         </choice>
         <choice>
           <statement><p>2</p></statement>
-          <feedback><p>That is the start. Trace all three turns.</p></feedback>
+          <feedback><p>That's the starting value. Trace all three passes through the loop.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>The same trace works for Java. A <c>while</c> loop checks its condition before the body runs, while a <c>do</c> loop runs the body once before checking. If you're asking someone to enter a value, that first pass gives them a chance to try.</p>
+    <p>The same trace works for Java. A <c>while</c> loop checks its condition before the loop body runs. A <c>do</c>-<c>while</c> loop runs the body once before it checks the condition. If you're asking someone to enter a value, that first pass gives them a chance to try.</p>
     <program language="java"><![CDATA[
       java.util.Scanner in = new java.util.Scanner("8 0 4");
       int rating;
@@ -49,7 +49,7 @@
       <choices>
         <choice>
           <statement><p>8</p></statement>
-          <feedback><p>That is above 5. The loop asks again.</p></feedback>
+          <feedback><p>That is above 5. The loop reads another rating.</p></feedback>
         </choice>
         <choice>
           <statement><p>0</p></statement>
@@ -64,7 +64,7 @@
 
     <exercise xml:id="loops-launch" label="loops-launch" language="java" indentation="show">
       <title>Count down in Java</title>
-      <statement><p>Make the code print 2, 1, and 0 on separate lines. Print Launch! only once.</p></statement>
+      <statement><p>Make the code print 2, 1, and 0 on separate lines. Print <c>Launch!</c> only once.</p></statement>
       <blocks randomize="yes">
         <block order="3"><cline>int n = 2;</cline></block>
         <block order="4"><cline>while (n &gt;= 0) {</cline></block>
@@ -78,7 +78,7 @@
 
   <section xml:id="loops-steps" label="loops-steps">
     <title>Count days and add steps</title>
-    <p>We can use a loop to keep track of more than one thing. In this C++ example, a counter records how many days we've read and a running total adds up their values. The input <c>-1</c> tells the loop that there are no more days to read.</p>
+    <p>We can use a loop to keep track of more than one thing. In this C++ example, we count the days and keep a running total of the steps. We use <c>-1</c> as a stop value. It tells the loop we've entered all the step counts.</p>
     <program language="cpp"><![CDATA[
       int steps, days = 0, total = 0;
       while (std::cin >> steps && steps != -1) {
@@ -88,12 +88,12 @@
     ]]></program>
 
     <exercise xml:id="loops-stop" label="loops-stop">
-      <title>Trace the stop mark</title>
-      <statement><p>The input is <c>3000 0 6000 -1</c>. What are the final values?</p></statement>
+      <title>Trace the stop value</title>
+      <statement><p>The input is <c>3000 0 6000 -1</c>. How many days and steps does the loop count?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p>3 days and 9000 steps</p></statement>
-          <feedback><p>Zero is a real day. The stop mark is left out.</p></feedback>
+          <feedback><p>A day with zero steps still counts. The loop stops at <c>-1</c>.</p></feedback>
         </choice>
         <choice>
           <statement><p>4 days and 8999 steps</p></statement>
@@ -105,7 +105,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>When we know how many days to visit, a <c>for</c> loop makes the start, condition, and update easy to find in one line. In this Java example, <c>continue</c> skips the rest of the current iteration. To leave the loop altogether, we would use <c>break</c>.</p>
+    <p>When we know how many days to track, a <c>for</c> loop makes the start, condition, and update easy to find in one line. In this Java example, <c>continue</c> skips the rest of the current iteration. To leave the loop altogether, we would use <c>break</c>.</p>
     <program language="java"><![CDATA[
       int logged = 0;
       for (int day = 1; day <= 7; day++) {
@@ -121,7 +121,7 @@
       <choices>
         <choice>
           <statement><p>6</p></statement>
-          <feedback><p>That was the count when only one day was skipped.</p></feedback>
+          <feedback><p>That's the count with <c>continue</c>. What changes when the loop stops on day 4?</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>3</p></statement>
@@ -136,8 +136,8 @@
 
     <exercise xml:id="loops-week" label="loops-week">
       <title>Build a weekly report</title>
-      <statement><p>Read seven step counts in Java. Show the total, the mean, and the count of days with at least 10,000 steps. Try six days at 10,000 and one at zero.</p></statement>
-      <hint><p>Use a Scanner with seven numbers. Divide the total by 7.0. Look for 60,000 steps, a mean of 8571.43, and six days at the goal.</p></hint>
+      <statement><p>Read seven step counts in Java. Show the total, the daily average, and the number of days with at least 10,000 steps. Try six days at 10,000 and one at zero.</p></statement>
+      <hint><p>Use a <c>Scanner</c> to read seven numbers. Divide the total by 7.0. Look for 60,000 steps, an average of 8,571.43 steps per day, and six days at the goal.</p></hint>
     </exercise>
   </section>
 
@@ -177,7 +177,7 @@
       <statement><p>Fix the inner loop so it prints every seat. Add one to the count for each seat. For three rows of four, the count should be 12.</p></statement>
       <program xml:id="loops-seats-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // Firstname Lastname
+          // First name and last name
           public class Theater {
               public static int show(int rows, int seats) {
                   int count = 0;
@@ -228,7 +228,7 @@
 
     <exercise xml:id="loops-exit" label="loops-exit">
       <title>Exit ticket</title>
-      <statement><p>In the 3 by 4 room, skip R2S3 before you print or count it. Which rule leaves 11 seats?</p></statement>
+      <statement><p>The room has three rows of four seats. Skip R2S3 before you print or count it. Which rule leaves 11 seats?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p><c>if (r == 2 &amp;&amp; s == 3) continue;</c></p></statement>
@@ -236,7 +236,7 @@
         </choice>
         <choice>
           <statement><p><c>if (r == 2 || s == 3) continue;</c></p></statement>
-          <feedback><p>This skips the whole second row and every third seat.</p></feedback>
+          <feedback><p>This skips all of row 2 and seat 3 in every other row.</p></feedback>
         </choice>
         <choice>
           <statement><p><c>if (r == 2 &amp;&amp; s == 3) break;</c></p></statement>

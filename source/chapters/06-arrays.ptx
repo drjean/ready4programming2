@@ -16,12 +16,12 @@
     ]]></program>
 
     <exercise xml:id="arrays-high" label="arrays-high">
-      <title>Trace the high</title>
+      <title>Track the highest temperature</title>
       <statement><p>What is in <c>high</c> just after the loop checks index 2?</p></statement>
       <choices>
         <choice>
           <statement><p>69</p></statement>
-          <feedback><p>That is the value just read. It is lower than the best so far.</p></feedback>
+          <feedback><p>That's the temperature at index 2. It's lower than the highest one so far.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>75</p></statement>
@@ -37,14 +37,14 @@
 
     <exercise xml:id="arrays-cold" label="arrays-cold">
       <title>Try three cold days</title>
-      <statement><p>Trace the same plan with −8, −3, and −5. Change the loop bound to 3. Try it once with high set to zero and once with the first value.</p></statement>
-      <hint><p>Zero would win even though no day reached zero. The right high is −3.</p></hint>
+      <statement><p>Trace the loop with −8, −3, and −5. Change the loop bound to 3. Try it once with <c>high</c> set to zero and once with <c>high</c> set to the first temperature.</p></statement>
+      <hint><p>If you start at zero, the program reports zero even though all three days were colder. The highest temperature was −3.</p></hint>
     </exercise>
   </section>
 
   <section xml:id="arrays-java" label="arrays-java">
     <title>Walk through an array in Java</title>
-    <p>Now write the same temperature check in Java, with the brackets next to the type. The array tells you its size through <c>.length</c>, so you don't have to put the number of days in the loop. Java reports an error if you ask for an index outside the array.</p>
+    <p>Now let's use Java to find the average temperature for the same week. Notice the brackets next to <c>int</c>. The array tells you its size through <c>.length</c>, so you don't have to put the number of days in the loop. Java reports an error if you ask for an index outside the array.</p>
     <program language="java"><![CDATA[
       int[] temp = {72, 75, 69, 74, 78, 80, 71};
       int sum = 0;
@@ -56,7 +56,7 @@
 
     <exercise xml:id="arrays-bounds" label="arrays-bounds">
       <title>Find the end</title>
-      <statement><p>Which line picks the last day for any week with at least one value?</p></statement>
+      <statement><p>Which expression gives you the last temperature in any nonempty array named <c>temp</c>?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p><c>temp[temp.length - 1]</c></p></statement>
@@ -88,10 +88,10 @@
 
     <exercise xml:id="arrays-goal" label="arrays-goal">
       <title>Coding studio</title>
-      <statement><p>Count days with 10,000 steps or more. Fix both the loop bound and the goal check. The five sample days should give three good days.</p></statement>
+      <statement><p>Count days with 10,000 steps or more. Fix both the loop bound and the goal check. Three of the five days in the example should meet the goal.</p></statement>
       <program xml:id="arrays-goal-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // Firstname Lastname
+          // First name and last name
           public class Steps {
               public static int goodDays(int[] steps) {
                   int count = 0;
@@ -140,7 +140,7 @@
 
   <section xml:id="arrays-more" label="arrays-more">
     <title>Find a seat or a locker</title>
-    <p>A theater layout gives us a reason to use two indexes at once. In the C++ grid, the first index picks a row and the second picks a seat. A 1 means the seat is available and a 0 means it's taken. Start both indexes at zero and trace row 1, seat 2.</p>
+    <p>A theater layout gives us a reason to use two indexes at once. In the C++ grid, the first index picks a row and the second picks a seat. A 1 means the seat is available and a 0 means it's taken. Both indexes start at zero. Trace <c>seats[1][2]</c>.</p>
     <program language="cpp"><![CDATA[
       int seats[3][4] = {{1, 1, 0, 1},
                          {1, 0, 1, 1},
@@ -158,11 +158,11 @@
         </choice>
         <choice correct="yes">
           <statement><p>1</p></statement>
-          <feedback><p>Pick the second row, then its third spot.</p></feedback>
+          <feedback><p>Find the third seat in the second row.</p></feedback>
         </choice>
         <choice>
           <statement><p>2</p></statement>
-          <feedback><p>The last index tells you where to look.</p></feedback>
+          <feedback><p>The second index tells you which seat to check. What's stored there?</p></feedback>
         </choice>
       </choices>
     </exercise>
@@ -178,8 +178,8 @@
 
     <exercise xml:id="arrays-map" label="arrays-map">
       <title>Change the map</title>
-      <statement><p>Predict the count. Close the first seat and run the code again. How much did the count fall?</p></statement>
-      <hint><p>Each row starts with three open seats. Change just seats[0][0].</p></hint>
+      <statement><p>Predict the number of open seats. Mark the first seat as taken and run the code again. How did the count change?</p></statement>
+      <hint><p>Each row starts with three open seats. Change just <c>seats[0][0]</c>.</p></hint>
     </exercise>
     <p>Once you can visit the values in an array, you can look for a specific one. A linear search can go through the values one at a time. A binary search can rule out about half of the remaining values at each step, as long as the array is sorted. Both approaches work in C++ and Java.</p>
     <program language="cpp"><![CDATA[
@@ -193,7 +193,7 @@
     <exercise xml:id="arrays-search" label="arrays-search">
       <title>Search for a product</title>
       <statement><p>Trace the C++ loop. Then write the same loop in Java with <c>int[] codes</c> and <c>codes.length</c>. Search for 340 and for 80.</p></statement>
-      <hint><p>You should get index 2 and then −1. The list is out of order, so scan each spot.</p></hint>
+      <hint><p>You should get index 2 and then −1. The array is unsorted, so check one value at a time.</p></hint>
     </exercise>
     <p>What if you need to sort the values first? One approach is to find the smallest remaining value and swap it into the next position. Repeat until the array is in order. This is selection sort, and the same sequence of swaps works in Java.</p>
     <program language="cpp"><![CDATA[
@@ -217,11 +217,11 @@
         </choice>
         <choice correct="yes">
           <statement><p>95, 210, 340, 120</p></statement>
-          <feedback><p>The least value trades spots with 210.</p></feedback>
+          <feedback><p>The smallest value, 95, swaps places with 210.</p></feedback>
         </choice>
         <choice>
           <statement><p>95, 95, 340, 120</p></statement>
-          <feedback><p>The saved value goes back into the old spot.</p></feedback>
+          <feedback><p>The program puts the saved value, 210, where 95 used to be.</p></feedback>
         </choice>
       </choices>
     </exercise>
@@ -239,9 +239,9 @@
     ]]></program>
 
     <exercise xml:id="arrays-sort" label="arrays-sort">
-      <title>Run a relay</title>
-      <statement><p>Use a new row on paper for each pass. Write the Java list when start is 0, 1, then 2. Ask a partner to check one row or trace it a second time.</p></statement>
-      <hint><p>The first two spots should hold 95 and 120 after the second pass.</p></hint>
+      <title>Trace each pass of selection sort</title>
+      <statement><p>Use a new row on paper for each pass. Write down the values in <c>sales</c> after each pass, when <c>start</c> is 0, then 1, then 2. Ask a partner to check one row or trace it a second time.</p></statement>
+      <hint><p>After the second pass, the first two values should be 95 and 120.</p></hint>
     </exercise>
     <p>Now that the values are sorted, let's try a binary search on a list of locker numbers. Keep track of the first and last indexes you still need to consider. Use integer arithmetic to find the middle index, then decide which part of the list could still contain the target.</p>
     <program language="java"><![CDATA[
@@ -253,10 +253,10 @@
 
     <exercise xml:id="arrays-exit" label="arrays-exit">
       <title>Exit ticket</title>
-      <statement><p>The first middle value is 140. You need locker 168. Why can you drop all spots up to and including 140?</p></statement>
+      <statement><p>The first middle value is 140. You need locker 168. Why can you skip all the locker numbers up to and including 140?</p></statement>
       <choices>
         <choice>
-          <statement><p>All arrays come in order.</p></statement>
+          <statement><p>All arrays are sorted.</p></statement>
           <feedback><p>An array can hold values in any order.</p></feedback>
         </choice>
         <choice>

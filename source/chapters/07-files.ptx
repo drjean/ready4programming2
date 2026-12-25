@@ -5,7 +5,7 @@
 
   <section xml:id="files-cpp" label="files-cpp">
     <title>Warm-up with a score file</title>
-    <p>Until now, most of our examples have kept their data only while the program runs. A file lets us save data and use it the next time the program starts. For this example, create a plain text file called <c>scores.txt</c> in your working directory and put 85, 92, and 76 on separate lines without commas.</p>
+    <p>Until now, most of our examples have kept their data only while the program runs. A file lets us save data and use it the next time the program starts. For this example, create a plain-text file called <c>scores.txt</c> in your working directory and put 85, 92, and 76 on separate lines without commas.</p>
     <program language="cpp"><![CDATA[
       #include <fstream>
       #include <iostream>
@@ -25,29 +25,29 @@
     ]]></program>
 
     <exercise xml:id="files-read" label="files-read">
-      <title>Follow the read</title>
+      <title>Trace the file loop</title>
       <statement><p>What will you see with the three scores?</p></statement>
       <choices>
         <choice>
           <statement><p>4 329</p></statement>
-          <feedback><p>The last score counts once. A failed read skips the body.</p></feedback>
+          <feedback><p>The last score counts once. The loop ends when the program can't read another score.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>3 253</p></statement>
-          <feedback><p>All three reads worked. The next one failed.</p></feedback>
+          <feedback><p>The program read all three scores. They add up to 253.</p></feedback>
         </choice>
         <choice>
           <statement><p>2 177</p></statement>
-          <feedback><p>The last read works even if there is no new line at the end.</p></feedback>
+          <feedback><p>The program reads 76 even if the file ends without a newline.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>The important part of that loop is the read in its condition. If a read fails, the body doesn't use the previous score again. A check like <c>!in.eof()</c> can let the body run even after a read fails.</p>
+    <p>Notice where I put <c>in &gt;&gt; score</c>. The loop body runs only when the program reads a score. If you check <c>!in.eof()</c> first and read the score inside the loop, you might count the last score twice.</p>
 
     <exercise xml:id="files-empty" label="files-empty">
       <title>Try an empty file</title>
       <statement><p>Point the code at a new, empty file. Trace the count and total. Then try a file name that does not exist.</p></statement>
-      <hint><p>An open file with no scores gives two zeros. A missing file takes the error path.</p></hint>
+      <hint><p>For an empty file, the program prints <c>0 0</c>. For a missing file, it prints <c>Check the file</c>.</p></hint>
     </exercise>
   </section>
 
@@ -78,11 +78,11 @@
 
     <exercise xml:id="files-token" label="files-token">
       <title>Check a bad line</title>
-      <statement><p>The file holds 85, the word skip, then 76 on three lines. How many scores will this loop read?</p></statement>
+      <statement><p>The file contains <c>85</c>, the word <c>skip</c>, and <c>76</c>, each on its own line. How many scores will this loop read?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p>1</p></statement>
-          <feedback><p>It stops when the next bit of text is not an int.</p></feedback>
+          <feedback><p>The loop stops at <c>skip</c> because the scanner expects an integer.</p></feedback>
         </choice>
         <choice>
           <statement><p>2</p></statement>
@@ -104,13 +104,13 @@
     <exercise xml:id="files-protect" label="files-protect">
       <title>Protect your data</title>
       <statement><p>What could go wrong if you used scores.txt for both the input and the report?</p></statement>
-      <hint><p>The write could wipe out the scores you still need.</p></hint>
+      <hint><p>Opening the file for writing could erase the scores you still need.</p></hint>
     </exercise>
     <p>In Java, use a <c>PrintWriter</c> to write the report. Try-with-resources closes the writer once you're done. If you put this code in a method and declare <c>throws java.io.IOException</c> after its parameter list, a file error can pass back to the caller.</p>
 
     <exercise xml:id="files-write" label="files-write" language="java" indentation="show">
       <title>Write a Java report</title>
-      <statement><p>Count is set. Build the block that writes one line. Pick the file name first.</p></statement>
+      <statement><p>Assume <c>count</c> already holds the number of scores. Choose the file name first, then write one line to the report.</p></statement>
       <blocks randomize="yes">
         <block order="3"><cline>String path = "report.txt";</cline></block>
         <block order="4"><cline>try (java.io.PrintWriter out = new java.io.PrintWriter(path)) {</cline></block>
@@ -126,10 +126,10 @@
 
     <exercise xml:id="files-mean" label="files-mean">
       <title>Coding studio</title>
-      <statement><p>Add each score to the sum and update the count. Guard against an empty file. Give the mean as text. For 85 and 92, return 88.5.</p></statement>
+      <statement><p>Add each score to the sum and update the count. Check for an empty file. Return the mean as text. For 85 and 92, return 88.5.</p></statement>
       <program xml:id="files-mean-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // Firstname Lastname
+          // First name and last name
           import java.util.Scanner;
           public class FileStats {
               public static String average(Scanner in) {
@@ -181,19 +181,19 @@
 
     <exercise xml:id="files-full" label="files-full">
       <title>Use a real file</title>
-      <statement><p>Use the file code above to call <c>FileStats.average(in)</c> with a real file. Try ten scores from 10 to 100 in steps of 10. Then add the high and low to your report. Write it to a new file.</p></statement>
-      <hint><p>Replace the read loop in ReadScores with the call. For the extra work, track the first score before you compare. Expect a mean of 55, a high of 100, and a low of 10.</p></hint>
+      <statement><p>Use the file code above to call <c>FileStats.average(in)</c> with a real file. Try ten scores from 10 to 100 in steps of 10. Then add the highest and lowest scores to your report. Write it to a new file.</p></statement>
+      <hint><p>In <c>ReadScores</c>, replace the counting loop and its output with a call to <c>FileStats.average(in)</c>. To track the high and low, start both at the first score you read inside <c>average</c>. Expect a mean of 55, a high of 100, and a low of 10.</p></hint>
     </exercise>
 
     <exercise xml:id="files-expenses" label="files-expenses">
       <title>Try the weekly expense lab</title>
-      <statement><p>Write seven costs to a new file. Use 30 for six days and 65.75 for one day. Close the file and read it back. Print the sum and the mean to two places.</p></statement>
-      <hint><p>Use nextDouble() for costs. Look for $245.75 and $35.11.</p></hint>
+      <statement><p>Write seven costs to a new file. Use 30 for six days and 65.75 for one day. Close the file and read it back. Print the sum and the mean to two decimal places.</p></statement>
+      <hint><p>Use <c>nextDouble()</c> to read the costs. Look for $245.75 and $35.11.</p></hint>
     </exercise>
 
     <exercise xml:id="files-exit" label="files-exit">
       <title>Exit ticket</title>
-      <statement><p>The file has one full name on each line. Which Java pair keeps the spaces in each name?</p></statement>
+      <statement><p>The file has one full name on each line. Which pair of Java methods keeps the spaces in each name?</p></statement>
       <choices>
         <choice>
           <statement><p><c>hasNextInt()</c> and <c>nextInt()</c></p></statement>
@@ -205,7 +205,7 @@
         </choice>
         <choice>
           <statement><p><c>hasNext()</c> and <c>next()</c></p></statement>
-          <feedback><p>A word read stops at a space.</p></feedback>
+          <feedback><p><c>next()</c> reads one word at a time. It stops at a space.</p></feedback>
         </choice>
       </choices>
     </exercise>
