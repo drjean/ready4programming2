@@ -71,12 +71,13 @@
         </choice>
       </choices>
     </exercise>
-    <p>Ready to check your prediction? Try the two programs one at a time.</p>
-    <ol>
-      <li><p>Open <url href="https://www.onlinegdb.com/">OnlineGDB</url> in another tab. Choose <q>Java</q> from the <q>Language</q> menu. You should see <c>Main.java</c>.</p></li>
-      <li><p>Copy the whole Java program on the left. Select all the sample code in the editor, paste over it, and click <q>Run</q>. Look below the editor for your answer.</p></li>
-      <li><p>Choose <q>C++ 17</q> for the program on the right. Replace the sample code with the C++ program and run it. Change 69 to 99 in each program and try again.</p></li>
-    </ol>
+    <p>Ready to check your prediction? Try the two programs one at a time.
+      <ol>
+        <li><p>Open <url href="https://www.onlinegdb.com/">OnlineGDB</url> in another tab. Choose <q>Java</q> from the <q>Language</q> menu. You should see <c>Main.java</c>.</p></li>
+        <li><p>Copy the whole Java program on the left. Select all the sample code in the editor, paste over it, and click <q>Run</q>. Look below the editor for your answer.</p></li>
+        <li><p>Choose <q>C++ 17</q> for the program on the right. Replace the sample code with the C++ program and run it. Change 69 to 99 in each program and try again.</p></li>
+      </ol>
+    </p>
     <p>Both programs start in <c>main</c>. In Java, <c>System.out.println</c> prints the value in parentheses and moves to the next line, just as <c>cout</c> followed by <c>endl</c> does here.</p>
   </section>
 
