@@ -8,14 +8,20 @@ This open-source book is distributed under the [MIT License](LICENSE). You can u
 
 Anyone can help make programming easier to teach and learn for today's students. See the [contribution guide](CONTRIBUTING.md) to suggest clearer explanations, better examples, or stronger exercises.
 
+## Run the examples
+
+Open [OnlineGDB](https://www.onlinegdb.com/), choose Java or C++ 17, and replace the starter text with one complete program. Choose **Text** under **Standard Input** for keyboard examples. The Files chapter shows how to add a text file. Programs marked FIX or TODO contain deliberate mistakes.
+
 ## Preview the book
 
-Open this repo in a GitHub Codespace or in VS Code. Use the PreTeXt Tools extension. Open [the main file](source/main.ptx) and run **PreTeXt: View Live Preview** from the command palette. For a full web build, run these two commands in the project folder.
+Open this repository in VS Code or a GitHub Codespace. Open [the main file](source/main.ptx) and use the terminal in the project folder to build the **web** target. The CLI build includes the [book stylesheet](xsl/book-html.xsl), which puts Acknowledgments at the top of the contents and pairs the interactive Java exercises with C++.
 
 ```sh
 pretext build web
 pretext view web
 ```
+
+To view the result in VS Code, choose **Simple Browser: Show** and paste the preview URL from the terminal.
 
 For a new local setup, first make a Python virtual environment and run `python -m pip install -r requirements.txt` in it.
 
@@ -23,7 +29,7 @@ For a new local setup, first make a Python virtual environment and run `python -
 
 Start with the C++ readiness check. Use your report to see where you missed the most tasks, then spend extra time on those lessons and retry the tasks you missed. Take the final Java check after you've practiced the same skills in Java.
 
-Each check has 18 topics with five tasks each. Predict the output, fill in a blank, spot a bug, put code in order, and fix a program. Each correct answer earns one practice point. The chart uses your latest checked answer and lists skipped tasks separately. You can also mark each reading complete for a reading point.
+Each check has 16 topics with five tasks each. Predict the output, fill in a blank, spot a bug, put code in order, and fix a program. Each correct answer earns one practice point. The chart uses your latest checked answer and lists skipped tasks separately. You can also mark each reading complete for a reading point.
 
 Use the full web build for the points and review plan. Keep using the same browser and site. The two charts are stored separately in that browser. Use **Clear this practice chart** on a shared computer when you finish. This does not erase answers or grades on a Runestone server.
 
@@ -43,16 +49,17 @@ Run `pretext build runestone` to build the server edition. The PreTeXt guide des
 | [05-functions-and-methods.ptx](source/chapters/05-functions-and-methods.ptx) | Student 4 | Write a method to find the mean. Scores of 80 and 91 give 85.50. |
 | [06-arrays.ptx](source/chapters/06-arrays.ptx) | Student 5 | Visit each spot in an array. Count two good days in 10,000, 9,999, and 10,000 steps. |
 | [07-files.ptx](source/chapters/07-files.ptx) | Student 6 | Read scores and handle an empty file. Print No scores if the file is empty. |
-| [08-first-java-classes.ptx](source/chapters/08-first-java-classes.ptx) | drjean | Build a small grade book |
-| [09-final-check.ptx](source/chapters/09-final-check.ptx) | drjean | Check the same 18 skills in Java |
+| [08-final-check.ptx](source/chapters/08-final-check.ptx) | drjean | Check the same 16 skills in Java |
 
-The student labels are work slots. For credit and the pull request steps, see [the student guide](CONTRIBUTING.md). The file numbers start at 00. The book shows Introduction as Chapter 1.
+The student labels are work slots. For credit and the pull request steps, see [the student guide](CONTRIBUTING.md). The file numbers start at 00. The Introduction is Chapter 0 and the Final Check in Java is Chapter 8.
 
 The earlier [Python pilot](source/pilot.ptx) is kept as a sample. It is outside the book.
 
 ## For the instructor
 
-The chapter files hold the questions. The [web check settings](tools/checks.json) give the code choices and lesson links. After changing a coding task, review the program and all three choices. Run `python3 tools/prepare_checks.py` with a C++17 compiler and a JDK installed. It runs the programs locally, checks that each starter fails and just one change passes, and updates `assets/assessment-data.js`. Commit that file with the source change. Then rebuild both targets.
+The chapter files hold the questions. In a Java coding studio, place the matching C++ starter in a `<program>` directly after the exercise. For a Java bug or ordering puzzle, put the completed C++ excerpt in a `<pre>` element directly after the exercise. The stylesheet displays that excerpt only when a reader opens **Compare with C++**. The final check reuses the matching C++ repair programs from the readiness check.
+
+The [web check settings](tools/checks.json) give the code choices and lesson links. After changing a coding task, review the program and all three choices. Run `python3 tools/prepare_checks.py` with a C++17 compiler and a JDK installed. It runs the programs locally, checks that each starter fails and just one change passes, and updates `assets/assessment-data.js`. Commit that file with the source change. Then rebuild both targets.
 
 The checks use PreTeXt interactive features. Use `pretext validate web` and `pretext validate runestone` with Jing installed. Test an incorrect answer, a retry and a report in the full web book. Review the report in the hosted course too when upgrading the Runestone tools.
 

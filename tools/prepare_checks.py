@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ROOT / "source" / "chapters"
 MARKER = re.compile(r"/\* FIX \*/ (.*?) /\* end \*/")
-SETS = {"ready": ("01-readiness-check", "cpp"), "final": ("09-final-check", "java")}
+SETS = {"ready": ("01-readiness-check", "cpp"), "final": ("08-final-check", "java")}
 
 
 def try_change(task):
@@ -23,9 +23,9 @@ def try_change(task):
     program = MARKER.sub(lambda m: option, source)
     with tempfile.TemporaryDirectory() as folder:
         if language == "java":
-            path = Path(folder) / "Practice.java"
-            build = ["javac", "-proc:none", "Practice.java"]
-            run = ["java", "-cp", ".", "Practice"]
+            path = Path(folder) / "Main.java"
+            build = ["javac", "-proc:none", "Main.java"]
+            run = ["java", "-cp", ".", "Main"]
         else:
             path = Path(folder) / "practice.cpp"
             build = ["g++", "-std=c++17", "practice.cpp", "-o", "practice"]
@@ -55,7 +55,8 @@ def main():
             assert len(section.findall(".//choice[@correct='yes']")) == 1
             assert len(section.findall(".//area[@correct='yes']")) == 1
             assert section.find("exercise[blocks]").get("language") == language
-            assert all(p.get("language") == language for p in section.iter("program"))
+            languages = [p.get("language") for p in section.iter("program")]
+            assert languages == (["java", "cpp", "java"] if prefix == "final" else ["cpp", "cpp"]), group
             lab = data["labs"][group]
             program = section.find("exercise/program")
             source = textwrap.dedent(program.findtext("code")).strip()

@@ -35,3 +35,79 @@
 @media print {
   .bridge-panel button, .bridge-report button, .bridge-status {display: none}
 }
+
+/* Use the extra width for the two programs. Keep paragraphs easy to scan. */
+.ptx-page {max-width: 1540px}
+.ptx-main > .ptx-content:has(.sidebyside, .studio-pair) {
+  max-width: 1200px;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+.ptx-content .section > .para {max-width: 78ch}
+.ptx-content .studio-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2%;
+  margin: 1rem 0;
+}
+.ptx-content :is(.studio-pair > div, .sbspanel) {
+  min-width: 0;
+  padding-top: .55rem;
+  border-top: 3px solid #247885;
+}
+.ptx-content :is(.studio-pair > div, .sbspanel):last-child {border-color: #657394}
+.ptx-content .sbspanel > .para:first-child em {font-weight: 700; font-style: normal}
+.ptx-content :is(.studio-pair, .sbspanel) pre.program {
+  font-size: .92rem;
+  line-height: 1.45;
+  margin: .5rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.ptx-content :is(.studio-pair, .sbspanel) pre.program code {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+@container ptx-main (max-width: 740px) {
+  .ptx-content .studio-pair, .ptx-content .sbsrow {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 1rem;
+  }
+  .ptx-content .sbsrow > .sbspanel {grid-row: auto}
+}
+
+.ptx-content .puzzle-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+/* PreTeXt normally sizes the editor and sorting tray to the whole page. */
+.ptx-content :is(.puzzle-pair, .studio-pair) .ptx-runestone-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.ptx-content .puzzle-pair > :is(div, details) {min-width: 0}
+.ptx-content .puzzle-pair details pre {padding: .75rem}
+.ptx-content .puzzle-pair summary {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.ptx-content .puzzle-pair details pre,
+.ptx-content .puzzle-pair details code {white-space: pre-wrap; overflow-wrap: anywhere}
+@container ptx-main (max-width: 960px) {
+  .ptx-content .puzzle-pair {grid-template-columns: minmax(0, 1fr)}
+}
+
+.ptx-content .sample-runs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.6rem;
+  margin: .6rem 0 1rem;
+}
+.ptx-content .sample-runs > :first-child {width: 100%}
+.ptx-content .sample-runs code {white-space: pre-wrap; font-weight: 600}

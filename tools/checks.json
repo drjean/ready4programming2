@@ -114,26 +114,9 @@
     {
       "id": "write",
       "title": "Writing a report",
-      "lesson": "files-cpp",
+      "lesson": "files-java",
       "skill": "Write a report without replacing the source data.",
-      "finalTitle": "Writing a report",
-      "finalLesson": "files-java"
-    },
-    {
-      "id": "objects",
-      "title": "Keeping names and scores together",
-      "lesson": "classes-cpp",
-      "skill": "Match each student's name with the right score.",
-      "finalTitle": "Fields and constructors",
-      "finalLesson": "classes-object"
-    },
-    {
-      "id": "updates",
-      "title": "Updating one record",
-      "lesson": "classes-cpp",
-      "skill": "Update one score and leave the rest alone.",
-      "finalTitle": "Instance methods and updates",
-      "finalLesson": "classes-studio"
+      "finalTitle": "Writing a report"
     }
   ],
   "labs": {
@@ -265,22 +248,6 @@
       ],
       "clue": "Total means both costs together. Keep the space after the label."
     },
-    "ready-objects": {
-      "options": [
-        "0",
-        "scores[0]",
-        "scores[1]"
-      ],
-      "clue": "Keep the score you read for this student."
-    },
-    "ready-updates": {
-      "options": [
-        "||",
-        "!=",
-        "&&"
-      ],
-      "clue": "Check that the score is at least 0 and at most 100. Try both limits."
-    },
     "final-types": {
       "options": [
         "*",
@@ -408,22 +375,6 @@
         "+"
       ],
       "clue": "Total means both costs together. Keep the space after the label."
-    },
-    "final-objects": {
-      "options": [
-        "n",
-        "0",
-        "n + 1"
-      ],
-      "clue": "Keep the score you read for this student."
-    },
-    "final-updates": {
-      "options": [
-        "&&",
-        "||",
-        "!="
-      ],
-      "clue": "Check that the score is at least 0 and at most 100. Try both limits."
     }
   }
 }

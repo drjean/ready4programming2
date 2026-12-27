@@ -5,21 +5,40 @@
 
   <section xml:id="methods-cpp" label="methods-cpp">
     <title>Warm-up with score functions</title>
-    <p>When a program has several jobs, I give each one a name. In C++, one function can check a score while another finds the mean. A parameter is a variable in the function's definition. An argument is what we pass to the function when we call it.</p>
-    <program language="cpp"><![CDATA[
-      #include <iostream>
-      double mean(int a, int b);
-      int main() {
-          std::cout << mean(80, 91);
-      }
-      double mean(int a, int b) {
-          return (a + b) / 2.0;
-      }
-    ]]></program>
+    <p>Suppose I give you two scores and ask for their mean. Find the line where I give the program the actual scores. Then find the line that sends the answer back.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              static double mean(int a, int b) {
+                  return (a + b) / 2.0;
+              }
+
+              public static void main(String[] args) {
+                  System.out.println(mean(80, 91));
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          double mean(int a, int b);
+          int main() {
+              std::cout << mean(80, 91);
+          }
+          double mean(int a, int b) {
+              return (a + b) / 2.0;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="methods-parts" label="methods-parts">
       <title>Find the call</title>
-      <statement><p>Which part sends two scores to the function?</p></statement>
+      <statement><p>Which expression calls <c>mean</c> with two scores?</p></statement>
       <choices>
         <choice>
           <statement><p><c>double mean(int a, int b);</c></p></statement>
@@ -35,18 +54,40 @@
         </choice>
       </choices>
     </exercise>
-    <p>Now follow an integer into a C++ function. Passing an <c>int</c> by value gives the function a copy, so changing it inside the function leaves the caller's value alone. As you trace the example, watch where each name can be used. That part of the program is the name's scope.</p>
-    <program language="cpp"><![CDATA[
-      #include <iostream>
-      void addPoint(int score) {
-          score++;
-      }
-      int main() {
-          int mark = 69;
-          addPoint(mark);
-          std::cout << mark;
-      }
-    ]]></program>
+    <p>The numbers in the call are arguments, and <c>a</c> and <c>b</c> are parameters that receive them. The C++ prototype above <c>main</c> tells the compiler about <c>mean</c> ahead of time, while Java lets us put the method on either side of <c>main</c>.</p>
+    <p>Now I'd like to give a student one more point. Trace <c>score</c> inside <c>addPoint</c>, then check <c>mark</c> back in <c>main</c>.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              static void addPoint(int score) {
+                  score++;
+              }
+
+              public static void main(String[] args) {
+                  int mark = 69;
+                  addPoint(mark);
+                  System.out.println(mark);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          void addPoint(int score) {
+              score++;
+          }
+          int main() {
+              int mark = 69;
+              addPoint(mark);
+              std::cout << mark;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="methods-copy" label="methods-copy">
       <title>Trace the copy</title>
@@ -58,7 +99,7 @@
         </choice>
         <choice>
           <statement><p>70</p></statement>
-          <feedback><p>You'd get 70 if you passed the score by reference.</p></feedback>
+          <feedback><p>The extra point went to <c>score</c>. Does the caller get it back?</p></feedback>
         </choice>
         <choice>
           <statement><p>0</p></statement>
@@ -66,24 +107,66 @@
         </choice>
       </choices>
     </exercise>
+    <p>Both programs pass the integer by value, so <c>score</c> holds a copy of <c>mark</c>. The parameter is in scope only inside <c>addPoint</c>, and <c>void</c> tells us the call sends no value back.</p>
   </section>
 
   <section xml:id="methods-java" label="methods-java">
-    <title>Return a value in Java</title>
-    <p>Let's write <c>addPoint</c> in Java. A <c>static</c> method belongs to the class itself. Here, <c>main</c> can call <c>addPoint</c> directly because it's a <c>static</c> method in the same class. You can define the method below <c>main</c> without a separate prototype.</p>
-    <program language="java"><![CDATA[
-      public class Points {
-          public static void main(String[] args) {
-              int mark = 69;
-              mark = addPoint(mark);
-              System.out.println(mark);
+    <title>Pass by reference in C++ and return a value in Java</title>
+    <p>Let's try that extra point again. On the right, look for the little <c>&amp;</c> after <c>int</c>. On the left, notice where I put the call to <c>addPoint</c>.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int mark = 69;
+                  mark = addPoint(mark);
+                  System.out.println(mark);
+              }
+
+              static int addPoint(int score) {
+                  return score + 1;
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          void addPoint(int& score) {
+              score++;
           }
 
-          static int addPoint(int score) {
-              return score + 1;
+          int main() {
+              int mark = 69;
+              addPoint(mark);
+              cout << mark;
           }
-      }
-    ]]></program>
+        ]]></program>
+      </stack>
+    </sidebyside>
+
+    <exercise xml:id="methods-reference" label="methods-reference">
+      <title>Follow the extra point</title>
+      <statement><p>What does the C++ program print now?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>69</p></statement>
+          <feedback><p>Compare the two versions of the parameter list.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>70</p></statement>
+          <feedback><p>This time <c>score</c> is another name for <c>mark</c>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>71</p></statement>
+          <feedback><p>How many times did we call the function?</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>In C++, <c>int&amp; score</c> passes the argument by reference. That gives the function another name for the caller's variable, so adding one to <c>score</c> changes <c>mark</c> itself.</p>
 
     <exercise xml:id="methods-scope" label="methods-scope">
       <title>Follow the result</title>
@@ -103,7 +186,65 @@
         </choice>
       </choices>
     </exercise>
-    <p>Before writing a method, decide what the caller needs back. Use <c>void</c> when the method has no value to return, and use <c>boolean</c> when the caller needs a yes-or-no answer.</p>
+    <p>Java always passes arguments by value and has no equivalent to a C++ <c>int&amp;</c> parameter. To update one number, return the new value and let the caller save it, as we did in <c>mark = addPoint(mark)</c>.</p>
+
+    <p>What if you give the method a list of scores? Predict the first score after the call, then try both programs in <url href="https://www.onlinegdb.com/">OnlineGDB</url>. We'll work with longer lists in <xref ref="ch-arrays" text="title"/>.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              static void revise(int[] scores) {
+                  scores[0]++;
+                  scores = new int[]{100};
+              }
+
+              public static void main(String[] args) {
+                  int[] marks = {69};
+                  revise(marks);
+                  System.out.println(marks[0]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          void revise(int scores[]) {
+              scores[0]++;
+              int other[] = {100};
+              scores = other;
+          }
+
+          int main() {
+              int marks[] = {69};
+              revise(marks);
+              cout << marks[0];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
+    <exercise xml:id="methods-array" label="methods-array">
+      <title>Which change lasts?</title>
+      <statement><p>After <c>revise</c> returns, what does the Java program print?</p></statement>
+      <choices>
+        <choice>
+          <statement><p>69</p></statement>
+          <feedback><p>Trace the first line of <c>revise</c> before you look at the second.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>70</p></statement>
+          <feedback><p>The first line changes the original array. The second changes only the local parameter.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>100</p></statement>
+          <feedback><p>Which name was given the new array?</p></feedback>
+        </choice>
+      </choices>
+    </exercise>
+    <p>For an array, Java copies a reference that leads to the same array, so <c>scores[0]++</c> changes the first value that <c>main</c> sees. Assigning a new array to <c>scores</c> redirects only the local copy, just as the C++ parameter here holds a copy of a pointer to the first element.</p>
 
     <exercise xml:id="methods-valid" label="methods-valid" language="java" indentation="show">
       <title>Check a score</title>
@@ -115,6 +256,13 @@
         <block order="2"><cline>}</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      bool valid(int s) {
+          if (s < 0) return false;
+          return s <= 100;
+      }
+    ]]></pre>
+    <p>In our Java programs, <c>static</c> lets us call a helper directly from <c>main</c>. The word after <c>static</c> tells us what comes back, so <c>boolean</c> is a good fit for a yes-or-no question.</p>
   </section>
 
   <section xml:id="methods-report" label="methods-report">
@@ -126,8 +274,7 @@
       <statement><p>Fix the range check and the way the program finds the mean. Scores from 0 through 100 are valid. Run <c>report</c> with the two pairs of scores in <c>main</c>. Look for <c>Sam Lee 85.50</c> and then <c>Bad score</c>.</p></statement>
       <program xml:id="methods-scores-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // First name and last name
-          public class Scores {
+          public class Main {
               public static boolean valid(int s) {
                   return s >= 0; // Check the top end too.
               }
@@ -156,38 +303,63 @@
           public class RunestoneTests extends CodeTestHelper {
               @Test
               public void low() {
-                  String actual = String.valueOf(Scores.valid(-1));
+                  String actual = String.valueOf(Main.valid(-1));
                   assertTrue(getResults("false", actual, "Below zero", actual.equals("false")));
               }
               @Test
               public void zero() {
-                  String actual = String.valueOf(Scores.valid(0));
+                  String actual = String.valueOf(Main.valid(0));
                   assertTrue(getResults("true", actual, "Zero counts", actual.equals("true")));
               }
               @Test
               public void full() {
-                  String actual = String.valueOf(Scores.valid(100));
+                  String actual = String.valueOf(Main.valid(100));
                   assertTrue(getResults("true", actual, "Full score", actual.equals("true")));
               }
               @Test
               public void high() {
-                  String actual = String.valueOf(Scores.valid(101));
+                  String actual = String.valueOf(Main.valid(101));
                   assertTrue(getResults("false", actual, "Over 100", actual.equals("false")));
               }
               @Test
               public void odd() {
-                  String actual = String.valueOf(Scores.mean(80, 91));
+                  String actual = String.valueOf(Main.mean(80, 91));
                   assertTrue(getResults("85.5", actual, "Keep a half point", actual.equals("85.5")));
               }
               @Test
               public void pair() {
-                  String actual = String.valueOf(Scores.mean(0, 100));
+                  String actual = String.valueOf(Main.mean(0, 100));
                   assertTrue(getResults("50.0", actual, "Use both scores", actual.equals("50.0")));
               }
           }
         ]]></tests>
       </program>
     </exercise>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      #include <string>
+      #include <iomanip>
+      using namespace std;
+      bool valid(int s) {
+          return s >= 0; // Check the top end too.
+      }
+      double mean(int a, int b) {
+          return (a + b) / 2; // Keep the half point.
+      }
+      void report(string name, int a, int b) {
+          if (valid(a) && valid(b))
+              cout << name << " " << fixed
+                   << setprecision(2) << mean(a, b) << endl;
+          else
+              cout << "Bad score" << endl;
+      }
+
+      int main() {
+          report("Sam Lee", 80, 91);
+          report("Sam Lee", 80, 105);
+      }
+    ]]></program>
+    <p>In the Java format string, <c>%s</c> leaves a place for the name. The next placeholder is for the mean returned by the call to <c>mean</c>.</p>
 
     <exercise xml:id="methods-toolbox" label="methods-toolbox">
       <title>Try overloading</title>

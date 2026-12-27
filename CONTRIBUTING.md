@@ -6,7 +6,7 @@ Pick your starter file in the [chapter list](README.md#chapter-leads). Each chap
 
 1. Fork the repo. In your fork, make a branch such as `loops-seat-map`. Edit just your assigned file in [source/chapters](source/chapters).
 2. Follow the [pilot](source/pilot.ptx) for the lesson plan. For the Java code and unit tests, use [Loops](source/chapters/04-loops.ptx). Keep the labels and XML IDs of existing tasks. Give new tasks their own IDs and labels.
-3. Start with a C++ review. Ask what the code will print. Show the same idea in Java. Work through one example by hand so the reader can see how you got the answer.
+3. Pair a complete Java program on the left with the equivalent C++ program on the right. Use Main.java and test both programs in [OnlineGDB](https://www.onlinegdb.com/). Ask for a prediction before you explain a new idea. Give the explanation just below the checkpoint.
 4. Use short words. Explain new terms. After at most five sentences, give the reader something to do. Include at least two multiple-choice questions. Explain why each choice works or fails.
 5. Give one coding task. Put starter code in `<code>` and unit tests in `<tests>`. Check a normal case and an edge case. End with a short exit ticket.
 

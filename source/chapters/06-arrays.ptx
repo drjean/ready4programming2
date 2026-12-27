@@ -5,15 +5,39 @@
 
   <section xml:id="arrays-cpp" label="arrays-cpp">
     <title>Warm-up with seven days</title>
-    <p>Let's use a week of temperatures to review arrays in C++. An array holds values of the same type, and the index tells us where to find each value. Since the first day is at index 0, the seventh day is at index 6.</p>
-    <program language="cpp"><![CDATA[
-      int temp[] = {72, 75, 69, 74, 78, 80, 71};
-      int high = temp[0];
-      for (int i = 1; i < 7; i++) {
-          if (temp[i] > high) high = temp[i];
-      }
-      std::cout << high;
-    ]]></program>
+    <p>On Monday it's 72 degrees. On Tuesday it's 75, and on Wednesday it's 69. As you read these programs, keep track of the highest temperature you've seen by the end of each day.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] temp = {72, 75, 69, 74, 78, 80, 71};
+                  int high = temp[0];
+                  for (int i = 1; i < temp.length; i++) {
+                      if (temp[i] > high) high = temp[i];
+                  }
+                  System.out.println(high);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int temp[] = {72, 75, 69, 74, 78, 80, 71};
+              int high = temp[0];
+              for (int i = 1; i < 7; i++) {
+                  if (temp[i] > high) high = temp[i];
+              }
+              cout << high;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-high" label="arrays-high">
       <title>Track the highest temperature</title>
@@ -33,26 +57,52 @@
         </choice>
       </choices>
     </exercise>
-    <p>If you know the array has a value, start the search with that first temperature. A starting value of zero might look harmless until you try a week in which every temperature is below zero.</p>
+    <p>An array keeps values of the same type together. Its indexes start at zero, so <c>temp[2]</c> is Wednesday and <c>temp.length</c> in Java tells you how many days you have.</p>
 
     <exercise xml:id="arrays-cold" label="arrays-cold">
       <title>Try three cold days</title>
-      <statement><p>Trace the loop with −8, −3, and −5. Change the loop bound to 3. Try it once with <c>high</c> set to zero and once with <c>high</c> set to the first temperature.</p></statement>
+      <statement><p>Trace the loop with −8, −3, and −5. Replace the seven temperatures with just these three. Change the C++ loop bound to 3. Try it once with <c>high</c> set to zero and once with <c>high</c> set to the first temperature.</p></statement>
       <hint><p>If you start at zero, the program reports zero even though all three days were colder. The highest temperature was −3.</p></hint>
     </exercise>
+    <p>For a nonempty array, try starting with the first temperature. That way, the value you set out to beat is one you actually measured.</p>
   </section>
 
   <section xml:id="arrays-java" label="arrays-java">
     <title>Walk through an array in Java</title>
-    <p>Now let's use Java to find the average temperature for the same week. Notice the brackets next to <c>int</c>. The array tells you its size through <c>.length</c>, so you don't have to put the number of days in the loop. Java reports an error if you ask for an index outside the array.</p>
-    <program language="java"><![CDATA[
-      int[] temp = {72, 75, 69, 74, 78, 80, 71};
-      int sum = 0;
-      for (int i = 0; i < temp.length; i++) {
-          sum += temp[i];
-      }
-      System.out.println((double) sum / temp.length);
-    ]]></program>
+    <p>Now let's use the same seven temperatures to find the average. As you read the loop, ask yourself which index you visit just before the loop ends.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] temp = {72, 75, 69, 74, 78, 80, 71};
+                  int sum = 0;
+                  for (int i = 0; i < temp.length; i++) {
+                      sum += temp[i];
+                  }
+                  System.out.printf("%.2f%n", (double) sum / temp.length);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <iomanip>
+          using namespace std;
+          int main() {
+              int temp[] = {72, 75, 69, 74, 78, 80, 71};
+              int sum = 0;
+              for (int i = 0; i < 7; i++) {
+                  sum += temp[i];
+              }
+              cout << fixed << setprecision(2) << sum / 7.0;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-bounds" label="arrays-bounds">
       <title>Find the end</title>
@@ -72,7 +122,7 @@
         </choice>
       </choices>
     </exercise>
-    <p>If the task only needs the values, a for-each loop lets you read one temperature at a time without keeping track of its index. When you also need to know which day you're on, use a loop with an index.</p>
+    <p>Java checks each index before it uses it. An index equal to the length is already one past the end, so the program stops with an error if you try to use it.</p>
 
     <exercise xml:id="arrays-sum" label="arrays-sum" language="java" indentation="show">
       <title>Put the steps in order</title>
@@ -85,14 +135,21 @@
         <block order="2"><cline>}</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int total(const int steps[], int size) {
+          int sum = 0;
+          for (int i = 0; i < size; i++) sum += steps[i];
+          return sum;
+      }
+    ]]></pre>
+    <p>The loop <c>for (int day : steps)</c> gives <c>day</c> each value in turn. I use this for-each loop when I need the values and can do without their indexes.</p>
 
     <exercise xml:id="arrays-goal" label="arrays-goal">
       <title>Coding studio</title>
       <statement><p>Count days with 10,000 steps or more. Fix both the loop bound and the goal check. Three of the five days in the example should meet the goal.</p></statement>
       <program xml:id="arrays-goal-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // First name and last name
-          public class Steps {
+          public class Main {
               public static int goodDays(int[] steps) {
                   int count = 0;
                   for (int i = 0; i < steps.length - 1; i++) {
@@ -114,39 +171,82 @@
           public class RunestoneTests extends CodeTestHelper {
               @Test
               public void none() {
-                  String actual = String.valueOf(Steps.goodDays(new int[]{}));
+                  String actual = String.valueOf(Main.goodDays(new int[]{}));
                   assertTrue(getResults("0", actual, "No days", actual.equals("0")));
               }
               @Test
               public void match() {
-                  String actual = String.valueOf(Steps.goodDays(new int[]{10000}));
+                  String actual = String.valueOf(Main.goodDays(new int[]{10000}));
                   assertTrue(getResults("1", actual, "Right at the goal", actual.equals("1")));
               }
               @Test
               public void last() {
-                  String actual = String.valueOf(Steps.goodDays(new int[]{20, 11000}));
+                  String actual = String.valueOf(Main.goodDays(new int[]{20, 11000}));
                   assertTrue(getResults("1", actual, "Check the last day", actual.equals("1")));
               }
               @Test
               public void twice() {
-                  String actual = String.valueOf(Steps.goodDays(new int[]{10000, 9999, 10000}));
+                  String actual = String.valueOf(Main.goodDays(new int[]{10000, 9999, 10000}));
                   assertTrue(getResults("2", actual, "Count both matches", actual.equals("2")));
               }
           }
         ]]></tests>
       </program>
     </exercise>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      using namespace std;
+      int goodDays(const int steps[], int size) {
+          int count = 0;
+          for (int i = 0; i < size - 1; i++) {
+              if (steps[i] > 10000) count++;
+          }
+          return count;
+      }
+
+      int main() {
+          int week[] = {10000, 8000, 12000, 3000, 10500};
+          cout << goodDays(week, 5);
+      }
+    ]]></program>
+    <p>The C++ function takes a separate size because the array parameter alone doesn't tell us how many entries to visit. Test one day with exactly 10,000 steps, then move that day to the end.</p>
   </section>
 
   <section xml:id="arrays-more" label="arrays-more">
     <title>Find a seat or a locker</title>
-    <p>A theater layout gives us a reason to use two indexes at once. In the C++ grid, the first index picks a row and the second picks a seat. A 1 means the seat is available and a 0 means it's taken. Both indexes start at zero. Trace <c>seats[1][2]</c>.</p>
-    <program language="cpp"><![CDATA[
-      int seats[3][4] = {{1, 1, 0, 1},
-                         {1, 0, 1, 1},
-                         {1, 1, 1, 0}};
-      std::cout << seats[1][2];
-    ]]></program>
+    <p>A 1 means the seat is open and a 0 means it's taken. Which seat do you think <c>seats[1][2]</c> describes? Point to it on the screen before you run the programs.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[][] seats = {
+                      {1, 1, 0, 1},
+                       {1, 0, 1, 1},
+                       {1, 1, 1, 0}
+                  };
+                  System.out.println(seats[1][2]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int seats[3][4] = {
+                  {1, 1, 0, 1},
+                   {1, 0, 1, 1},
+                   {1, 1, 1, 0}
+              };
+              cout << seats[1][2];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-grid" label="arrays-grid">
       <title>Find the seat</title>
@@ -166,46 +266,134 @@
         </choice>
       </choices>
     </exercise>
-    <p>The same layout works in Java, where each row can be an array of its own. Once the outer loop picks a row, the inner loop can use that row's length to visit every seat.</p>
-    <program language="java"><![CDATA[
-      int[][] seats = {{1, 1, 0, 1}, {1, 0, 1, 1}, {1, 1, 1, 0}};
-      int open = 0;
-      for (int[] row : seats) {
-          for (int seat : row) open += seat;
-      }
-      System.out.println(open);
-    ]]></program>
+    <p>The first index picks a row and the second picks a seat in that row. Both start at zero, so move down one row and over two seats from the upper left.</p>
+    <p>Now count the open seats. Which loop takes you from row to row?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[][] seats = {
+                      {1, 1, 0, 1},
+                       {1, 0, 1, 1},
+                       {1, 1, 1, 0}
+                  };
+                  int open = 0;
+                  for (int[] row : seats) {
+                      for (int seat : row) open += seat;
+                  }
+                  System.out.println(open);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int seats[3][4] = {
+                  {1, 1, 0, 1},
+                   {1, 0, 1, 1},
+                   {1, 1, 1, 0}
+              };
+              int open = 0;
+              for (auto& row : seats) {
+                  for (int seat : row) open += seat;
+              }
+              cout << open;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-map" label="arrays-map">
       <title>Change the map</title>
       <statement><p>Predict the number of open seats. Mark the first seat as taken and run the code again. How did the count change?</p></statement>
       <hint><p>Each row starts with three open seats. Change just <c>seats[0][0]</c>.</p></hint>
     </exercise>
-    <p>Once you can visit the values in an array, you can look for a specific one. A linear search can go through the values one at a time. A binary search can rule out about half of the remaining values at each step, as long as the array is sorted. Both approaches work in C++ and Java.</p>
-    <program language="cpp"><![CDATA[
-      int codes[] = {210, 95, 340, 120};
-      int found = -1;
-      for (int i = 0; i < 4; i++) {
-          if (codes[i] == 340) { found = i; break; }
-      }
-    ]]></program>
+    <p>Each Java row is itself an array. In C++, <c>auto&amp;</c> lets the compiler work out the row type and gives us a reference to that row.</p>
+    <p>A customer asks for product 340. The codes on the shelf are in no particular order. Where would you start looking?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] codes = {210, 95, 340, 120};
+                  int found = -1;
+                  for (int i = 0; i < codes.length; i++) {
+                      if (codes[i] == 340) { found = i; break; }
+                  }
+                  System.out.println(found);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int codes[] = {210, 95, 340, 120};
+              int found = -1;
+              for (int i = 0; i < 4; i++) {
+                  if (codes[i] == 340) { found = i; break; }
+              }
+              cout << found;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-search" label="arrays-search">
       <title>Search for a product</title>
-      <statement><p>Trace the C++ loop. Then write the same loop in Java with <c>int[] codes</c> and <c>codes.length</c>. Search for 340 and for 80.</p></statement>
+      <statement><p>Trace both loops for 340. Now change just the value after <c>==</c> to 80. What does <c>found</c> hold when each search ends?</p></statement>
       <hint><p>You should get index 2 and then −1. The array is unsorted, so check one value at a time.</p></hint>
     </exercise>
-    <p>What if you need to sort the values first? One approach is to find the smallest remaining value and swap it into the next position. Repeat until the array is in order. This is selection sort, and the same sequence of swaps works in Java.</p>
-    <program language="cpp"><![CDATA[
-      int sales[] = {210, 95, 340, 120};
-      int least = 0;
-      for (int i = 1; i < 4; i++) {
-          if (sales[i] < sales[least]) least = i;
-      }
-      int saved = sales[0];
-      sales[0] = sales[least];
-      sales[least] = saved;
-    ]]></program>
+    <p>A linear search checks one value at a time. Here the first match ends the search, so <c>found</c> keeps its starting value only when we run out of codes.</p>
+    <p>Suppose we want the smallest sale first. Watch what happens to the first value while we make room for the smallest one.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] sales = {210, 95, 340, 120};
+                  int least = 0;
+                  for (int i = 1; i < sales.length; i++) {
+                      if (sales[i] < sales[least]) least = i;
+                  }
+                  int saved = sales[0];
+                  sales[0] = sales[least];
+                  sales[least] = saved;
+                  for (int sale : sales) System.out.print(sale + " ");
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int sales[] = {210, 95, 340, 120};
+              int least = 0;
+              for (int i = 1; i < 4; i++) {
+                  if (sales[i] < sales[least]) least = i;
+              }
+              int saved = sales[0];
+              sales[0] = sales[least];
+              sales[least] = saved;
+              for (int sale : sales) cout << sale << " ";
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-swap" label="arrays-swap">
       <title>Trace one pass</title>
@@ -225,31 +413,86 @@
         </choice>
       </choices>
     </exercise>
-    <program language="java"><![CDATA[
-      int[] sales = {210, 95, 340, 120};
-      for (int start = 0; start < sales.length - 1; start++) {
-          int least = start;
-          for (int i = start + 1; i < sales.length; i++) {
-              if (sales[i] < sales[least]) least = i;
+    <p>The temporary variable <c>saved</c> holds the first value until we have a place for it. In selection sort, we repeat that swap for each remaining position.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] sales = {210, 95, 340, 120};
+                  for (int start = 0; start < sales.length - 1; start++) {
+                      int least = start;
+                      for (int i = start + 1; i < sales.length; i++) {
+                          if (sales[i] < sales[least]) least = i;
+                      }
+                      int saved = sales[start];
+                      sales[start] = sales[least];
+                      sales[least] = saved;
+                      for (int sale : sales) System.out.print(sale + " ");
+                      System.out.println();
+                  }
+              }
           }
-          int saved = sales[start];
-          sales[start] = sales[least];
-          sales[least] = saved;
-      }
-    ]]></program>
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int sales[] = {210, 95, 340, 120};
+              for (int start = 0; start < 4 - 1; start++) {
+                  int least = start;
+                  for (int i = start + 1; i < 4; i++) {
+                      if (sales[i] < sales[least]) least = i;
+                  }
+                  int saved = sales[start];
+                  sales[start] = sales[least];
+                  sales[least] = saved;
+                  for (int sale : sales) cout << sale << " ";
+                  cout << endl;
+              }
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-sort" label="arrays-sort">
       <title>Trace each pass of selection sort</title>
       <statement><p>Use a new row on paper for each pass. Write down the values in <c>sales</c> after each pass, when <c>start</c> is 0, then 1, then 2. Ask a partner to check one row or trace it a second time.</p></statement>
       <hint><p>After the second pass, the first two values should be 95 and 120.</p></hint>
     </exercise>
-    <p>Now that the values are sorted, let's try a binary search on a list of locker numbers. Keep track of the first and last indexes you still need to consider. Use integer arithmetic to find the middle index, then decide which part of the list could still contain the target.</p>
-    <program language="java"><![CDATA[
-      int[] lockers = {101, 115, 127, 140, 156, 168, 190, 205};
-      int low = 0, high = lockers.length - 1;
-      int mid = (low + high) / 2;
-      System.out.println(lockers[mid]);
-    ]]></program>
+    <p>Once the values are sorted, we can try a binary search. This time I'm looking for locker 168. Which locker will I check first?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] lockers = {101, 115, 127, 140, 156, 168, 190, 205};
+                  int low = 0, high = lockers.length - 1;
+                  int mid = (low + high) / 2;
+                  System.out.println(lockers[mid]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int lockers[] = {101, 115, 127, 140, 156, 168, 190, 205};
+              int low = 0, high = 7;
+              int mid = (low + high) / 2;
+              cout << lockers[mid];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="arrays-exit" label="arrays-exit">
       <title>Exit ticket</title>
@@ -269,5 +512,6 @@
         </choice>
       </choices>
     </exercise>
+    <p>A binary search uses the order of the values to rule out part of the list. When the middle value is too small, try <c>low = mid + 1</c> and work out the next middle index.</p>
   </section>
 </chapter>

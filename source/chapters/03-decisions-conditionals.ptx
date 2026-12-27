@@ -5,17 +5,43 @@
 
   <section xml:id="choices-cpp" label="choices-cpp">
     <title>Warm-up at the ticket desk</title>
-    <p>Suppose you work at a ticket desk. First, check the age. Use <c>||</c> to flag an age below 0 or above 120. Then use <c>&amp;&amp;</c> to check that the person is at least 18 and has a ticket. You can use <c>!</c> to reverse a condition's result.</p>
-    <program language="cpp"><![CDATA[
-      int age = 18;
-      bool ticket = false;
-      if (age < 0 || age > 120)
-          std::cout << "Check age";
-      else if (age >= 18 && ticket)
-          std::cout << "Adult with ticket";
-      else
-          std::cout << "Ask for help";
-    ]]></program>
+    <p>You're working at the ticket desk. A customer is 18 and has no ticket. Follow the tests in order and decide when you can stop checking.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int age = 18;
+                  boolean ticket = false;
+                  if (age < 0 || age > 120)
+                      System.out.println("Check age");
+                  else if (age >= 18 && ticket)
+                      System.out.println("Adult with ticket");
+                  else
+                      System.out.println("Ask for help");
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int age = 18;
+              bool ticket = false;
+              if (age < 0 || age > 120)
+                  cout << "Check age";
+              else if (age >= 18 && ticket)
+                  cout << "Adult with ticket";
+              else
+                  cout << "Ask for help";
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="choices-gate" label="choices-gate">
       <title>Trace the ticket check</title>
@@ -35,29 +61,54 @@
         </choice>
       </choices>
     </exercise>
-    <p>In both C++ and Java, an <c>if</c> statement checks the first condition. If it's false, the program checks the next <c>else if</c> condition. If all the conditions are false, the <c>else</c> block runs.</p>
+    <p>The first true condition wins. Here <c>||</c> asks whether either age limit was crossed, while <c>&amp;&amp;</c> requires both the right age and a ticket.</p>
 
     <exercise xml:id="choices-truth" label="choices-truth">
       <title>Draw four rows</title>
       <statement><p>Try ages 17 and 18. For each age, try the code once with a ticket and once without one. Mark each row where the program prints <c>Adult with ticket</c>.</p></statement>
       <hint><p>Check the age first. Then check the ticket in that row.</p></hint>
     </exercise>
+    <p>Try <c>!ticket</c> in place of <c>ticket</c>. The <c>!</c> reverses the answer to a yes-or-no question.</p>
   </section>
 
   <section xml:id="choices-java" label="choices-java">
     <title>Check a grade in Java</title>
-    <p>Those operators carry over to Java. To check whether two integers are equal, use <c>==</c>. A single <c>=</c> assigns a value. Strings need a different kind of comparison in Java, so use <c>.equals()</c> to check whether two strings contain the same text.</p>
-    <program language="java"><![CDATA[
-      String reply = "Y";
-      boolean ticket = reply.equals("Y");
-      int age = 18;
-      String group = age >= 18 ? "Adult" : "Minor";
-      System.out.println(group + " " + ticket);
-    ]]></program>
+    <p>Suppose the clerk types Y for yes. Which part of the program checks the reply, and which part decides whether to print Adult or Minor?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  String reply = "Y";
+                  boolean ticket = reply.equals("Y");
+                  int age = 18;
+                  String group = age >= 18 ? "Adult" : "Minor";
+                  System.out.println(group + " " + ticket);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <string>
+          using namespace std;
+          int main() {
+              string reply = "Y";
+              bool ticket = reply == "Y";
+              int age = 18;
+              string group = age >= 18 ? "Adult" : "Minor";
+              cout << group << " " << boolalpha << ticket;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="choices-short" label="choices-short">
       <title>Trace the Java ticket check</title>
-      <statement><p>If the test before <c>?</c> is true, Java picks the first word. Otherwise, it picks the second. What will you see?</p></statement>
+      <statement><p>What will the Java program print for a reply of <c>Y</c> and an age of 18?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p>Adult true</p></statement>
@@ -73,7 +124,8 @@
         </choice>
       </choices>
     </exercise>
-    <p>Let's put those comparisons to work in a grading program. First, reject scores outside the valid range. Then work down from the highest grade. When you test the program, include the score right at each cutoff so you'll know whether the boundaries work.</p>
+    <p>In Java, <c>reply.equals("Y")</c> compares the text, and in C++, <c>boolalpha</c> prints the result as a word. In either language, the test before <c>?</c> selects the first value if true and the value after <c>:</c> otherwise.</p>
+    <p>Now imagine the clerk is checking a test score. How would you make sure a score of 101 doesn't earn an A?</p>
 
     <exercise xml:id="choices-scale" label="choices-scale" language="java" indentation="show">
       <title>Build a grade check</title>
@@ -85,14 +137,20 @@
         <block order="2"><cline>else grade = "Review";</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      if (score < 0 || score > 100) grade = "Bad";
+      else if (score >= 90) grade = "A";
+      else if (score >= 80) grade = "B";
+      else grade = "Review";
+    ]]></pre>
+    <p>A single <c>=</c> stores a value, while <c>==</c> compares two numbers. Once you rule out invalid scores, you can check each cutoff from highest to lowest.</p>
 
     <exercise xml:id="choices-grade" label="choices-grade">
       <title>Coding studio</title>
       <statement><p>Finish the grading scale. The cutoffs are 90 for an A, 80 for a B, 70 for a C, and 60 for a D. Give an F for scores from 0 to 59. Keep the check for invalid scores. Try 84 and 101, then check the cutoffs.</p></statement>
       <program xml:id="choices-grade-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // First name and last name
-          public class Grades {
+          public class Main {
               public static String letter(int s) {
                   if (s < 0 || s > 100) return "Bad";
                   if (s >= 90) return "A";
@@ -113,66 +171,106 @@
           public class RunestoneTests extends CodeTestHelper {
               @Test
               public void case0() {
-                  String actual = String.valueOf(Grades.letter(-1));
+                  String actual = String.valueOf(Main.letter(-1));
                   assertTrue(getResults("Bad", actual, "Score -1", actual.equals("Bad")));
               }
               @Test
               public void case1() {
-                  String actual = String.valueOf(Grades.letter(59));
+                  String actual = String.valueOf(Main.letter(59));
                   assertTrue(getResults("F", actual, "Score 59", actual.equals("F")));
               }
               @Test
               public void case2() {
-                  String actual = String.valueOf(Grades.letter(60));
+                  String actual = String.valueOf(Main.letter(60));
                   assertTrue(getResults("D", actual, "Score 60", actual.equals("D")));
               }
               @Test
               public void case3() {
-                  String actual = String.valueOf(Grades.letter(70));
+                  String actual = String.valueOf(Main.letter(70));
                   assertTrue(getResults("C", actual, "Score 70", actual.equals("C")));
               }
               @Test
               public void case4() {
-                  String actual = String.valueOf(Grades.letter(84));
+                  String actual = String.valueOf(Main.letter(84));
                   assertTrue(getResults("B", actual, "Score 84", actual.equals("B")));
               }
               @Test
               public void minimumB() {
-                  String actual = String.valueOf(Grades.letter(80));
+                  String actual = String.valueOf(Main.letter(80));
                   assertTrue(getResults("B", actual, "Score 80 is the first B", actual.equals("B")));
               }
               @Test
               public void case5() {
-                  String actual = String.valueOf(Grades.letter(90));
+                  String actual = String.valueOf(Main.letter(90));
                   assertTrue(getResults("A", actual, "Score 90", actual.equals("A")));
               }
               @Test
               public void case6() {
-                  String actual = String.valueOf(Grades.letter(100));
+                  String actual = String.valueOf(Main.letter(100));
                   assertTrue(getResults("A", actual, "Score 100", actual.equals("A")));
               }
               @Test
               public void case7() {
-                  String actual = String.valueOf(Grades.letter(101));
+                  String actual = String.valueOf(Main.letter(101));
                   assertTrue(getResults("Bad", actual, "Score 101", actual.equals("Bad")));
               }
           }
         ]]></tests>
       </program>
     </exercise>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      #include <string>
+      using namespace std;
+      string letter(int s) {
+          if (s < 0 || s > 100) return "Bad";
+          if (s >= 90) return "A";
+          // Add the other grade rules.
+          return "F";
+      }
+
+      int main() {
+          cout << letter(84) << endl;
+          cout << letter(101) << endl;
+      }
+    ]]></program>
   </section>
 
   <section xml:id="choices-menu" label="choices-menu">
     <title>Fix a menu</title>
-    <p>A menu gives us another way to make a decision. You may remember that a C++ <c>switch</c> jumps to the matching case, and <c>break</c> takes it out of the switch. Predict what the menu will print when one of those breaks is missing.</p>
-    <program language="cpp"><![CDATA[
-      int pick = 1;
-      switch (pick) {
-          case 1: std::cout << "Add ";
-          case 2: std::cout << "Take away"; break;
-          default: std::cout << "Try again";
-      }
-    ]]></program>
+    <p>A customer picks the first item on this menu. Follow the code from <c>case 1</c> until you reach a <c>break</c>. How many messages will the customer see?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int pick = 1;
+                  switch (pick) {
+                      case 1: System.out.print("Add ");
+                      case 2: System.out.print("Take away"); break;
+                      default: System.out.print("Try again");
+                  }
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int pick = 1;
+              switch (pick) {
+                  case 1: cout << "Add ";
+                  case 2: cout << "Take away"; break;
+                  default: cout << "Try again";
+              }
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="choices-fall" label="choices-fall">
       <title>Find the bug</title>
@@ -192,25 +290,57 @@
         </choice>
       </choices>
     </exercise>
-    <p>Now take the same menu to Java. A <c>default</c> case gives you a place to handle choices the menu doesn't recognize. A valid choice can still come with invalid input, so check for zero before carrying out division.</p>
-    <program language="java"><![CDATA[
-      int pick = 4;
-      double a = 20, b = 5;
-      switch (pick) {
-          case 1: System.out.println(a + b); break;
-          case 4:
-              if (b == 0) System.out.println("Check divisor");
-              else System.out.println(a / b);
-              break;
-          default: System.out.println("Try again");
-      }
-    ]]></program>
+    <p>A <c>switch</c> jumps to the matching case, then keeps going until it reaches a <c>break</c> or the end of the switch. The <c>default</c> case gives us a place to handle an unexpected choice.</p>
+    <p>Let's try a calculator menu. Set <c>pick</c> to 4 and run it in <url href="https://www.onlinegdb.com/">OnlineGDB</url>. What happens if you change <c>b</c> to zero?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int pick = 4;
+                  double a = 20, b = 5;
+                  switch (pick) {
+                      case 1: System.out.println(a + b); break;
+                      case 4:
+                          if (b == 0) System.out.println("Check divisor");
+                          else System.out.println(a / b);
+                          break;
+                      default: System.out.println("Try again");
+                  }
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <iomanip>
+          using namespace std;
+          int main() {
+              int pick = 4;
+              double a = 20, b = 5;
+              cout << fixed << setprecision(1);
+              switch (pick) {
+                  case 1: cout << a + b; break;
+                  case 4:
+                      if (b == 0) cout << "Check divisor";
+                      else cout << a / b;
+                      break;
+                  default: cout << "Try again";
+              }
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="choices-extend" label="choices-extend">
       <title>Your turn</title>
       <statement><p>Add choice 2 for subtraction and choice 3 for multiplication. Try all four choices with 20 and 5. Try choice 4 with 20 and 0. Try choice 9.</p></statement>
       <hint><p>Look for 25.0, 15.0, 100.0, and 4.0. Each invalid input should produce one error message.</p></hint>
     </exercise>
+    <p>The test inside case 4 gives you a chance to print a useful message before you divide. Keep that test inside the case so the other choices still work when the second number is zero.</p>
 
     <exercise xml:id="choices-exit" label="choices-exit">
       <title>Exit ticket</title>

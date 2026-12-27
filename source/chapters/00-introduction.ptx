@@ -5,21 +5,41 @@
 
   <section xml:id="intro-start" label="intro-start">
     <title>Why I wrote this book</title>
-    <p>My students learn C++ in Programming I. By the time we start Java in Programming II, many of them have forgotten some of what we covered. I spend a lot of class time going over it again. I wrote this book to help you brush up on C++ and use those same skills in Java.</p>
-    <p>Before we begin, let me ask you a question.</p>
+    <p>If you know a little C++ and would like to learn Java, I wrote this book for you. When my students make that switch, they often remember how to solve a problem but have trouble getting the first few lines on the screen. Let's start with something you may remember.</p>
+    <p>You can run every complete example in this book at <url href="https://www.onlinegdb.com/">OnlineGDB</url>. Before you try this first pair, cover the Java side and tell me what you expect the C++ program to print.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int score = 69;
+                  score++;
+                  System.out.println(score);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int score = 69;
+              score++;
+              cout << score << endl;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
     <exercise xml:id="intro-predict" label="intro-predict">
       <title>Do you remember this?</title>
-      <statement><p>What output will this C++ code produce?</p>
-        <program language="cpp"><![CDATA[
-      int score = 69;
-      score++;
-      std::cout << score;
-    ]]></program>
-      </statement>
+      <statement><p>What does the C++ program print?</p></statement>
       <choices>
         <choice>
           <statement><p>69</p></statement>
-          <feedback><p>That was the score before the second line ran.</p></feedback>
+          <feedback><p>That was the score before <c>score++</c> ran.</p></feedback>
         </choice>
         <choice correct="yes">
           <statement><p>70</p></statement>
@@ -27,20 +47,15 @@
         </choice>
         <choice>
           <statement><p>71</p></statement>
-          <feedback><p>There's only one <c>++</c> in this program. How much does it add?</p></feedback>
+          <feedback><p>Count how many times the score goes up.</p></feedback>
         </choice>
       </choices>
     </exercise>
-    <p>If you had to stop and think, take a moment to trace the value of <c>score</c> line by line. Once you can explain the result, look at the Java version. How much of it do you already recognize?</p>
-    <program language="java"><![CDATA[
-      int score = 69;
-      score++;
-      System.out.println(score);
-    ]]></program>
+    <p>Now uncover the Java program. Follow the score from the line that gives it a value to the line that prints it.</p>
 
     <exercise xml:id="intro-same" label="intro-same">
       <title>Try it in Java</title>
-      <statement><p>What did I have to change when I switched to Java?</p></statement>
+      <statement><p>Look just at the three lines inside <c>main</c>. Which one did I change for Java?</p></statement>
       <choices>
         <choice correct="yes">
           <statement><p>The line that prints the score.</p></statement>
@@ -52,16 +67,25 @@
         </choice>
         <choice>
           <statement><p>The way I add a point.</p></statement>
-          <feedback><p>Look at the second line in each program.</p></feedback>
+          <feedback><p>Look at the line with <c>++</c> in each program.</p></feedback>
         </choice>
       </choices>
     </exercise>
+    <p>Ready to check your prediction? Try the two programs one at a time.</p>
+    <ol>
+      <li><p>Open <url href="https://www.onlinegdb.com/">OnlineGDB</url> in another tab. Choose <q>Java</q> from the <q>Language</q> menu. You should see <c>Main.java</c>.</p></li>
+      <li><p>Copy the whole Java program on the left. Select all the sample code in the editor, paste over it, and click <q>Run</q>. Look below the editor for your answer.</p></li>
+      <li><p>Choose <q>C++ 17</q> for the program on the right. Replace the sample code with the C++ program and run it. Change 69 to 99 in each program and try again.</p></li>
+    </ol>
+    <p>Both programs start in <c>main</c>. In Java, <c>System.out.println</c> prints the value in parentheses and moves to the next line, just as <c>cout</c> followed by <c>endl</c> does here.</p>
   </section>
 
   <section xml:id="intro-java" label="intro-java">
     <title>How I want you to use this book</title>
-    <p>My students come to Java with different amounts of practice, so I want you to work at a pace that suits you. In each lesson, we'll start with a C++ idea you may remember, see how it works in Java, and then try it together. I'll explain new terms as they come up so you can stay focused on what the code is doing.</p>
-    <p>Before you run an example, pause and predict what it will print. If you get a different result, see if you can find the first step you missed.</p>
+    <p>If you remember how to solve a problem in C++, see how much Java you can work out on your own. I'll ask you a question before I explain a new part of the program. Make a guess, then read the details below the checkpoint.</p>
+    <p>When a program asks for input, open <q>input</q> below the OnlineGDB editor. Under <q>Standard Input</q>, choose <q>Text</q>, type the sample exactly as shown, and click <q>Run</q>. Look at <q>stdout</q> for the result. To try another case, replace the input and run it again.</p>
+
+    <p>Copy one complete program at a time. Short lines in a question belong inside a program. In a coding studio or a <q>Make it work</q> checkpoint, the starter runs with a mistake for you to find. Use the same input on both sides to check your fix. For a short Java puzzle, try it first, then open <q>Compare with C++</q> to see how the finished lines fit together.</p>
 
     <exercise xml:id="intro-plan" label="intro-plan">
       <title>Make a prediction</title>

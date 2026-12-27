@@ -125,7 +125,7 @@
         }
         status.textContent = ok ? "✓ 1 practice point" : "Try this one again.";
       }
-      if (part === "code" && exercise.querySelector("pre.program")) {
+      if (part === "code" && exercise.querySelector("pre.program") && !exercise.querySelector('[data-component="activecode"]')) {
         guidedLab(exercise, lab, record);
         continue;
       }
@@ -188,7 +188,7 @@
       result.replaceChildren(node("p", good ? "All three cases passed." : lab.clue), table);
       record(good);
     });
-    panel.append(label, check, result, node("small", "This preview shows saved runs of the three choices. On Runestone, edit and run your own code."));
+    panel.append(label, check, result, node("small", "This preview shows saved runs of the three choices. To try your own change, paste the program into OnlineGDB or edit it on Runestone."));
     exercise.append(panel);
   }
 

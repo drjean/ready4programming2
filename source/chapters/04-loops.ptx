@@ -5,15 +5,39 @@
 
   <section xml:id="loops-countdown" label="loops-countdown">
     <title>Warm-up with a countdown</title>
-    <p>When I trace a loop, I write down where it starts, what it checks, what it does, and how the value changes. Try that with the C++ example below. Include the last check in your trace, since that check explains why the loop stops.</p>
-    <program language="cpp"><![CDATA[
-      int n = 2;
-      while (n >= 0) {
-          std::cout << n << " ";
-          --n;
-      }
-      std::cout << "Launch!";
-    ]]></program>
+    <p>When I trace a countdown, I write down each value I see on the screen. Then I go back and check the value of <c>n</c> one more time. Will those two numbers be the same?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int n = 2;
+                  while (n >= 0) {
+                      System.out.print(n + " ");
+                      --n;
+                  }
+                  System.out.println("Launch!");
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int n = 2;
+              while (n >= 0) {
+                  cout << n << " ";
+                  --n;
+              }
+              cout << "Launch!";
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="loops-last" label="loops-last">
       <title>When does the loop stop?</title>
@@ -33,15 +57,42 @@
         </choice>
       </choices>
     </exercise>
-    <p>The same trace works for Java. A <c>while</c> loop checks its condition before the loop body runs. A <c>do</c>-<c>while</c> loop runs the body once before it checks the condition. If you're asking someone to enter a value, that first pass gives them a chance to try.</p>
-    <program language="java"><![CDATA[
-      java.util.Scanner in = new java.util.Scanner("8 0 4");
-      int rating;
-      do {
-          rating = in.nextInt();
-      } while (rating < 1 || rating > 5);
-      System.out.println(rating);
-    ]]></program>
+    <p>A <c>while</c> loop checks its condition before each pass, and <c>--n</c> subtracts one before we check again.</p>
+    <p>Suppose a moviegoer enters three ratings in a row. This time the test comes at the bottom of the loop. Trace the values 8, 0 and 4.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          import java.util.Scanner;
+          public class Main {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner("8 0 4");
+                  int rating;
+                  do {
+                      rating = in.nextInt();
+                  } while (rating < 1 || rating > 5);
+                  System.out.println(rating);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <sstream>
+          using namespace std;
+          int main() {
+              istringstream in("8 0 4");
+              int rating;
+              do {
+                  in >> rating;
+              } while (rating < 1 || rating > 5);
+              cout << rating;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="loops-rate" label="loops-rate">
       <title>Trace the movie ratings</title>
@@ -61,6 +112,7 @@
         </choice>
       </choices>
     </exercise>
+    <p>A <c>do</c>-<c>while</c> loop makes one pass before its first test. The quoted numbers supply the input here, so you can try a new set of ratings by changing the text in the program.</p>
 
     <exercise xml:id="loops-launch" label="loops-launch" language="java" indentation="show">
       <title>Count down in Java</title>
@@ -74,18 +126,55 @@
         <block order="2"><cline>System.out.println("Launch!");</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int n = 2;
+      while (n >= 0) {
+          cout << n << endl;
+          n--;
+      }
+      cout << "Launch!" << endl;
+    ]]></pre>
   </section>
 
   <section xml:id="loops-steps" label="loops-steps">
     <title>Count days and add steps</title>
-    <p>We can use a loop to keep track of more than one thing. In this C++ example, we count the days and keep a running total of the steps. We use <c>-1</c> as a stop value. It tells the loop we've entered all the step counts.</p>
-    <program language="cpp"><![CDATA[
-      int steps, days = 0, total = 0;
-      while (std::cin >> steps && steps != -1) {
-          ++days;
-          total += steps;
-      }
-    ]]></program>
+    <p>If you walk zero steps on Tuesday, do you still count Tuesday? Try <c>3000 0 6000 -1</c> as the input for these programs and keep a running count on paper.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          import java.util.Scanner;
+          public class Main {
+              public static void main(String[] args) {
+                  Scanner in = new Scanner(System.in);
+                  int days = 0, total = 0;
+                  while (in.hasNextInt()) {
+                      int steps = in.nextInt();
+                      if (steps == -1) break;
+                      ++days;
+                      total += steps;
+                  }
+                  System.out.println(days + " " + total);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int steps, days = 0, total = 0;
+              while (cin >> steps && steps != -1) {
+                  ++days;
+                  total += steps;
+              }
+              cout << days << " " << total;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="loops-stop" label="loops-stop">
       <title>Trace the stop value</title>
@@ -105,15 +194,40 @@
         </choice>
       </choices>
     </exercise>
-    <p>When we know how many days to track, a <c>for</c> loop makes the start, condition, and update easy to find in one line. In this Java example, <c>continue</c> skips the rest of the current iteration. To leave the loop altogether, we would use <c>break</c>.</p>
-    <program language="java"><![CDATA[
-      int logged = 0;
-      for (int day = 1; day <= 7; day++) {
-          if (day == 4) continue;
-          logged++;
-      }
-      System.out.println(logged);
-    ]]></program>
+    <p><c>hasNextInt()</c> checks for another integer without reading past it. The stop value <c>-1</c> takes us out of the loop before we count another day or add to the total.</p>
+    <p>Now we have seven days, but one entry is missing. Trace what happens on day 4.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int logged = 0;
+                  for (int day = 1; day <= 7; day++) {
+                      if (day == 4) continue;
+                      logged++;
+                  }
+                  System.out.println(logged);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int logged = 0;
+              for (int day = 1; day <= 7; day++) {
+                  if (day == 4) continue;
+                  logged++;
+              }
+              cout << logged;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="loops-skip" label="loops-skip">
       <title>Predict a change</title>
@@ -133,6 +247,7 @@
         </choice>
       </choices>
     </exercise>
+    <p>The three parts of a <c>for</c> loop tell you where to start, when to keep going and how to update the counter. A <c>continue</c> skips to that update, while a <c>break</c> leaves the loop.</p>
 
     <exercise xml:id="loops-week" label="loops-week">
       <title>Build a weekly report</title>
@@ -143,14 +258,39 @@
 
   <section xml:id="loops-theater" label="loops-theater">
     <title>Print theater seats</title>
-    <p>Once you can trace one loop, try following two. In this C++ example, the outer loop chooses a row and the inner loop visits the seats in that row. Notice that the inner loop starts back at seat 1 every time the row changes.</p>
-    <program language="cpp"><![CDATA[
-      for (int r = 1; r <= 3; r++) {
-          for (int s = 1; s <= 4; s++) {
-              std::cout << "R" << r << "S" << s << " ";
+    <p>You're printing tickets for three rows of four seats. Before you run the programs, write down the last seat in the first row and the first seat in the next one.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  for (int r = 1; r <= 3; r++) {
+                      for (int s = 1; s <= 4; s++) {
+                          System.out.print("R" + r + "S" + s + " ");
+                      }
+                      System.out.println();
+                  }
+              }
           }
-      }
-    ]]></program>
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              for (int r = 1; r <= 3; r++) {
+                  for (int s = 1; s <= 4; s++) {
+                      cout << "R" << r << "S" << s << " ";
+                  }
+                  cout << endl;
+              }
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="loops-next" label="loops-next">
       <title>Trace a row change</title>
@@ -170,15 +310,14 @@
         </choice>
       </choices>
     </exercise>
-    <p>We can keep that two-loop structure in Java. Use <c>System.out.print</c> to put the seats on the same line, then call <c>System.out.println()</c> after the inner loop finishes. Where you put that last call determines when the next row begins.</p>
+    <p>The outer loop picks a row. Every time it does, the inner loop starts again at seat 1, and the blank <c>println()</c> moves us to a new row once all its seats have printed.</p>
 
     <exercise xml:id="loops-seats" label="loops-seats">
       <title>Coding studio</title>
       <statement><p>Fix the inner loop so it prints every seat. Add one to the count for each seat. For three rows of four, the count should be 12.</p></statement>
       <program xml:id="loops-seats-editor" language="java" interactive="activecode">
         <code><![CDATA[
-          // First name and last name
-          public class Theater {
+          public class Main {
               public static int show(int rows, int seats) {
                   int count = 0;
                   for (int r = 1; r <= rows; r++) {
@@ -203,28 +342,48 @@
           public class RunestoneTests extends CodeTestHelper {
               @Test
               public void room() {
-                  String actual = String.valueOf(Theater.show(3, 4));
+                  String actual = String.valueOf(Main.show(3, 4));
                   assertTrue(getResults("12", actual, "Three rows of four", actual.equals("12")));
               }
               @Test
               public void one() {
-                  String actual = String.valueOf(Theater.show(1, 1));
+                  String actual = String.valueOf(Main.show(1, 1));
                   assertTrue(getResults("1", actual, "One seat", actual.equals("1")));
               }
               @Test
               public void empty() {
-                  String actual = String.valueOf(Theater.show(0, 4));
+                  String actual = String.valueOf(Main.show(0, 4));
                   assertTrue(getResults("0", actual, "No rows", actual.equals("0")));
               }
               @Test
               public void wide() {
-                  String actual = String.valueOf(Theater.show(2, 5));
+                  String actual = String.valueOf(Main.show(2, 5));
                   assertTrue(getResults("10", actual, "Two rows of five", actual.equals("10")));
               }
           }
         ]]></tests>
       </program>
     </exercise>
+    <program language="cpp"><![CDATA[
+      #include <iostream>
+      using namespace std;
+      int show(int rows, int seats) {
+          int count = 0;
+          for (int r = 1; r <= rows; r++) {
+              for (int s = 1; s < seats; s++) {
+                  cout << "R" << r << "S" << s << " ";
+                  // Update the count here.
+              }
+              cout << endl;
+          }
+          return count;
+      }
+
+      int main() {
+          int count = show(3, 4);
+          cout << count;
+      }
+    ]]></program>
 
     <exercise xml:id="loops-exit" label="loops-exit">
       <title>Exit ticket</title>

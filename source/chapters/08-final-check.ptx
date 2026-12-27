@@ -4,19 +4,41 @@
   <title>Final Check in Java</title>
   <introduction>
     <p>At the start, you tried these skills in C++. Now let's see how you use them in Java. Make your own prediction before checking each answer, and use the feedback to trace any result you didn't expect.</p>
-    <p>For the short examples, assume the required imports are in place and file errors are handled. On Runestone, you can edit and run the final program in each set. In the web book, choose a code change and compare its results with what you expected. You earn one practice point for each correct answer.</p>
-    <p>In the full web book, look below the <q>Make it work</q> listing for <q>Try a code change</q>. Pick a replacement for the part marked <c>FIX</c>, then click <q>Check my change</q> to see the results for all three inputs.</p>
+    <p>Compare the Java program on the left with the C++ program on the right. For short puzzles, assume the imports and file handling are in place and <c>in</c> is ready to read input. On Runestone, you can edit and run the final program in each set. In the web book, choose a code change and compare its results with what you expected. You earn one practice point for each correct answer.</p>
+    <p>In the full web book, look below the <q>Make it work</q> listing for <q>Try a code change</q>. Pick a replacement for the Java code marked <c>FIX</c>, then click <q>Check my change</q> to see the results for all three inputs.</p>
     <p>Open <xref ref="final-report" text="title"/> whenever you want to see your progress. Your practice points are saved in this browser.</p>
+    <p>You can also paste a complete program into <url href="https://www.onlinegdb.com/">OnlineGDB</url>. For each repair, try the three inputs separately using <q>Text</q>. A starter should compile, but some results will be wrong until you fix it.</p>
   </introduction>
 
   <section xml:id="final-types" label="final-types">
     <title>Names, types, and values</title>
     <p>Let's begin with names, types, and values, just as we did in C++. Work through the five tasks, then follow the link at the end of the set to see how you did. If you need a break, come back in the same browser to continue.</p>
-    <program language="java"><![CDATA[
-      int items = 12;
-      items -= 4;
-      System.out.println(items);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int items = 12;
+                  items -= 4;
+                  System.out.println(items);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int items = 12;
+              items -= 4;
+              cout << items;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-types-trace" label="final-types-trace">
       <title>Predict the result</title>
@@ -32,7 +54,7 @@
         </choice>
         <choice>
           <statement><p><c>12</c></p></statement>
-          <feedback><p>Read the second line too.</p></feedback>
+          <feedback><p>Look at what <c>-=</c> does to <c>items</c>.</p></feedback>
         </choice>
       </choices>
     </exercise>
@@ -58,6 +80,11 @@
       </areas>
       <feedback><p>Use a <c>double</c> to keep the cents when you store the price.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      double price = 6.25;
+      int count = 2;
+      cout << price * count;
+    ]]></pre>
 
     <exercise xml:id="final-types-order" label="final-types-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -68,14 +95,19 @@
         <block order="1"><cline>System.out.println(cost);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int count = 5;
+      double cost = count * 1.25;
+      cout << cost;
+    ]]></pre>
 
     <exercise xml:id="final-types-code" label="final-types-code">
       <title>Make it work</title>
-      <statement><p>Read the number of items in stock and the number in the new shipment. Print the new total. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read the number of items in stock and the number in the new shipment. Print the new total. Change the part marked FIX.</p></statement>
       <program xml:id="final-types-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int oldCount = in.nextInt(), added = in.nextInt();
@@ -95,11 +127,32 @@
 
   <section xml:id="final-text" label="final-text">
     <title>Text, input, and output</title>
-    <p>Read a full line and print the right text.</p>
-    <program language="java"><![CDATA[
-      String name = "Jo Ray";
-      System.out.println(name.charAt(3));
-    ]]></program>
+    <p>Where do you start counting when you want one letter from a name?</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  String name = "Jo Ray";
+                  System.out.println(name.charAt(3));
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <string>
+          using namespace std;
+          int main() {
+              string name = "Jo Ray";
+              cout << name[3];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-text-trace" label="final-text-trace">
       <title>Predict the result</title>
@@ -133,7 +186,7 @@
 
     <exercise xml:id="final-text-bug" label="final-text-bug">
       <title>Find the bug</title>
-      <statement><p>Read a number on one line and a full name on the next. Pick the one line to fix.</p></statement>
+      <statement><p>Read a number on one line and a full name on the next. Select the line that should read the name. Assume <c>in</c> is ready to read keyboard input.</p></statement>
       <areas language="java">
         <cline><area correct="no">int age = in.nextInt();</area></cline>
         <cline><area correct="yes">String name = in.nextLine();</area></cline>
@@ -141,24 +194,38 @@
       </areas>
       <feedback><p>Call <c>nextLine()</c> once to finish the line with the age. Call it again to read the full name.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int age;
+      cin >> age;
+      string name;
+      getline(cin, name);
+      getline(cin, name);
+      cout << name;
+    ]]></pre>
 
     <exercise xml:id="final-text-order" label="final-text-order" language="java" indentation="show">
       <title>Put the code in order</title>
-      <statement><p>Read a line. Add a greeting and print it.</p></statement>
+      <statement><p>Read a whole line, add a greeting and print the message.</p></statement>
       <blocks randomize="yes">
         <block order="2"><cline>String name = in.nextLine();</cline></block>
         <block order="3"><cline>String msg = "Hi " + name;</cline></block>
         <block order="1"><cline>System.out.println(msg);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      string name;
+      getline(cin, name);
+      string msg = "Hi " + name;
+      cout << msg;
+    ]]></pre>
 
     <exercise xml:id="final-text-code" label="final-text-code">
       <title>Make it work</title>
-      <statement><p>Read a full name. Print the number of characters, including spaces. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read a name made up of English letters and spaces. Print the number of characters, including the spaces. Change the part marked FIX.</p></statement>
       <program xml:id="final-text-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   String s = in.nextLine();
@@ -179,10 +246,30 @@
   <section xml:id="final-math" label="final-math">
     <title>Math and money</title>
     <p>Split a bill without losing the cents.</p>
-    <program language="java"><![CDATA[
-      int cost = 23;
-      System.out.println(cost / 4);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int cost = 23;
+                  System.out.println(cost / 4);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int cost = 23;
+              cout << cost / 4;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-math-trace" label="final-math-trace">
       <title>Predict the result</title>
@@ -224,6 +311,11 @@
       </areas>
       <feedback><p>The program divides the numbers before it stores the result in <c>share</c>. Divide by <c>2.0</c> to keep the fraction.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int bill = 15;
+      double share = bill / 2.0;
+      cout << share;
+    ]]></pre>
 
     <exercise xml:id="final-math-order" label="final-math-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -235,14 +327,20 @@
         <block order="1"><cline>System.out.println(due);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      double cost = 4 * 8.50;
+      double sale = cost * 0.90;
+      double due = sale * 1.075;
+      cout << due;
+    ]]></pre>
 
     <exercise xml:id="final-math-code" label="final-math-code">
       <title>Make it work</title>
-      <statement><p>A shop lists prices in cents. Read the price per item and the number of items. Print the total cost in cents. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>A shop lists prices in cents. Read the price per item and the number of items. Print the total cost in cents. Change the part marked FIX.</p></statement>
       <program xml:id="final-math-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int price = in.nextInt(), count = in.nextInt();
@@ -263,12 +361,34 @@
   <section xml:id="final-if" label="final-if">
     <title>Decisions and logic</title>
     <p>Check both ends of a range.</p>
-    <program language="java"><![CDATA[
-      int age = 17;
-      boolean ticket = true;
-      if (age >= 18 && ticket) System.out.println("Enter");
-      else System.out.println("Wait");
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int age = 17;
+                  boolean ticket = true;
+                  if (age >= 18 && ticket) System.out.println("Enter");
+                  else System.out.println("Wait");
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int age = 17;
+              bool ticket = true;
+              if (age >= 18 && ticket) cout << "Enter";
+              else cout << "Wait";
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-if-trace" label="final-if-trace">
       <title>Predict the result</title>
@@ -291,7 +411,7 @@
 
     <exercise xml:id="final-if-fill" label="final-if-fill">
       <title>Fill in the blank</title>
-      <statement><p>Which operator joins two conditions when at least one must be true? <fillin mode="string" characters="10" answer="||"/></p></statement>
+      <statement><p>Which two-character operator joins two conditions when at least one must be true? <fillin mode="string" characters="10" answer="||"/></p></statement>
       <evaluation>
         <evaluate>
           <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Use two vertical bars for OR.</p></feedback></test>
@@ -310,6 +430,11 @@
       </areas>
       <feedback><p>Check both ends of the range. Scores of 0 and 100 are valid.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int score = 100;
+      if (score >= 0 && score <= 100) cout << "OK";
+      else cout << "Bad";
+    ]]></pre>
 
     <exercise xml:id="final-if-order" label="final-if-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -321,14 +446,20 @@
         <block order="1"><cline>else System.out.println("Other");</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int s = 92;
+      if (s >= 90) cout << "A";
+      else if (s >= 80) cout << "B";
+      else cout << "Other";
+    ]]></pre>
 
     <exercise xml:id="final-if-code" label="final-if-code">
       <title>Make it work</title>
-      <statement><p>Print 1 if the score meets or beats the goal. Print 0 if it falls short. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read the score first and the goal second. Print 1 if the score meets or beats the goal. Print 0 if it falls short. Change the part marked FIX.</p></statement>
       <program xml:id="final-if-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int score = in.nextInt(), goal = in.nextInt();
@@ -349,21 +480,45 @@
   <section xml:id="final-switch" label="final-switch">
     <title>Menus and switch</title>
     <p>Match a case and stop at the right place.</p>
-    <program language="java"><![CDATA[
-      int pick = 2;
-      switch (pick) {
-          case 1: System.out.println("Add");
-          case 2: System.out.println("Pay"); break;
-          default: System.out.println("Help");
-      }
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int pick = 2;
+                  switch (pick) {
+                      case 1: System.out.println("Add");
+                      case 2: System.out.println("Pay"); break;
+                      default: System.out.println("Help");
+                  }
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int pick = 2;
+              switch (pick) {
+                  case 1: cout << "Add";
+                  case 2: cout << "Pay"; break;
+                  default: cout << "Help";
+              }
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-switch-trace" label="final-switch-trace">
       <title>Predict the result</title>
       <statement><p>What does the program print, and in what order?</p></statement>
       <choices>
         <choice>
-          <statement><p><c>Add, then Pay</c></p></statement>
+          <statement><p>Add on one line and Pay on the next</p></statement>
           <feedback><p>Start at the matching case.</p></feedback>
         </choice>
         <choice correct="yes">
@@ -401,6 +556,14 @@
       </areas>
       <feedback><p>Choice 2 should give 15. Check the operator and the order of the numbers.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int a = 20, b = 5;
+      int pick = 2;
+      switch (pick) {
+          case 1: cout << a + b; break;
+          case 2: cout << a - b; break;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-switch-order" label="final-switch-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -413,14 +576,21 @@
         <block order="1"><cline>}</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int pick = 7;
+      switch (pick) {
+          case 1: cout << "Add"; break;
+          default: cout << "Help";
+      }
+    ]]></pre>
 
     <exercise xml:id="final-switch-code" label="final-switch-code">
       <title>Make it work</title>
-      <statement><p>Choice 1 adds, and choice 2 multiplies. For any other choice, print 0. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read the choice first, then two integers. Choice 1 adds, and choice 2 multiplies. For any other choice, print 0. Change the part marked FIX.</p></statement>
       <program xml:id="final-switch-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int pick = in.nextInt(), a = in.nextInt(), b = in.nextInt();
@@ -445,13 +615,36 @@
   <section xml:id="final-while" label="final-while">
     <title>While loops and stop values</title>
     <p>Check when a loop starts and stops.</p>
-    <program language="java"><![CDATA[
-      int n = 0;
-      do {
-          n++;
-      } while (n < 0);
-      System.out.println(n);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int n = 0;
+                  do {
+                      n++;
+                  } while (n < 0);
+                  System.out.println(n);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int n = 0;
+              do {
+                  n++;
+              } while (n < 0);
+              cout << n;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-while-trace" label="final-while-trace">
       <title>Predict the result</title>
@@ -495,6 +688,13 @@
       </areas>
       <feedback><p>Each pass through the loop should make <c>n</c> smaller.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int n = 5;
+      while (n > 0) {
+          n--;
+      }
+      cout << n;
+    ]]></pre>
 
     <exercise xml:id="final-while-order" label="final-while-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -507,14 +707,21 @@
         <block order="1"><cline>System.out.println(rating);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int rating;
+      do {
+          cin >> rating;
+      } while (rating < 1 || rating > 5);
+      cout << rating;
+    ]]></pre>
 
     <exercise xml:id="final-while-code" label="final-while-code">
       <title>Make it work</title>
-      <statement><p>Read an integer and count down by one. Print how many positive numbers you count, including the starting number if it's positive. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read an integer. Count down by one while it's positive and print how many steps it takes to reach zero. For zero or a negative number, print 0. Change the part marked FIX.</p></statement>
       <program xml:id="final-while-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int n = in.nextInt();
@@ -540,14 +747,38 @@
   <section xml:id="final-for" label="final-for">
     <title>For loops, totals, and counters</title>
     <p>Track what the loop adds to the total each time it runs.</p>
-    <program language="java"><![CDATA[
-      int total = 0;
-      for (int n = 1; n <= 5; n++) {
-          if (n == 2) continue;
-          total += n;
-      }
-      System.out.println(total);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int total = 0;
+                  for (int n = 1; n <= 5; n++) {
+                      if (n == 2) continue;
+                      total += n;
+                  }
+                  System.out.println(total);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int total = 0;
+              for (int n = 1; n <= 5; n++) {
+                  if (n == 2) continue;
+                  total += n;
+              }
+              cout << total;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-for-trace" label="final-for-trace">
       <title>Predict the result</title>
@@ -591,6 +822,13 @@
       </areas>
       <feedback><p>Add each day's steps to the running total.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int total = 0;
+      for (int day = 1; day <= 7; day++) {
+          int steps = day * 1000;
+          total += steps;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-for-order" label="final-for-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -603,14 +841,21 @@
         <block order="1"><cline>System.out.println(sum);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int sum = 0;
+      for (int day = 1; day <= 3; day++) {
+          sum += day;
+      }
+      cout << sum;
+    ]]></pre>
 
     <exercise xml:id="final-for-code" label="final-for-code">
       <title>Make it work</title>
-      <statement><p>Read a number n. Find the sum from 1 through n. For 0, print 0. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read a number n. Find the sum from 1 through n. For 0, print 0. Change the part marked FIX.</p></statement>
       <program xml:id="final-for-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int n = in.nextInt();
@@ -633,16 +878,42 @@
   <section xml:id="final-nested" label="final-nested">
     <title>Nested loops</title>
     <p>Trace each row and seat.</p>
-    <program language="java"><![CDATA[
-      int count = 0;
-      for (int r = 1; r <= 2; r++) {
-          for (int s = 1; s <= 5; s++) {
-              if (r == 2 && s == 3) continue;
-              count++;
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int count = 0;
+                  for (int r = 1; r <= 2; r++) {
+                      for (int s = 1; s <= 5; s++) {
+                          if (r == 2 && s == 3) continue;
+                          count++;
+                      }
+                  }
+                  System.out.println(count);
+              }
           }
-      }
-      System.out.println(count);
-    ]]></program>
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int count = 0;
+              for (int r = 1; r <= 2; r++) {
+                  for (int s = 1; s <= 5; s++) {
+                      if (r == 2 && s == 3) continue;
+                      count++;
+                  }
+              }
+              cout << count;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-nested-trace" label="final-nested-trace">
       <title>Predict the result</title>
@@ -687,6 +958,14 @@
       </areas>
       <feedback><p>The inner loop starts at seat 1 and must include seat 4.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int seats = 0;
+      for (int r = 1; r <= 3; r++) {
+          for (int s = 1; s <= 4; s++) {
+              seats++;
+          }
+      }
+    ]]></pre>
 
     <exercise xml:id="final-nested-order" label="final-nested-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -699,14 +978,21 @@
         <block order="1"><cline>System.out.println(n);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int n = 0;
+      for (int r = 0; r < 2; r++) {
+          for (int s = 0; s < 3; s++) n++;
+      }
+      cout << n;
+    ]]></pre>
 
     <exercise xml:id="final-nested-code" label="final-nested-code">
       <title>Make it work</title>
-      <statement><p>Read the number of rows and the number of seats per row. Count every seat in the room. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read the number of rows, then the number of seats per row. Count every seat in the room. Change the part marked FIX.</p></statement>
       <program xml:id="final-nested-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int rows = in.nextInt(), seats = in.nextInt();
@@ -731,13 +1017,36 @@
   <section xml:id="final-calls" label="final-calls">
     <title>Methods and return values</title>
     <p>Trace the arguments in a call and find the return value.</p>
-    <program language="java"><![CDATA[
-      static int cost(int n, int price) {
-          return n * price;
-      }
-      // In main
-      System.out.println(cost(4, 6));
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              static int cost(int n, int price) {
+                  return n * price;
+              }
+
+              public static void main(String[] args) {
+                  System.out.println(cost(4, 6));
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int cost(int n, int price) {
+              return n * price;
+          }
+
+          int main() {
+              cout << cost(4, 6);
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-calls-trace" label="final-calls-trace">
       <title>Predict the result</title>
@@ -780,6 +1089,12 @@
       </areas>
       <feedback><p>Use 2.0 when you divide the sum.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      double mean(int a, int b) {
+          int total = a + b;
+          return total / 2.0;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-calls-order" label="final-calls-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -791,14 +1106,20 @@
         <block order="1"><cline>}</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int sale(int cost, int cut) {
+          int due = cost - cut;
+          return due;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-calls-code" label="final-calls-code">
       <title>Make it work</title>
-      <statement><p>Read two numbers and print the larger one. If the numbers are equal, print that number once. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read two numbers and print the larger one. If the numbers are equal, print that number once. Change the part marked FIX.</p></statement>
       <program xml:id="final-calls-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               static int larger(int a, int b) {
                   return (/* FIX */ a < b /* end */) ? a : b;
               }
@@ -822,15 +1143,40 @@
   <section xml:id="final-scope" label="final-scope">
     <title>Local names and copies</title>
     <p>Which value changes, the copy or the one in <c>main</c>?</p>
-    <program language="java"><![CDATA[
-      static void bump(int x) {
-          x++;
-      }
-      // In main
-      int mark = 84;
-      bump(mark);
-      System.out.println(mark);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              static void bump(int x) {
+                  x++;
+              }
+
+              public static void main(String[] args) {
+                  int mark = 84;
+                  bump(mark);
+                  System.out.println(mark);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          void bump(int x) {
+              x++;
+          }
+
+          int main() {
+              int mark = 84;
+              bump(mark);
+              cout << mark;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-scope-trace" label="final-scope-trace">
       <title>Predict the result</title>
@@ -874,25 +1220,38 @@
       </areas>
       <feedback><p>The scope of <c>doubleA</c> ends at the closing brace. Print its value inside the block.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int a = 3;
+      if (a > 0) {
+          int doubleA = a * 2;
+          cout << doubleA;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-scope-order" label="final-scope-order" language="java" indentation="show">
       <title>Put the code in order</title>
-      <statement><p>Save the result of the call before you print it. Assume <c>bump</c> returns the new value.</p></statement>
+      <statement><p>Save the result of the call before you print it. Use <c>plusOne</c>, which returns its argument plus one. Save that value in <c>next</c>, then copy it to <c>mark</c>.</p></statement>
       <blocks randomize="yes">
         <block order="2"><cline>int mark = 55;</cline></block>
-        <block order="3"><cline>int next = bump(mark);</cline></block>
+        <block order="3"><cline>int next = plusOne(mark);</cline></block>
         <block order="4"><cline>mark = next;</cline></block>
         <block order="1"><cline>System.out.println(mark);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int mark = 55;
+      int next = plusOne(mark);
+      mark = next;
+      cout << mark;
+    ]]></pre>
 
     <exercise xml:id="final-scope-code" label="final-scope-code">
       <title>Make it work</title>
-      <statement><p>The <c>bonus</c> method returns the score plus five. Store the result in <c>mark</c> and print it. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>The <c>bonus</c> method returns the score plus five. Store the result in <c>mark</c> and print it. Change the part marked FIX.</p></statement>
       <program xml:id="final-scope-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               static int bonus(int n) {
                   return n + 5;
               }
@@ -917,10 +1276,30 @@
   <section xml:id="final-array" label="final-array">
     <title>Arrays and indexes</title>
     <p>Choose a valid index and visit each value.</p>
-    <program language="java"><![CDATA[
-      int[] a = {9, 3, 7, 8};
-      System.out.println(a[a.length - 2]);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] a = {9, 3, 7, 8};
+                  System.out.println(a[a.length - 2]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int a[] = {9, 3, 7, 8};
+              cout << a[4 - 2];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-array-trace" label="final-array-trace">
       <title>Predict the result</title>
@@ -963,6 +1342,12 @@
       </areas>
       <feedback><p>Use <c>&lt;</c> in the loop condition. The last valid index is one less than the array length.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int a[] = {4, 8, 12};
+      for (int i = 0; i < 3; i++) {
+          cout << a[i] << endl;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-array-order" label="final-array-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -976,14 +1361,22 @@
         <block order="1"><cline>System.out.println(high);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int a[] = {8, 12, 6};
+      int high = a[0];
+      for (int i = 1; i < 3; i++) {
+          if (a[i] > high) high = a[i];
+      }
+      cout << high;
+    ]]></pre>
 
     <exercise xml:id="final-array-code" label="final-array-code">
       <title>Make it work</title>
-      <statement><p>Read three daily step counts. Print the count for day two. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read three daily step counts. Print the count for day two. Change the part marked FIX.</p></statement>
       <program xml:id="final-array-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int x = in.nextInt(), y = in.nextInt(), z = in.nextInt();
@@ -1005,10 +1398,30 @@
   <section xml:id="final-grid" label="final-grid">
     <title>Rows and columns</title>
     <p>Read a grid by row and column.</p>
-    <program language="java"><![CDATA[
-      int[][] seats = {{2, 4, 6}, {1, 3, 5}};
-      System.out.println(seats[0][2]);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[][] seats = {{2, 4, 6}, {1, 3, 5}};
+                  System.out.println(seats[0][2]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int seats[2][3] = {{2, 4, 6}, {1, 3, 5}};
+              cout << seats[0][2];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-grid-trace" label="final-grid-trace">
       <title>Predict the result</title>
@@ -1052,6 +1465,13 @@
       </areas>
       <feedback><p>There are two rows and three columns. Check where the inner loop stops.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int seats[2][3] = {{1, 0, 1}, {1, 1, 0}};
+      int count = 0;
+      for (int r = 0; r < 2; r++) {
+          for (int c = 0; c < 3; c++) count++;
+      }
+    ]]></pre>
 
     <exercise xml:id="final-grid-order" label="final-grid-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -1064,14 +1484,21 @@
         <block order="1"><cline>System.out.println(total);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int total = 0;
+      for (int c = 0; c < 3; c++) {
+          total += seats[1][c];
+      }
+      cout << total;
+    ]]></pre>
 
     <exercise xml:id="final-grid-code" label="final-grid-code">
       <title>Make it work</title>
-      <statement><p>Read the row and column indexes. Both start at zero. Print the value at that position. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read a row index (0 or 1) and a column index (0, 1, or 2). Print the value at that position. Change the part marked FIX.</p></statement>
       <program xml:id="final-grid-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int r = in.nextInt(), c = in.nextInt();
@@ -1093,12 +1520,34 @@
   <section xml:id="final-search" label="final-search">
     <title>Linear and binary search</title>
     <p>Find a match or rule out half a sorted list.</p>
-    <program language="java"><![CDATA[
-      int[] a = {101, 115, 127, 140, 156, 168, 190, 205};
-      int low = 4, high = 7;
-      int mid = (low + high) / 2;
-      System.out.println(a[mid]);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] a = {101, 115, 127, 140, 156, 168, 190, 205};
+                  int low = 4, high = 7;
+                  int mid = (low + high) / 2;
+                  System.out.println(a[mid]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int a[] = {101, 115, 127, 140, 156, 168, 190, 205};
+              int low = 4, high = 7;
+              int mid = (low + high) / 2;
+              cout << a[mid];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-search-trace" label="final-search-trace">
       <title>Predict the result</title>
@@ -1143,10 +1592,21 @@
       </areas>
       <feedback><p>Use <c>break</c> to stop at the first match. Otherwise, a later match can change the answer.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int a[] = {7, 2, 7};
+      int found = -1;
+      for (int i = 0; i < 3; i++) {
+          if (a[i] == 7) {
+              found = i;
+              break;
+          }
+      }
+      cout << found;
+    ]]></pre>
 
     <exercise xml:id="final-search-order" label="final-search-order" language="java" indentation="show">
       <title>Put the code in order</title>
-      <statement><p>Find the middle index of the sorted array. If the target is larger than the middle value, skip the lower half.</p></statement>
+      <statement><p>Declare the array first, then set the search limits and find the middle index. If 8 is larger than the middle value, skip the lower half.</p></statement>
       <blocks randomize="yes">
         <block order="2"><cline>int[] a = {2, 5, 8, 9};</cline></block>
         <block order="3"><cline>int low = 0, high = 3;</cline></block>
@@ -1154,14 +1614,20 @@
         <block order="1"><cline>if (a[mid] &lt; 8) low = mid + 1;</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int a[] = {2, 5, 8, 9};
+      int low = 0, high = 3;
+      int mid = (low + high) / 2;
+      if (a[mid] < 8) low = mid + 1;
+    ]]></pre>
 
     <exercise xml:id="final-search-code" label="final-search-code">
       <title>Make it work</title>
-      <statement><p>Read the number to search for. Print the index of its first match, or <c>-1</c> if it isn't in the array. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read the number to search for. Print the index of its first match, or <c>-1</c> if it isn't in the array. Change the part marked FIX.</p></statement>
       <program xml:id="final-search-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int key = in.nextInt();
@@ -1187,13 +1653,36 @@
   <section xml:id="final-sort" label="final-sort">
     <title>Selection sort</title>
     <p>Find the smallest item and make a safe swap.</p>
-    <program language="java"><![CDATA[
-      int[] a = {6, 2, 4};
-      int saved = a[0];
-      a[0] = a[1];
-      a[1] = saved;
-      System.out.println(a[1]);
-    ]]></program>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          public class Main {
+              public static void main(String[] args) {
+                  int[] a = {6, 2, 4};
+                  int saved = a[0];
+                  a[0] = a[1];
+                  a[1] = saved;
+                  System.out.println(a[1]);
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          using namespace std;
+          int main() {
+              int a[] = {6, 2, 4};
+              int saved = a[0];
+              a[0] = a[1];
+              a[1] = saved;
+              cout << a[1];
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-sort-trace" label="final-sort-trace">
       <title>Predict the result</title>
@@ -1236,6 +1725,12 @@
       </areas>
       <feedback><p>The first entry now holds 2. Put the saved value in the second entry.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int a[] = {8, 2};
+      int saved = a[0];
+      a[0] = a[1];
+      a[1] = saved;
+    ]]></pre>
 
     <exercise xml:id="final-sort-order" label="final-sort-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -1248,14 +1743,21 @@
         <block order="1"><cline>System.out.println(a[0]);</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      int a[] = {9, 3};
+      int saved = a[0];
+      a[0] = a[1];
+      a[1] = saved;
+      cout << a[0];
+    ]]></pre>
 
     <exercise xml:id="final-sort-code" label="final-sort-code">
       <title>Make it work</title>
-      <statement><p>Read three numbers and print the smallest one. That's the value that comes first when you sort from smallest to largest. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Read three numbers and print the smallest one. That's the value that comes first when you sort from smallest to largest. Change the part marked FIX.</p></statement>
       <program xml:id="final-sort-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int x = in.nextInt(), y = in.nextInt(), z = in.nextInt();
@@ -1280,17 +1782,48 @@
 
   <section xml:id="final-read" label="final-read">
     <title>Reading text files</title>
-    <p>Check whether the program read a score and handle an empty file.</p>
-    <program language="java"><![CDATA[
-      // Assume scores.txt holds 9 4 skip 7.
-      Scanner file = new Scanner(new File("scores.txt"));
-      int count = 0;
-      while (file.hasNextInt()) {
-          file.nextInt();
-          count++;
-      }
-      System.out.println(count);
-    ]]></program>
+    <p>The program creates a sample file, then opens it for reading. Trace each successful read. Use a fresh project so you can safely replace the sample file.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          import java.io.*;
+          import java.util.Scanner;
+          public class Main {
+              public static void main(String[] args) throws IOException {
+                  try (PrintWriter out = new PrintWriter("scores.txt")) {
+                      out.println("9 4 skip 7");
+                  }
+                  try (Scanner file = new Scanner(new File("scores.txt"))) {
+                      int count = 0;
+                      while (file.hasNextInt()) {
+                          file.nextInt();
+                          count++;
+                      }
+                      System.out.println(count);
+                  }
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <fstream>
+          using namespace std;
+          int main() {
+              ofstream out("scores.txt");
+              out << "9 4 skip 7";
+              out.close();
+              ifstream file("scores.txt");
+              int n, count = 0;
+              while (file >> n) count++;
+              cout << count;
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-read-trace" label="final-read-trace">
       <title>Predict the result</title>
@@ -1324,7 +1857,7 @@
 
     <exercise xml:id="final-read-bug" label="final-read-bug">
       <title>Find the bug</title>
-      <statement><p>A <c>Scanner</c> named <c>file</c> is ready to read the scores. Count each score once. Pick the one line to fix.</p></statement>
+      <statement><p>A <c>Scanner</c> named <c>file</c> is ready to read the scores. Count each score once. Which line inside the loop needs to read a score as well as count it?</p></statement>
       <areas language="java">
         <cline><area correct="no">int count = 0;</area></cline>
         <cline><area correct="no">while (file.hasNextInt()) {</area></cline>
@@ -1334,10 +1867,17 @@
       </areas>
       <feedback><p>Increasing the count leaves the scanner in the same place. Call <c>file.nextInt()</c> to read each score.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int count = 0, score;
+      while (file >> score) {
+          count++;
+      }
+      cout << count;
+    ]]></pre>
 
     <exercise xml:id="final-read-order" label="final-read-order" language="java" indentation="show">
       <title>Put the code in order</title>
-      <statement><p>Open the score file and set the counter to zero. Count the scores, then close the file. Assume the file opens without an error.</p></statement>
+      <statement><p>Open the score file first, then set the counter to zero. Count the scores, then close the file. Assume the file opens without an error.</p></statement>
       <blocks randomize="yes">
         <block order="2"><cline>Scanner file = new Scanner(new File("scores.txt"));</cline></block>
         <block order="3"><cline>int count = 0;</cline></block>
@@ -1345,14 +1885,20 @@
         <block order="1"><cline>file.close();</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      ifstream file("scores.txt");
+      int n, count = 0;
+      while (file >> n) count++;
+      file.close();
+    ]]></pre>
 
     <exercise xml:id="final-read-code" label="final-read-code">
       <title>Make it work</title>
-      <statement><p>Treat the input as a file of scores. Read all the scores and print their sum. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Treat the input as a file of scores. Read all the scores and print their sum. Change the part marked FIX.</p></statement>
       <program xml:id="final-read-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int total = 0;
@@ -1376,13 +1922,43 @@
 
   <section xml:id="final-write" label="final-write">
     <title>Writing a report</title>
-    <p>Write a report without replacing the source data.</p>
-    <program language="java"><![CDATA[
-      PrintWriter out = new PrintWriter("report.txt");
-      int count = 7;
-      out.print("Days " + count);
-      out.close();
-    ]]></program>
+    <p>Try this in a fresh project. After writing the report, the program opens it again so you can see what it saved.</p>
+    <sidebyside widths="49% 49%" margins="0%" valign="top">
+      <stack>
+        <p><em>Java</em></p>
+        <program language="java"><![CDATA[
+          import java.io.*;
+          import java.util.Scanner;
+          public class Main {
+              public static void main(String[] args) throws IOException {
+                  PrintWriter out = new PrintWriter("report.txt");
+                  int count = 7;
+                  out.print("Days " + count);
+                  out.close();
+                  try (Scanner in = new Scanner(new File("report.txt"))) {
+                      System.out.println(in.nextLine());
+                  }
+              }
+          }
+        ]]></program>
+      </stack>
+      <stack>
+        <p><em>C++</em></p>
+        <program language="cpp"><![CDATA[
+          #include <iostream>
+          #include <fstream>
+          using namespace std;
+          int main() {
+              ofstream out("report.txt");
+              int count = 7;
+              out << "Days " << count;
+              out.close();
+              ifstream in("report.txt");
+              cout << in.rdbuf();
+          }
+        ]]></program>
+      </stack>
+    </sidebyside>
 
     <exercise xml:id="final-write-trace" label="final-write-trace">
       <title>Predict the result</title>
@@ -1405,11 +1981,11 @@
 
     <exercise xml:id="final-write-fill" label="final-write-fill">
       <title>Fill in the blank</title>
-      <statement><p>Which Java class did we use to write to a file with <c>println</c>? <fillin mode="string" characters="10" answer="PrintWriter"/></p></statement>
+      <statement><p>Which method should you call on <c>out</c> to finish writing and release the file? Type just the method name. <fillin mode="string" characters="10" answer="close"/></p></statement>
       <evaluation>
         <evaluate>
-          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Its name joins Print and Writer.</p></feedback></test>
-          <test><strcmp>.*</strcmp><feedback><p>Its name joins Print and Writer.</p></feedback></test>
+          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Look at the call just before we open the file for reading.</p></feedback></test>
+          <test><strcmp>.*</strcmp><feedback><p>Look at the call just before we open the file for reading.</p></feedback></test>
         </evaluate>
       </evaluation>
     </exercise>
@@ -1425,6 +2001,12 @@
       </areas>
       <feedback><p>Opening a file for writing can erase its contents. Give the report its own file name.</p></feedback>
     </exercise>
+    <pre><![CDATA[
+      int count = 10;
+      ofstream out("report.txt");
+      out << count << endl;
+      out.close();
+    ]]></pre>
 
     <exercise xml:id="final-write-order" label="final-write-order" language="java" indentation="show">
       <title>Put the code in order</title>
@@ -1436,14 +2018,20 @@
         <block order="1"><cline>out.close();</cline></block>
       </blocks>
     </exercise>
+    <pre><![CDATA[
+      ofstream out("week.txt");
+      out << "Days ";
+      out << 7 << endl;
+      out.close();
+    ]]></pre>
 
     <exercise xml:id="final-write-code" label="final-write-code">
       <title>Make it work</title>
-      <statement><p>Build one report line in memory. Read two costs. Print the word <c>Total</c>, one space, and the sum. Change the part marked FIX. Check all three cases.</p></statement>
+      <statement><p>Build one report line in memory. Read two whole-dollar costs. Print the word <c>Total</c>, one space, and the sum. Change the part marked FIX.</p></statement>
       <program xml:id="final-write-editor" language="java" interactive="activecode">
         <code><![CDATA[
           import java.util.Scanner;
-          public class Practice {
+          public class Main {
               public static void main(String[] args) {
                   Scanner in = new Scanner(System.in);
                   int a = in.nextInt(), b = in.nextInt();
@@ -1462,205 +2050,8 @@
         </tests>
       </program>
     </exercise>
+    <p>A <c>StringWriter</c> keeps the report in memory. You can print its contents as soon as you finish writing the line.</p>
     <p>Need a hand? Review <xref ref="files-java" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
-  </section>
-
-  <section xml:id="final-objects" label="final-objects">
-    <title>Fields and constructors</title>
-    <p>Match each student's name with the right score.</p>
-    <program language="java"><![CDATA[
-      class Entry {
-          String name;
-          int score;
-          Entry(String who, int n) { name = who; score = n; }
-      }
-      // In main
-      Entry a = new Entry("Jo", 78);
-      System.out.println(a.name + " " + a.score);
-    ]]></program>
-
-    <exercise xml:id="final-objects-trace" label="final-objects-trace">
-      <title>Predict the result</title>
-      <statement><p>Which pair does the program print?</p></statement>
-      <choices>
-        <choice>
-          <statement><p><c>Jo 0</c></p></statement>
-          <feedback><p>The constructor sets score.</p></feedback>
-        </choice>
-        <choice correct="yes">
-          <statement><p><c>Jo 78</c></p></statement>
-          <feedback><p>The constructor saves both inputs.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p><c>who n</c></p></statement>
-          <feedback><p>The fields hold values.</p></feedback>
-        </choice>
-      </choices>
-    </exercise>
-
-    <exercise xml:id="final-objects-fill" label="final-objects-fill">
-      <title>Fill in the blank</title>
-      <statement><p>What keyword makes a new object in the example? <fillin mode="string" characters="10" answer="new"/></p></statement>
-      <evaluation>
-        <evaluate>
-          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Look just before the call to Entry.</p></feedback></test>
-          <test><strcmp>.*</strcmp><feedback><p>Look just before the call to Entry.</p></feedback></test>
-        </evaluate>
-      </evaluation>
-    </exercise>
-
-    <exercise xml:id="final-objects-bug" label="final-objects-bug">
-      <title>Find the bug</title>
-      <statement><p>Save the input in the field. Pick the one line to fix.</p></statement>
-      <areas language="java">
-        <cline><area correct="no">class Mark {</area></cline>
-        <cline><area correct="no">    private int score;</area></cline>
-        <cline><area correct="no">    Mark(int score) {</area></cline>
-        <cline><area correct="yes">        score = score;</area></cline>
-        <cline><area correct="no">    }</area></cline>
-        <cline><area correct="no">}</area></cline>
-      </areas>
-      <feedback><p>Put <c>this.score</c> on the left side of the assignment to set the field.</p></feedback>
-    </exercise>
-
-    <exercise xml:id="final-objects-order" label="final-objects-order" language="java" indentation="show">
-      <title>Put the code in order</title>
-      <statement><p>Build a class with a private field first. Then set it in the constructor.</p></statement>
-      <blocks randomize="yes">
-        <block order="2"><cline>class Mark {</cline></block>
-        <block order="3"><cline>    private int score;</cline></block>
-        <block order="4"><cline>    Mark(int n) {</cline></block>
-        <block order="5"><cline>        score = n;</cline></block>
-        <block order="1"><cline>    }</cline><cline>}</cline></block>
-      </blocks>
-    </exercise>
-
-    <exercise xml:id="final-objects-code" label="final-objects-code">
-      <title>Make it work</title>
-      <statement><p>Make an entry from the given score. Save the value in the field and print the result. Change the part marked FIX. Check all three cases.</p></statement>
-      <program xml:id="final-objects-editor" language="java" interactive="activecode">
-        <code><![CDATA[
-          import java.util.Scanner;
-          public class Practice {
-              static class Entry {
-                  int score;
-                  Entry(int n) { score = /* FIX */ 0 /* end */; }
-              }
-              public static void main(String[] args) {
-                  Scanner in = new Scanner(System.in);
-                  int n = in.nextInt();
-                  Entry a = new Entry(n);
-                  System.out.println(a.score);
-              }
-          }
-        ]]></code>
-        <tests>
-          <iotest><input>88</input><output>88</output></iotest>
-          <iotest><input>0</input><output>0</output></iotest>
-          <iotest><input>100</input><output>100</output></iotest>
-        </tests>
-      </program>
-    </exercise>
-    <p>Need a hand? Review <xref ref="classes-object" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
-  </section>
-
-  <section xml:id="final-updates" label="final-updates">
-    <title>Instance methods and updates</title>
-    <p>Update one score and leave the rest alone.</p>
-    <program language="java"><![CDATA[
-      class Mark {
-          int value = 72;
-          void add() { value += 3; }
-      }
-      // In main
-      Mark a = new Mark();
-      Mark b = new Mark();
-      a.add();
-      System.out.println(b.value);
-    ]]></program>
-
-    <exercise xml:id="final-updates-trace" label="final-updates-trace">
-      <title>Predict the result</title>
-      <statement><p>What will you see?</p></statement>
-      <choices>
-        <choice correct="yes">
-          <statement><p><c>72</c></p></statement>
-          <feedback><p>The program calls the method on <c>a</c>. The score in <c>b</c> stays the same.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p><c>0</c></p></statement>
-          <feedback><p>Each value starts at 72.</p></feedback>
-        </choice>
-        <choice>
-          <statement><p><c>75</c></p></statement>
-          <feedback><p>That's the new value in <c>a</c>.</p></feedback>
-        </choice>
-      </choices>
-    </exercise>
-
-    <exercise xml:id="final-updates-fill" label="final-updates-fill">
-      <title>Fill in the blank</title>
-      <statement><p>The starting score is 78. The <c>update</c> method accepts scores from 0 through 100. If you try 95 and then -1, what score is saved? <fillin mode="string" characters="10" answer="95"/></p></statement>
-      <evaluation>
-        <evaluate>
-          <test correct="yes"><strcmp use-answer="yes"/><feedback><p>Right. Keep the last valid change.</p></feedback></test>
-          <test><strcmp>.*</strcmp><feedback><p>Keep the last valid change.</p></feedback></test>
-        </evaluate>
-      </evaluation>
-    </exercise>
-
-    <exercise xml:id="final-updates-bug" label="final-updates-bug">
-      <title>Find the bug</title>
-      <statement><p>Allow a score change only in the range 0 to 100. Pick the one line to fix.</p></statement>
-      <areas language="java">
-        <cline><area correct="no">private int score;</area></cline>
-        <cline><area correct="no">void update(int n) {</area></cline>
-        <cline><area correct="yes">    if (n &gt;= 0 || n &lt;= 100) score = n;</area></cline>
-        <cline><area correct="no">}</area></cline>
-      </areas>
-      <feedback><p>Both conditions must be true. With OR, every integer passes the test.</p></feedback>
-    </exercise>
-
-    <exercise xml:id="final-updates-order" label="final-updates-order" language="java" indentation="show">
-      <title>Put the code in order</title>
-      <statement><p>Create an <c>Entry</c> with a score of 60. Use <c>update</c> to change the score to 80. Then print the result of <c>report</c>.</p></statement>
-      <blocks randomize="yes">
-        <block order="2"><cline>Entry a = new Entry(60);</cline></block>
-        <block order="3"><cline>a.update(80);</cline></block>
-        <block order="4"><cline>String result = a.report();</cline></block>
-        <block order="1"><cline>System.out.println(result);</cline></block>
-      </blocks>
-    </exercise>
-
-    <exercise xml:id="final-updates-code" label="final-updates-code">
-      <title>Make it work</title>
-      <statement><p>Start at 70. Read a new score. Keep it only if it is from 0 through 100. Print the saved score. Change the part marked FIX. Check all three cases.</p></statement>
-      <program xml:id="final-updates-editor" language="java" interactive="activecode">
-        <code><![CDATA[
-          import java.util.Scanner;
-          public class Practice {
-              static class Entry {
-                  private int score = 70;
-                  void update(int n) {
-                      if (n >= 0 /* FIX */ || /* end */ n <= 100) score = n;
-                  }
-              }
-              public static void main(String[] args) {
-                  Scanner in = new Scanner(System.in);
-                  Entry a = new Entry();
-                  a.update(in.nextInt());
-                  System.out.println(a.score);
-              }
-          }
-        ]]></code>
-        <tests>
-          <iotest><input>-1</input><output>70</output></iotest>
-          <iotest><input>100</input><output>100</output></iotest>
-          <iotest><input>101</input><output>70</output></iotest>
-        </tests>
-      </program>
-    </exercise>
-    <p>Need a hand? Review <xref ref="classes-studio" text="title"/> or see <xref ref="final-report" text="title"/>.</p>
   </section>
 
   <section xml:id="final-report" label="final-report">

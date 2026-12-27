@@ -115,26 +115,9 @@ window.bridgeChecks = {
     {
       "id": "write",
       "title": "Writing a report",
-      "lesson": "files-cpp",
+      "lesson": "files-java",
       "skill": "Write a report without replacing the source data.",
-      "finalTitle": "Writing a report",
-      "finalLesson": "files-java"
-    },
-    {
-      "id": "objects",
-      "title": "Keeping names and scores together",
-      "lesson": "classes-cpp",
-      "skill": "Match each student's name with the right score.",
-      "finalTitle": "Fields and constructors",
-      "finalLesson": "classes-object"
-    },
-    {
-      "id": "updates",
-      "title": "Updating one record",
-      "lesson": "classes-cpp",
-      "skill": "Update one score and leave the rest alone.",
-      "finalTitle": "Instance methods and updates",
-      "finalLesson": "classes-studio"
+      "finalTitle": "Writing a report"
     }
   ],
   "labs": {
@@ -698,76 +681,6 @@ window.bridgeChecks = {
         ]
       }
     },
-    "ready-objects": {
-      "options": [
-        "0",
-        "scores[0]",
-        "scores[1]"
-      ],
-      "clue": "Keep the score you read for this student.",
-      "inputs": [
-        "61 80",
-        "0 6",
-        "8 0"
-      ],
-      "expected": [
-        "80",
-        "6",
-        "0"
-      ],
-      "outputs": {
-        "0": [
-          "0",
-          "0",
-          "0"
-        ],
-        "scores[0]": [
-          "61",
-          "0",
-          "8"
-        ],
-        "scores[1]": [
-          "80",
-          "6",
-          "0"
-        ]
-      }
-    },
-    "ready-updates": {
-      "options": [
-        "||",
-        "!=",
-        "&&"
-      ],
-      "clue": "Check that the score is at least 0 and at most 100. Try both limits.",
-      "inputs": [
-        "-2",
-        "0",
-        "106"
-      ],
-      "expected": [
-        "70",
-        "0",
-        "70"
-      ],
-      "outputs": {
-        "||": [
-          "-2",
-          "0",
-          "106"
-        ],
-        "!=": [
-          "-2",
-          "70",
-          "106"
-        ],
-        "&&": [
-          "70",
-          "0",
-          "70"
-        ]
-      }
-    },
     "final-types": {
       "options": [
         "*",
@@ -1325,76 +1238,6 @@ window.bridgeChecks = {
           "Total 10",
           "Total 2",
           "Total 12"
-        ]
-      }
-    },
-    "final-objects": {
-      "options": [
-        "n",
-        "0",
-        "n + 1"
-      ],
-      "clue": "Keep the score you read for this student.",
-      "inputs": [
-        "88",
-        "0",
-        "100"
-      ],
-      "expected": [
-        "88",
-        "0",
-        "100"
-      ],
-      "outputs": {
-        "n": [
-          "88",
-          "0",
-          "100"
-        ],
-        "0": [
-          "0",
-          "0",
-          "0"
-        ],
-        "n + 1": [
-          "89",
-          "1",
-          "101"
-        ]
-      }
-    },
-    "final-updates": {
-      "options": [
-        "&&",
-        "||",
-        "!="
-      ],
-      "clue": "Check that the score is at least 0 and at most 100. Try both limits.",
-      "inputs": [
-        "-1",
-        "100",
-        "101"
-      ],
-      "expected": [
-        "70",
-        "100",
-        "70"
-      ],
-      "outputs": {
-        "&&": [
-          "70",
-          "100",
-          "70"
-        ],
-        "||": [
-          "-1",
-          "100",
-          "101"
-        ],
-        "!=": [
-          "-1",
-          "70",
-          "101"
         ]
       }
     }
