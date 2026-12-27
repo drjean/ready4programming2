@@ -1,4 +1,4 @@
-# Help write Java for C++ Developers
+# Help write Basic Java for C++ developers
 
 Pick your starter file in the [chapter list](README.md#chapter-leads). Each chapter has a goal and an example you can check. The instructor keeps the book order, the two checks, and the build settings under review.
 

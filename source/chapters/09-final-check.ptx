@@ -5,6 +5,7 @@
   <introduction>
     <p>At the start, you tried these skills in C++. Now let's see how you use them in Java. Make your own prediction before checking each answer, and use the feedback to trace any result you didn't expect.</p>
     <p>For the short examples, assume the required imports are in place and file errors are handled. On Runestone, you can edit and run the final program in each set. In the web book, choose a code change and compare its results with what you expected. You earn one practice point for each correct answer.</p>
+    <p>In the full web book, look below the <q>Make it work</q> listing for <q>Try a code change</q>. Pick a replacement for the part marked <c>FIX</c>, then click <q>Check my change</q> to see the results for all three inputs.</p>
     <p>Open <xref ref="final-report" text="title"/> whenever you want to see your progress. Your practice points are saved in this browser.</p>
   </introduction>
 

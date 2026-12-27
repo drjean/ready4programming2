@@ -1,6 +1,12 @@
-# Java for C++ Developers
+# Basic Java for C++ developers
 
 If you know the basics of C++ and want to learn Java, start by reviewing the ideas you already know. Each lesson takes a familiar C++ example and shows how it translates into Java. Along the way, you'll predict results, put code in order, fix bugs, and check your understanding. Use made-up names and scores for the labs.
+
+## License and contributions
+
+This open-source book is distributed under the [MIT License](LICENSE). You can use it, adapt it, and share copies, including commercially, as long as copies or substantial portions retain the copyright and permission notices. The material comes without warranty.
+
+Anyone can help make programming easier to teach and learn for today's students. See the [contribution guide](CONTRIBUTING.md) to suggest clearer explanations, better examples, or stronger exercises.
 
 ## Preview the book
 

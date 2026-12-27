@@ -88,7 +88,7 @@
 
     <exercise xml:id="choices-grade" label="choices-grade">
       <title>Coding studio</title>
-      <statement><p>Finish the grading scale. The cutoffs are 90 for an A, 80 for a B, 70 for a C, and 60 for a D. Give an F for scores from 0 to 59. Keep the check for invalid scores. Try 84 and 101.</p></statement>
+      <statement><p>Finish the grading scale. The cutoffs are 90 for an A, 80 for a B, 70 for a C, and 60 for a D. Give an F for scores from 0 to 59. Keep the check for invalid scores. Try 84 and 101, then check the cutoffs.</p></statement>
       <program xml:id="choices-grade-editor" language="java" interactive="activecode">
         <code><![CDATA[
           // First name and last name
@@ -135,6 +135,11 @@
               public void case4() {
                   String actual = String.valueOf(Grades.letter(84));
                   assertTrue(getResults("B", actual, "Score 84", actual.equals("B")));
+              }
+              @Test
+              public void minimumB() {
+                  String actual = String.valueOf(Grades.letter(80));
+                  assertTrue(getResults("B", actual, "Score 80 is the first B", actual.equals("B")));
               }
               @Test
               public void case5() {

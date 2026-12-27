@@ -182,7 +182,7 @@
     <exercise xml:id="files-full" label="files-full">
       <title>Use a real file</title>
       <statement><p>Use the file code above to call <c>FileStats.average(in)</c> with a real file. Try ten scores from 10 to 100 in steps of 10. Then add the highest and lowest scores to your report. Write it to a new file.</p></statement>
-      <hint><p>In <c>ReadScores</c>, replace the counting loop and its output with a call to <c>FileStats.average(in)</c>. To track the high and low, start both at the first score you read inside <c>average</c>. Expect a mean of 55, a high of 100, and a low of 10.</p></hint>
+      <hint><p>In <c>ReadScores</c>, print the result of <c>FileStats.average(in)</c> in place of the counting loop and its output. For the report with three statistics, write a separate method that reads the file once and returns all three values as text. Initialize the high and low with the first score. Expect a mean of 55, a high of 100, and a low of 10.</p></hint>
     </exercise>
 
     <exercise xml:id="files-expenses" label="files-expenses">

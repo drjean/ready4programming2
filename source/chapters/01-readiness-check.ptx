@@ -5,6 +5,7 @@
   <introduction>
     <p>Before we start writing Java, let's see which C++ concepts you can already explain and which ones need a little practice. Try each task on your own first. If you get stuck, the feedback can help you decide what to review.</p>
     <p>For the short examples, assume the required headers are in place and standard names such as <c>cout</c> are available. You earn one practice point for each correct answer.</p>
+    <p>For each <q>Make it work</q> checkpoint, use <q>Try a code change</q> below the listing in the full web book. Pick a replacement for the part marked <c>FIX</c>, then click <q>Check my change</q> to see the results for all three inputs. In a Runestone course, you can edit and run the C++ code directly.</p>
     <p>You can open <xref ref="ready-report" text="title"/> as you go. Your practice points are saved in this browser, so you can return to the report and pick up where you left off.</p>
   </introduction>
 
@@ -1515,14 +1516,14 @@
 
     <exercise xml:id="ready-objects-bug" label="ready-objects-bug">
       <title>Find the bug</title>
-      <statement><p>Print the pair at index 1. Pick the one line to fix.</p></statement>
+      <statement><p>Print the name and score at index 1, separated by a space. Pick the line that reads from the wrong index.</p></statement>
       <areas language="cpp">
         <cline><area correct="no">string names[] = {"Mia", "Kai"};</area></cline>
         <cline><area correct="no">int scores[] = {84, 91};</area></cline>
-        <cline><area correct="no">cout &lt;&lt; names[1];</area></cline>
+        <cline><area correct="no">cout &lt;&lt; names[1] &lt;&lt; " ";</area></cline>
         <cline><area correct="yes">cout &lt;&lt; scores[0];</area></cline>
       </areas>
-      <feedback><p>Use the same index for both pieces of the record.</p></feedback>
+      <feedback><p>Use index 1 for both arrays to print <c>Kai 91</c>.</p></feedback>
     </exercise>
 
     <exercise xml:id="ready-objects-order" label="ready-objects-order" language="cpp" indentation="show">

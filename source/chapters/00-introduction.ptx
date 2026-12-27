@@ -129,6 +129,12 @@
     <p>You can use these same skills to check the code an AI tool writes in C++ or Java.</p>
     <p>Now suppose a job interviewer asks you to find the highest score in a file. Can you explain your plan, write the code, and show what happens when the file is empty?</p>
     <p>That's why I still teach you how to code. You need to know how to check an AI tool's work and explain your own.</p>
-    <p>Ready to try it? Start with the <xref ref="ch-ready" text="title"/>. To help write a lesson, see the <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">student guide</url>.</p>
+    <p>Ready to try it? Start with the <xref ref="ch-ready" text="title"/>.</p>
+  </section>
+
+  <section xml:id="intro-contribute" label="intro-contribute">
+    <title>Help improve this open-source book</title>
+    <p>I want to make programming easier to teach and learn for today's students, and anyone can help. If an explanation took you a few tries to understand, suggest a clearer example. You can also report a confusing question, propose a test case, or improve an existing lesson. The <url href="https://github.com/drjean/ready4programming2/blob/main/CONTRIBUTING.md">contribution guide</url> explains how to share your changes.</p>
+    <p>The book is distributed under the <url href="https://github.com/drjean/ready4programming2/blob/main/LICENSE">MIT License</url>. You may use, copy, adapt, and redistribute the book, including commercially. Keep the copyright and permission notices with any copy or substantial portion you share. The material is provided as is, without warranty.</p>
   </section>
 </chapter>
